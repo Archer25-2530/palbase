@@ -8,7 +8,7 @@
     "name": "Kindling outranks Mining",
     "roster": [{ "id": "blazamut-1", "speciesId": "Blazamut" }],
     "structures": [
-      { "id": "mine-1", "structureId": "ore_mine_site" },
+      { "id": "mine-1", "structureId": "ore_mining_site" },
       { "id": "furnace-1", "structureId": "improved_furnace" }
     ],
     "worldSettings": { "globalEfficiency": 0.75 }

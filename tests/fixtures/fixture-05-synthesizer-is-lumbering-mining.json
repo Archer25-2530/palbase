@@ -1,0 +1,25 @@
+{
+  "id": "fixture-05-synthesizer-is-lumbering-mining",
+  "description": "Regression guard for a real data error. The Ancient Material Synthesizer requires Lumbering/Mining (game field TypeUIDisplay = Deforest_Mining), NOT Handiwork — an earlier version of structures.json had it as Handiwork because it mistook the structure's build cost for its operating requirement. Solenne is Handiwork 8 and has no Mining or Lumbering at all, so if the Synthesizer ever reverts to Handiwork she will staff it and this fixture goes red. Aegidron (Mining 8) is the Pal who can actually work it.",
+  "expectationSource": "priority-order",
+  "stub": false,
+  "base": {
+    "id": "fixture-05-synthesizer-is-lumbering-mining",
+    "name": "Synthesizer is Lumbering/Mining",
+    "roster": [{ "id": "solenne-1", "speciesId": "Solenne" }],
+    "structures": [{ "id": "synth-1", "structureId": "ancient_material_synthesizer" }],
+    "worldSettings": { "globalEfficiency": 0.75 }
+  },
+  "durationSeconds": 600,
+  "observed": {
+    "stations": [
+      {
+        "stationInstanceId": "synth-1",
+        "throughputRatio": 0,
+        "throughputTolerance": 0.01,
+        "longestDarkRunSeconds": 600,
+        "darkRunToleranceSeconds": 10
+      }
+    ]
+  }
+}

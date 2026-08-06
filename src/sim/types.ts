@@ -79,22 +79,25 @@ export interface PalsTable {
   pals: Pal[];
 }
 
+/** Mirrors the game's own TypeUIDisplay grouping, which is what actually
+ * determines the priority row a station's work competes at. */
 export type StructureCategory =
-  | "kindling"
-  | "watering"
-  | "planting"
-  | "electricity"
-  | "handiwork"
-  | "gathering"
-  | "lumbering"
-  | "mining"
-  | "medicine"
-  | "cooling"
-  | "transporting"
-  | "farming"
   | "cooking"
   | "refining"
+  | "milling"
+  | "handiwork"
+  | "deforest_mining"
+  | "mining"
+  | "lumbering"
+  | "electricity"
+  | "cooling"
+  | "medicine"
+  | "farming"
+  | "ranch"
+  | "gathering"
+  | "transporting"
   | "research"
+  | "management"
   | "storage";
 
 export interface Structure {
@@ -110,8 +113,16 @@ export interface Structure {
   /** Cooking/refining tier multiplier: 1 (T1), 1.5 (T2), 3 (T3), 4.5 (T4).
    * 1 for stations outside that shared curve (§4.6). */
   tierMultiplier: number;
-  /** Arbitrary work-value units to drain per production cycle (§8.3). */
+  /** Arbitrary work-value units to drain per production cycle (§8.3).
+   * Sourced for plantations; hand-tuned and approximate elsewhere. */
   workload: number;
+  /** False where the source page publishes no Worker Max, meaning `slots`
+   * is an assumption rather than extracted data. Surfaced in the UI so a
+   * capacity claim can be told apart from a guess. */
+  slotsSourced?: boolean;
+  /** Minimum suitability level a Pal needs before it can work here at all
+   * (e.g. the Ancient Power Generator needs Generating Electricity 6). */
+  minimumSuitability?: Partial<Record<Job, number>>;
 }
 
 export interface StructuresTable {

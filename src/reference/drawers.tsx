@@ -178,9 +178,11 @@ function StructuresDrawer() {
   return (
     <div className="space-y-4">
       <p className="rounded-sm border border-warn/40 bg-warn-bg/40 p-3 text-[13px] text-ink-dim">
-        This is the weakest-sourced table in the project. Operating requirements are inconsistently
-        documented across fan sources, and <code className="font-mono text-xs">workload</code> is a
-        hand-tuned relative unit, not an extracted value.
+        Operating requirements and tier multipliers are read per-structure from the source data.
+        Worker slots marked <span className="font-mono text-warn">?</span> are an assumption &mdash;
+        the source publishes no worker cap for that structure.{" "}
+        <code className="font-mono text-xs">workload</code> is a hand-tuned relative unit except on
+        plantations, where a real work amount is published.
       </p>
       <div className="overflow-x-auto">
         <table className="w-full min-w-[520px] border-collapse text-[13px]">
@@ -200,7 +202,14 @@ function StructuresDrawer() {
                 <td className={`${td} font-mono text-xs`}>
                   {s.requiredJobs.length ? s.requiredJobs.map((j) => jobLabel(j)).join(" + ") : "—"}
                 </td>
-                <td className={`${td} font-mono`}>{s.slots}</td>
+                <td className={`${td} font-mono`}>
+                  {s.slots}
+                  {s.slotsSourced === false ? (
+                    <span className="text-warn" title="Assumed — source publishes no worker cap">
+                      {" "}?
+                    </span>
+                  ) : null}
+                </td>
                 <td className={`${td} font-mono ${s.tierMultiplier > 1 ? "text-gold" : ""}`}>
                   {s.tierMultiplier}&times;
                 </td>
@@ -216,9 +225,18 @@ function StructuresDrawer() {
         capacity and is scored that way.
       </p>
       <p className="text-[13px]">
-        <strong className="text-ink">Dual-requirement stations</strong> (Ancient Furnace: Kindling +
-        Cooling; Ancient Workbench: Handiwork + Medicine) assign under <em>each</em> required job
-        independently rather than under a merged priority.
+        <strong className="text-ink">Multi-requirement stations</strong> assign under <em>each</em>{" "}
+        required job independently rather than under a merged priority. Plantations are the clearest
+        case: Planting and Watering to grow the crop, then Gathering to harvest it &mdash; three
+        separate competitions, at priorities 11, 11 and 10.
+      </p>
+      <p className="text-[13px]">
+        <strong className="text-ink">The suitability a station needs is often not the one you&rsquo;d
+        guess.</strong> Cooking stations run on Kindling, not Handiwork. Mill and Crusher run on
+        Watering. The Ancient Material Synthesizer runs on Lumbering/Mining, which puts it at priority
+        15 with the mining and logging sites rather than at 13 with the workbenches. Every entry in
+        the table above is read from the structure&rsquo;s own operating requirement, not from the
+        Handiwork cost of building it.
       </p>
     </div>
   );

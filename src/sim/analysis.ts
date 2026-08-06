@@ -1,6 +1,6 @@
 import type { BaseState } from "./state";
 import type { SimResult } from "./result";
-import type { Job, LeversTable } from "./types";
+import type { Job, LeversTable, StructureCategory } from "./types";
 import { JOBS } from "./types";
 import { contextForJob } from "./context";
 
@@ -440,14 +440,17 @@ export function analyze(
  * pick a representative priority number for the job ledger. Jobs that occupy
  * several priority rows depending on context are shown at their most common
  * one; the priority drawer has the full picture (§4.4). */
-function defaultCategoryForJob(job: Job) {
+function defaultCategoryForJob(job: Job): StructureCategory {
   switch (job) {
+    // Kindling backs both cooking (9) and refining (8); refining is the
+    // tighter constraint and the more common base use, so it's shown.
     case "Kindling":
-      return "kindling" as const;
+      return "refining" as const;
     case "Watering":
     case "Planting":
-    case "Farming":
       return "farming" as const;
+    case "Farming":
+      return "ranch" as const;
     case "GeneratingElectricity":
       return "electricity" as const;
     case "Handiwork":

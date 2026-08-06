@@ -7,26 +7,41 @@ import type { Job, StructureCategory } from "./types";
  * different priority rows depending on where the work happens, and this
  * table is the single place that decision is made.
  *
- * Only categories actually present in data/structures.json are mapped.
- * Gathering/world-spawn contexts (harvestWorldSpawn, harvestFarm,
- * lumberingWorldSpawn, miningWorldSpawn) have no corresponding placeable
- * structure in v1's data and are a documented gap, not a bug — see
- * data/structures.json meta.notes.
+ * Note the distinction this table exists to preserve: the JOB is which
+ * suitability stat lets a Pal do the work, the CONTEXT is which priority
+ * row the task competes at. They are frequently different stats. Cooking
+ * and smelting both draw on Kindling, but cooking competes at 9 and
+ * refining at 8. The Ancient Material Synthesizer draws on Lumbering and
+ * Mining, so it competes at 15 alongside logging and mining sites rather
+ * than with the workbenches at 13.
  */
 const CONTEXT_MAP: Partial<Record<StructureCategory, Partial<Record<Job, string>>>> = {
-  kindling: { Kindling: "kindling", Cooling: "cooling" },
-  cooking: { Handiwork: "cooking" },
-  refining: { Handiwork: "refinement" },
-  handiwork: { Handiwork: "handiwork", MedicineProduction: "medicine" },
+  // Kindling-suited, but cooking is its own row at priority 9.
+  cooking: { Kindling: "cooking" },
+  // Kindling-suited; furnaces are Refinement at priority 8.
+  refining: { Kindling: "refinement" },
+  // Mill and Crusher are Watering-suited. The priority table has no row of
+  // its own for milling, so they are modeled as Refinement (8) alongside
+  // the furnaces. ASSUMPTION — see data/structures.json meta.notes.
+  milling: { Watering: "refinement" },
+  handiwork: { Handiwork: "handiwork" },
+  // Requires Lumbering OR Mining, each competing at its Site row (15).
+  deforest_mining: { Lumbering: "lumberingSite", Mining: "miningSite" },
+  mining: { Mining: "miningSite" },
+  lumbering: { Lumbering: "lumberingSite" },
   electricity: { GeneratingElectricity: "electricity" },
   cooling: { Cooling: "cooling" },
   medicine: { MedicineProduction: "medicine" },
-  farming: { Planting: "plantingFarm", Watering: "wateringFarm", Farming: "ranch" },
-  mining: { Mining: "miningSite" },
-  lumbering: { Lumbering: "lumberingSite" },
+  // Plantations need planting and watering to grow the crop (both 11) and
+  // Gathering to bring the harvest in (Harvest (Farm), 10).
+  farming: { Planting: "plantingFarm", Watering: "wateringFarm", Gathering: "harvestFarm" },
+  ranch: { Farming: "ranch" },
   gathering: { Gathering: "harvestWorldSpawn" },
   transporting: { Transporting: "transport" },
+  // The research lab is not its own priority row — it inherits whichever
+  // suitability the research subject uses (§4.4), resolved at sim time.
   research: {},
+  management: {},
   storage: {},
 };
 

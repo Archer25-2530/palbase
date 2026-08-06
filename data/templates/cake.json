@@ -6,7 +6,7 @@
     { "structureId": "ranch", "count": 2 },
     { "structureId": "mill", "count": 1 },
     { "structureId": "cooking_pot", "count": 1 },
-    { "structureId": "farm_plot", "count": 1 }
+    { "structureId": "berry_plantation", "count": 1 }
   ],
   "suggestedRoster": [
     { "palId": "Mozzarina", "count": 1 },

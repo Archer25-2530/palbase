@@ -1,47 +1,54 @@
 {
   "meta": {
     "buildString": "1.0 (released 2026-07-10)",
-    "source": "paldb.cc / palworldbestpals.com structure pages, cross-checked against common Palworld 1.0 wiki convention for work-suitability requirements",
-    "retrieved": "2026-07-19",
-    "confidence": "medium",
-    "notes": "Operating requirements are the weakest-sourced table in this project (§5.2) — expect hand-correction as fixtures reveal mismatches. `workload` is a relative, hand-tuned unit (not extracted) representing work needed per production cycle; treat it as approximate. Cooking/refining tier multipliers (1 / 1.5 / 3 / 4.5) are the one confidently-sourced number on this table (§4.6). Farm Plot is modeled with two required jobs (Planting, Watering) as a deliberate simplification, not a confirmed dual-requirement station like the Ancient Furnace/Workbench — crop stage timing isn't modeled. The Pal Labor Research Lab has an empty requiredJobs by design: per §4.4 it is not its own priority row — researchers inherit the priority/job of whichever suitability the research subject uses (typically Handiwork, always losing to real benches at priority 13) — so the sim resolves its job dynamically rather than reading it from this table."
+    "source": "paldb.cc per-structure pages, scraped 2026-08-06 (scripts/scrape-structures.py). Operating work suitability comes from the structure's own work-suitability row; tier multipliers from the Speed Rate field; worker counts from Worker Max.",
+    "retrieved": "2026-08-06",
+    "confidence": "good",
+    "notes": "REBUILT 2026-08-06 after a user-reported error. The previous version of this table was largely wrong: it had been assembled from pre-1.0 recollection and wiki convention rather than sourced, and it mistook each structure's BUILD cost (always Handiwork) for its OPERATING requirement. Corrections in this pass: cooking stations require Kindling, not Handiwork; Mill and Crusher require Watering, not Handiwork; the Ancient Material Synthesizer requires Lumbering/Mining, not Handiwork; plantations need Gathering to harvest as well as Planting and Watering; Ranch takes 4 workers, not 1; Logging Site takes 3, not 2. INFERENCE FLAG: the three Ancient structures and the two Pal-management structures have no explicit work-suitability row on paldb.cc; their requiredJobs are read from the game's own TypeUIDisplay field (Deforest_Mining, Refine, Product_Repair, PalManagement). The Ancient Material Synthesizer reading was independently confirmed in-game by the project owner. This ALSO contradicts the original build brief's §4.6, which stated the Ancient Furnace needs Kindling+Cooling and the Ancient Workbench needs Handiwork+Medicine; the game data shows Refine (Kindling) and Product_Repair (Handiwork) respectively, so no dual-requirement station is currently modeled. `workload` remains a hand-tuned relative unit EXCEPT for plantations, where paldb.cc publishes a real work amount. `slots` is sourced from Worker Max where the page provides it; where it does not (marked slotsSourced: false) the value is an unverified assumption."
   },
   "structures": [
-    { "id": "campfire", "name": "Campfire", "category": "cooking", "techLevel": 2, "requiredJobs": ["Handiwork"], "slots": 1, "tierMultiplier": 1, "workload": 60 },
-    { "id": "cooking_pot", "name": "Cooking Pot", "category": "cooking", "techLevel": 6, "requiredJobs": ["Handiwork"], "slots": 1, "tierMultiplier": 1.5, "workload": 60 },
-    { "id": "electric_kitchen", "name": "Electric Kitchen", "category": "cooking", "techLevel": 33, "requiredJobs": ["Handiwork"], "slots": 1, "tierMultiplier": 3, "workload": 60 },
-    { "id": "large_scale_oven", "name": "Large Scale Oven", "category": "cooking", "techLevel": 45, "requiredJobs": ["Handiwork"], "slots": 2, "tierMultiplier": 4.5, "workload": 60 },
+    { "id": "campfire", "name": "Campfire", "category": "cooking", "techLevel": 2, "requiredJobs": ["Kindling"], "slots": 1, "slotsSourced": true, "tierMultiplier": 1, "workload": 60 },
+    { "id": "cooking_pot", "name": "Cooking Pot", "category": "cooking", "techLevel": 17, "requiredJobs": ["Kindling"], "slots": 1, "slotsSourced": false, "tierMultiplier": 1.5, "workload": 60 },
+    { "id": "electric_kitchen", "name": "Electric Kitchen", "category": "cooking", "techLevel": 41, "requiredJobs": ["Kindling"], "slots": 1, "slotsSourced": false, "tierMultiplier": 3, "workload": 60 },
+    { "id": "large_scale_stone_oven", "name": "Large-Scale Stone Oven", "category": "cooking", "techLevel": 49, "requiredJobs": ["Kindling"], "slots": 1, "slotsSourced": false, "tierMultiplier": 4.5, "workload": 60 },
 
-    { "id": "primitive_furnace", "name": "Primitive Furnace", "category": "kindling", "techLevel": 6, "requiredJobs": ["Kindling"], "slots": 1, "tierMultiplier": 1, "workload": 80 },
-    { "id": "improved_furnace", "name": "Improved Furnace", "category": "kindling", "techLevel": 19, "requiredJobs": ["Kindling"], "slots": 2, "tierMultiplier": 1.5, "workload": 80 },
-    { "id": "electric_furnace", "name": "Electric Furnace", "category": "kindling", "techLevel": 34, "requiredJobs": ["Kindling"], "slots": 2, "tierMultiplier": 3, "workload": 80 },
-    { "id": "gigantic_furnace", "name": "Gigantic Furnace", "category": "kindling", "techLevel": 46, "requiredJobs": ["Kindling"], "slots": 3, "tierMultiplier": 4.5, "workload": 80 },
-    { "id": "ancient_furnace", "name": "Ancient Furnace", "category": "kindling", "techLevel": 50, "requiredJobs": ["Kindling", "Cooling"], "slots": 1, "tierMultiplier": 1, "workload": 120 },
+    { "id": "primitive_furnace", "name": "Primitive Furnace", "category": "refining", "techLevel": 10, "requiredJobs": ["Kindling"], "slots": 1, "slotsSourced": false, "tierMultiplier": 1, "workload": 80 },
+    { "id": "improved_furnace", "name": "Improved Furnace", "category": "refining", "techLevel": 34, "requiredJobs": ["Kindling"], "slots": 2, "slotsSourced": false, "tierMultiplier": 1.5, "workload": 80 },
+    { "id": "electric_furnace", "name": "Electric Furnace", "category": "refining", "techLevel": 44, "requiredJobs": ["Kindling"], "slots": 2, "slotsSourced": false, "tierMultiplier": 3, "workload": 80 },
+    { "id": "gigantic_furnace", "name": "Gigantic Furnace", "category": "refining", "techLevel": 58, "requiredJobs": ["Kindling"], "slots": 3, "slotsSourced": false, "tierMultiplier": 4.5, "workload": 80 },
+    { "id": "ancient_furnace", "name": "Ancient Furnace", "category": "refining", "techLevel": 66, "requiredJobs": ["Kindling"], "slots": 1, "slotsSourced": false, "tierMultiplier": 11, "workload": 120 },
 
-    { "id": "mill", "name": "Mill", "category": "refining", "techLevel": 24, "requiredJobs": ["Handiwork"], "slots": 1, "tierMultiplier": 1, "workload": 70 },
-    { "id": "crusher", "name": "Crusher", "category": "refining", "techLevel": 27, "requiredJobs": ["Handiwork"], "slots": 1, "tierMultiplier": 1, "workload": 70 },
+    { "id": "mill", "name": "Mill", "category": "milling", "techLevel": 15, "requiredJobs": ["Watering"], "slots": 1, "slotsSourced": false, "tierMultiplier": 1, "workload": 70 },
+    { "id": "crusher", "name": "Crusher", "category": "milling", "techLevel": 8, "requiredJobs": ["Watering"], "slots": 1, "slotsSourced": false, "tierMultiplier": 1, "workload": 70 },
 
-    { "id": "primitive_workbench", "name": "Primitive Workbench", "category": "handiwork", "techLevel": 3, "requiredJobs": ["Handiwork"], "slots": 1, "tierMultiplier": 1, "workload": 100 },
-    { "id": "production_assembly_line", "name": "Production Assembly Line", "category": "handiwork", "techLevel": 32, "requiredJobs": ["Handiwork"], "slots": 3, "tierMultiplier": 1, "workload": 100 },
-    { "id": "ancient_material_synthesizer", "name": "Ancient Material Synthesizer", "category": "handiwork", "techLevel": 50, "requiredJobs": ["Handiwork"], "slots": 1, "tierMultiplier": 1, "workload": 150 },
-    { "id": "ancient_workbench", "name": "Ancient Workbench", "category": "handiwork", "techLevel": 50, "requiredJobs": ["Handiwork", "MedicineProduction"], "slots": 1, "tierMultiplier": 1, "workload": 150 },
+    { "id": "primitive_workbench", "name": "Primitive Workbench", "category": "handiwork", "techLevel": 1, "requiredJobs": ["Handiwork"], "slots": 1, "slotsSourced": false, "tierMultiplier": 1, "workload": 100 },
+    { "id": "production_assembly_line", "name": "Production Assembly Line", "category": "handiwork", "techLevel": 29, "requiredJobs": ["Handiwork"], "slots": 3, "slotsSourced": false, "tierMultiplier": 2, "workload": 100 },
+    { "id": "production_assembly_line_ii", "name": "Production Assembly Line II", "category": "handiwork", "techLevel": 42, "requiredJobs": ["Handiwork"], "slots": 3, "slotsSourced": false, "tierMultiplier": 4, "workload": 100 },
+    { "id": "ancient_workbench", "name": "Ancient Workbench", "category": "handiwork", "techLevel": 67, "requiredJobs": ["Handiwork"], "slots": 1, "slotsSourced": false, "tierMultiplier": 8, "workload": 150 },
 
-    { "id": "power_generator", "name": "Power Generator", "category": "electricity", "techLevel": 17, "requiredJobs": ["GeneratingElectricity"], "slots": 1, "tierMultiplier": 1, "workload": 90 },
-    { "id": "high_power_generator", "name": "High-Power Generator", "category": "electricity", "techLevel": 38, "requiredJobs": ["GeneratingElectricity"], "slots": 2, "tierMultiplier": 1, "workload": 90 },
+    { "id": "ancient_material_synthesizer", "name": "Ancient Material Synthesizer", "category": "deforest_mining", "techLevel": 78, "requiredJobs": ["Lumbering", "Mining"], "slots": 1, "slotsSourced": true, "tierMultiplier": 1, "workload": 150 },
 
-    { "id": "cooler_box", "name": "Cooler Box", "category": "cooling", "techLevel": 15, "requiredJobs": ["Cooling"], "slots": 1, "tierMultiplier": 1, "workload": 40 },
-    { "id": "refrigerator", "name": "Refrigerator", "category": "cooling", "techLevel": 29, "requiredJobs": ["Cooling"], "slots": 1, "tierMultiplier": 1, "workload": 40 },
+    { "id": "stone_pit", "name": "Stone Pit", "category": "mining", "techLevel": 7, "requiredJobs": ["Mining"], "slots": 2, "slotsSourced": false, "tierMultiplier": 1, "workload": 60 },
+    { "id": "ore_mining_site", "name": "Ore Mining Site", "category": "mining", "techLevel": 24, "requiredJobs": ["Mining"], "slots": 2, "slotsSourced": false, "tierMultiplier": 1, "workload": 60 },
+    { "id": "ore_mining_site_ii", "name": "Ore Mining Site II", "category": "mining", "techLevel": 39, "requiredJobs": ["Mining"], "slots": 2, "slotsSourced": false, "tierMultiplier": 1, "workload": 60 },
+    { "id": "logging_site", "name": "Logging Site", "category": "lumbering", "techLevel": 7, "requiredJobs": ["Lumbering"], "slots": 3, "slotsSourced": true, "tierMultiplier": 1, "workload": 60 },
 
-    { "id": "medicine_workbench", "name": "Medicine Workbench", "category": "medicine", "techLevel": 20, "requiredJobs": ["MedicineProduction"], "slots": 1, "tierMultiplier": 1, "workload": 90 },
+    { "id": "power_generator", "name": "Power Generator", "category": "electricity", "techLevel": 26, "requiredJobs": ["GeneratingElectricity"], "slots": 1, "slotsSourced": true, "tierMultiplier": 1, "workload": 90 },
+    { "id": "large_power_generator", "name": "Large Power Generator", "category": "electricity", "techLevel": 50, "requiredJobs": ["GeneratingElectricity"], "slots": 2, "slotsSourced": true, "tierMultiplier": 1, "workload": 90 },
+    { "id": "ancient_power_generator", "name": "Ancient Power Generator", "category": "electricity", "techLevel": 75, "requiredJobs": ["GeneratingElectricity"], "slots": 2, "slotsSourced": true, "tierMultiplier": 1, "workload": 90, "minimumSuitability": { "GeneratingElectricity": 6 } },
 
-    { "id": "farm_plot", "name": "Farm Plot", "category": "farming", "techLevel": 9, "requiredJobs": ["Planting", "Watering"], "slots": 2, "tierMultiplier": 1, "workload": 50 },
-    { "id": "ranch", "name": "Ranch", "category": "farming", "techLevel": 12, "requiredJobs": ["Farming"], "slots": 1, "tierMultiplier": 1, "workload": 100 },
+    { "id": "cooler_box", "name": "Cooler Box", "category": "cooling", "techLevel": 13, "requiredJobs": ["Cooling"], "slots": 1, "slotsSourced": true, "tierMultiplier": 1, "workload": 40 },
+    { "id": "refrigerator", "name": "Refrigerator", "category": "cooling", "techLevel": 38, "requiredJobs": ["Cooling"], "slots": 1, "slotsSourced": true, "tierMultiplier": 1, "workload": 40 },
 
-    { "id": "ore_mine_site", "name": "Ore/Stone Mining Site", "category": "mining", "techLevel": 1, "requiredJobs": ["Mining"], "slots": 2, "tierMultiplier": 1, "workload": 60 },
-    { "id": "logging_site", "name": "Logging Site", "category": "lumbering", "techLevel": 1, "requiredJobs": ["Lumbering"], "slots": 2, "tierMultiplier": 1, "workload": 60 },
+    { "id": "medieval_medicine_workbench", "name": "Medieval Medicine Workbench", "category": "medicine", "techLevel": 12, "requiredJobs": ["MedicineProduction"], "slots": 1, "slotsSourced": false, "tierMultiplier": 1, "workload": 90 },
+    { "id": "electric_medicine_workbench", "name": "Electric Medicine Workbench", "category": "medicine", "techLevel": 43, "requiredJobs": ["MedicineProduction"], "slots": 1, "slotsSourced": false, "tierMultiplier": 2, "workload": 90 },
 
-    { "id": "pal_labor_research_lab", "name": "Pal Labor Research Lab", "category": "research", "techLevel": 40, "requiredJobs": [], "slots": 1, "tierMultiplier": 1, "workload": 200 },
+    { "id": "berry_plantation", "name": "Berry Plantation", "category": "farming", "techLevel": 5, "requiredJobs": ["Planting", "Watering", "Gathering"], "slots": 1, "slotsSourced": false, "tierMultiplier": 1, "workload": 45 },
+    { "id": "wheat_plantation", "name": "Wheat Plantation", "category": "farming", "techLevel": 15, "requiredJobs": ["Planting", "Watering", "Gathering"], "slots": 1, "slotsSourced": false, "tierMultiplier": 1, "workload": 75 },
 
-    { "id": "monitoring_stand", "name": "Monitoring Stand", "category": "storage", "techLevel": 10, "requiredJobs": [], "slots": 0, "tierMultiplier": 1, "workload": 0 }
+    { "id": "ranch", "name": "Ranch", "category": "ranch", "techLevel": 5, "requiredJobs": ["Farming"], "slots": 4, "slotsSourced": true, "tierMultiplier": 1, "workload": 100 },
+
+    { "id": "pal_labor_research_lab", "name": "Pal Labor Research Lab", "category": "research", "techLevel": 19, "requiredJobs": [], "slots": 1, "slotsSourced": false, "tierMultiplier": 1, "workload": 200 },
+    { "id": "monitoring_stand", "name": "Monitoring Stand", "category": "management", "techLevel": 7, "requiredJobs": [], "slots": 0, "slotsSourced": false, "tierMultiplier": 1, "workload": 0 }
   ]
 }

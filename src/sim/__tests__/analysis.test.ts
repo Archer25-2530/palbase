@@ -76,8 +76,8 @@ describe("analysis over the real data tables", () => {
         { id: "renjishi-1", speciesId: "Renjishi" },
       ],
       structures: [
-        { id: "mine-1", structureId: "ore_mine_site" },
-        { id: "mine-2", structureId: "ore_mine_site" },
+        { id: "mine-1", structureId: "ore_mining_site" },
+        { id: "mine-2", structureId: "ore_mining_site" },
         { id: "furnace-1", structureId: "improved_furnace" },
         { id: "furnace-2", structureId: "improved_furnace" },
       ],
@@ -111,7 +111,7 @@ describe("analysis over the real data tables", () => {
       name: "t",
       roster: [{ id: "blazamut-1", speciesId: "Blazamut" }],
       structures: [
-        { id: "mine-1", structureId: "ore_mine_site" },
+        { id: "mine-1", structureId: "ore_mining_site" },
         { id: "furnace-1", structureId: "improved_furnace" },
       ],
     });

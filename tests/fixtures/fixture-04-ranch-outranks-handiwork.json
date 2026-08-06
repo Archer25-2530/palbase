@@ -1,6 +1,6 @@
 {
   "id": "fixture-04-ranch-outranks-handiwork",
-  "description": "Farming (Ranch) sits at priority 5, near the top of the working tiers. Lamball is Farming 1 and Handiwork 1 — equally suited to both — so the tie is broken entirely by priority: the Ranch wins and the workbench sits idle. Confirms that Ranch output dominates in the cake and ranch archetypes, and that equal suitability does not mean equal likelihood. Both stations are single-slot.",
+  "description": "Farming (Ranch) sits at priority 5, near the top of the working tiers. Lamball is Farming 1 and Handiwork 1 — equally suited to both — so the tie is broken entirely by priority: the Ranch wins and the workbench sits idle. Confirms that Ranch output dominates in the cake and ranch archetypes, and that equal suitability does not mean equal likelihood. The Ranch reads 0.25 because it holds four worker slots (sourced from Worker Max) and only one Pal is present.",
   "expectationSource": "priority-order",
   "stub": false,
   "base": {
@@ -18,8 +18,8 @@
     "stations": [
       {
         "stationInstanceId": "ranch-1",
-        "throughputRatio": 1,
-        "throughputTolerance": 0.1,
+        "throughputRatio": 0.25,
+        "throughputTolerance": 0.05,
         "longestDarkRunSeconds": 0,
         "darkRunToleranceSeconds": 10
       },

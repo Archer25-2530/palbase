@@ -61,10 +61,48 @@ for (const s of structures.structures) {
   for (const job of s.requiredJobs) {
     if (!JOBS.has(job)) warn(`Structure ${s.id} references invalid job "${job}"`);
   }
-  if (s.requiredJobs.length > 2) {
-    warn(`Structure ${s.id} has ${s.requiredJobs.length} required jobs; spec only documents dual-requirement stations (max 2, §4.6)`);
+  // The build brief assumed a max of two required jobs. Game data disproves
+  // that: plantations need Planting + Watering + Gathering. Three is the
+  // real ceiling observed so far, so flag anything beyond it as suspect.
+  if (s.requiredJobs.length > 3) {
+    warn(`Structure ${s.id} has ${s.requiredJobs.length} required jobs; no station in 1.0 is known to need more than 3`);
   }
   if (s.slots < 0) warn(`Structure ${s.id} has negative slots`);
+}
+
+// Every (category, job) pairing a structure declares must resolve to a real
+// priority context. Without this, a mis-categorized structure silently
+// becomes unworkable in the sim instead of failing loudly — which is how the
+// pre-2026-08-06 version of structures.json shipped wrong for weeks.
+const CONTEXT_MAP = {
+  cooking: { Kindling: "cooking" },
+  refining: { Kindling: "refinement" },
+  milling: { Watering: "refinement" },
+  handiwork: { Handiwork: "handiwork" },
+  deforest_mining: { Lumbering: "lumberingSite", Mining: "miningSite" },
+  mining: { Mining: "miningSite" },
+  lumbering: { Lumbering: "lumberingSite" },
+  electricity: { GeneratingElectricity: "electricity" },
+  cooling: { Cooling: "cooling" },
+  medicine: { MedicineProduction: "medicine" },
+  farming: { Planting: "plantingFarm", Watering: "wateringFarm", Gathering: "harvestFarm" },
+  ranch: { Farming: "ranch" },
+  gathering: { Gathering: "harvestWorldSpawn" },
+  transporting: { Transporting: "transport" },
+  research: {},
+  management: {},
+  storage: {},
+};
+for (const s of structures.structures) {
+  if (!(s.category in CONTEXT_MAP)) {
+    warn(`Structure ${s.id} has unknown category "${s.category}"`);
+    continue;
+  }
+  for (const job of s.requiredJobs) {
+    if (!CONTEXT_MAP[s.category][job]) {
+      warn(`Structure ${s.id} (category "${s.category}") requires ${job}, but that pairing maps to no priority context — the sim would treat this station as unworkable`);
+    }
+  }
 }
 
 const priorities = new Map();
