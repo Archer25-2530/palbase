@@ -1,0 +1,64 @@
+{
+  "meta": {
+    "buildString": "1.0 (released 2026-07-10)",
+    "source": "PalMods work-suitability guide (leaders, aura carriers); Palworld 1.0 patch notes / community-verified pair combos (Sekhmet-Anubis, Jelliet-Jellroy)",
+    "retrieved": "2026-07-19",
+    "confidence": "good",
+    "notes": "Brief's spelling 'Jelliet' corrected to 'Jelliette' to match the confirmed paldex entry. Aura effect is a flat +1 to every OTHER Pal at the base for that job, clamped at 10; the carrier does not buff itself and duplicate carriers do not stack (§7). CONFIDENCE CAVEAT: the Woolipop hunger-debuff magnitude (-10% work speed) is a placeholder assumption, not a sourced value — the brief specifies the effect exists but not its size. Treat as low confidence until corrected against play testing."
+  },
+  "auraCarriers": [
+    { "job": "Kindling", "palId": "Katress_Ignis", "effect": 1 },
+    { "job": "Watering", "palId": "Amione", "effect": 1 },
+    { "job": "Planting", "palId": "Petallia", "effect": 1 },
+    { "job": "GeneratingElectricity", "palId": "Puffolt", "effect": 1 },
+    { "job": "Handiwork", "palId": "Ribbuny", "effect": 1 },
+    { "job": "Gathering", "palId": "Clovee", "effect": 1 },
+    { "job": "Lumbering", "palId": "Eikthyrdeer_Terra", "effect": 1 },
+    { "job": "Mining", "palId": "Tetroise", "effect": 1 },
+    { "job": "MedicineProduction", "palId": "Mycora", "effect": 1 },
+    { "job": "Cooling", "palId": "Smokie_Cryst", "effect": 1 },
+    { "job": "Transporting", "palId": "Wumpo", "effect": 1 },
+    { "job": "Farming", "palId": "Cinnamoth", "effect": 1 }
+  ],
+  "leaders": [
+    { "job": "Kindling", "palId": "Renjishi" },
+    { "job": "Watering", "palId": "Shaolong" },
+    { "job": "Planting", "palId": "Dandilord" },
+    { "job": "GeneratingElectricity", "palId": "Orserk" },
+    { "job": "Handiwork", "palId": "Solenne" },
+    { "job": "Gathering", "palId": "Jetragon" },
+    { "job": "Lumbering", "palId": "Celesdir_Noct" },
+    { "job": "Mining", "palId": "Aegidron" },
+    { "job": "MedicineProduction", "palId": "Silvance" },
+    { "job": "Cooling", "palId": "Bastigor" },
+    { "job": "Transporting", "palId": "Knocklem" },
+    { "job": "Transporting", "palId": "Knocklem_Ignis" },
+    { "job": "Farming", "palId": "Dumud_Gild" },
+    { "job": "Farming", "palId": "Sibelyx_Primo" }
+  ],
+  "pairCombos": [
+    {
+      "id": "sekhmet-anubis",
+      "pals": ["Sekhmet", "Anubis"],
+      "description": "+40% work speed and +60% efficiency at a Workbench or Workshop, only while both are at the base.",
+      "workSpeedMultiplier": 0.4,
+      "efficiencyMultiplier": 0.6,
+      "stationCategoryFilter": ["handiwork"]
+    },
+    {
+      "id": "jelliette-jellroy",
+      "pals": ["Jelliette", "Jellroy"],
+      "description": "+120% watering speed while both are at the base.",
+      "workSpeedMultiplier": 1.2,
+      "jobFilter": ["Watering"]
+    }
+  ],
+  "debuffs": [
+    {
+      "id": "woolipop-hunger",
+      "palId": "Woolipop",
+      "description": "Woolipop's hunger effect slows working Pals when present in the base roster.",
+      "workSpeedMultiplier": -0.1
+    }
+  ]
+}

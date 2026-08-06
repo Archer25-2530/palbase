@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Oswald", sans-serif;
+  --font-sans: "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+
+  --color-bg: oklch(15% 0.018 255);
+  --color-bg2: oklch(18% 0.02 253);
+  --color-panel: oklch(21% 0.022 250);
+  --color-panel2: oklch(18.5% 0.02 250);
+  --color-line: oklch(31% 0.03 246);
+  --color-line2: oklch(39% 0.036 242);
+  --color-ink: oklch(95% 0.008 240);
+  --color-ink-dim: oklch(80% 0.018 236);
+  --color-ink-faint: oklch(71% 0.026 232);
+  --color-accent: oklch(78% 0.13 195);
+  --color-accent-soft: oklch(74% 0.08 195);
+  --color-accent-dim: oklch(52% 0.09 195);
+  --color-accent-ink: oklch(15% 0.02 210);
+  --color-gold: oklch(80% 0.15 78);
+  --color-warn: oklch(80% 0.15 80);
+  --color-warn-bg: oklch(26% 0.05 65);
+  --color-danger: oklch(66% 0.17 27);
+  --color-danger-bg: oklch(24% 0.06 25);
+  --color-ok: oklch(75% 0.15 148);
+  --color-ok-bg: oklch(24% 0.05 148);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+/* HUD corner-bracket framing, structural cue borrowed from the Palforge sister project */
+.hud-frame {
+  position: relative;
+}
+.hud-frame::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--color-accent-dim), var(--color-accent-dim)) top left / 9px 2px no-repeat,
+    linear-gradient(var(--color-accent-dim), var(--color-accent-dim)) top left / 2px 9px no-repeat,
+    linear-gradient(var(--color-accent-dim), var(--color-accent-dim)) top right / 9px 2px no-repeat,
+    linear-gradient(var(--color-accent-dim), var(--color-accent-dim)) top right / 2px 9px no-repeat,
+    linear-gradient(var(--color-accent-dim), var(--color-accent-dim)) bottom left / 9px 2px no-repeat,
+    linear-gradient(var(--color-accent-dim), var(--color-accent-dim)) bottom left / 2px 9px no-repeat,
+    linear-gradient(var(--color-accent-dim), var(--color-accent-dim)) bottom right / 9px 2px no-repeat,
+    linear-gradient(var(--color-accent-dim), var(--color-accent-dim)) bottom right / 2px 9px no-repeat;
+}
+
+.hud-bar {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  width: fit-content;
+  max-width: 100%;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 16px) 100%, 0 100%);
+}
+.hud-bar .tab { width: 3px; background: var(--color-line2); flex: none; }
+.hud-bar .fill {
+  display: flex;
+  align-items: center;
+  padding: 6px 22px 6px 10px;
+  background: linear-gradient(90deg, color-mix(in oklch, var(--color-line2) 65%, var(--color-panel)) 0%, color-mix(in oklch, var(--color-line2) 22%, transparent) 78%, transparent 100%);
+}
+.hud-bar .lbl {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 11.5px;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: var(--color-ink-dim);
+  white-space: nowrap;
+}
+.hud-bar.accent .tab { background: var(--color-accent); }
+.hud-bar.accent .fill {
+  background: linear-gradient(90deg, color-mix(in oklch, var(--color-accent) 42%, var(--color-panel)) 0%, color-mix(in oklch, var(--color-accent) 15%, transparent) 78%, transparent 100%);
+}
+.hud-bar.accent .lbl { color: var(--color-ink); }

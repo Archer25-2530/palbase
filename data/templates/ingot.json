@@ -1,0 +1,15 @@
+{
+  "id": "ingot",
+  "name": "Ingot Smelting Line",
+  "description": "Ore in, ingots out: mining feeds a bank of furnaces. Unlike the Ore Mining Outpost template, this one leans on furnace tier multipliers (§4.6) rather than raw headcount — an Electric Furnace at ×3 can outrun two Improved Furnaces at ×1.5 if it actually stays staffed.",
+  "structures": [
+    { "structureId": "ore_mine_site", "count": 1 },
+    { "structureId": "electric_furnace", "count": 2 }
+  ],
+  "suggestedRoster": [
+    { "palId": "Blazamut", "count": 2 },
+    { "palId": "Renjishi", "count": 1 },
+    { "palId": "Digtoise", "count": 1 },
+    { "palId": "Katress_Ignis", "count": 1 }
+  ]
+}

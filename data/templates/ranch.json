@@ -1,0 +1,15 @@
+{
+  "id": "ranch",
+  "name": "Ranch Row",
+  "description": "Pure Farming-suitability output: Wool, Eggs, Milk, Honey. Farming sits at priority 5, so this archetype almost never loses a contention fight to anything except Defense/Aid/Construction/Assigned Workstation. The real ceiling here is Farming's own natural cap of 4 (§4.2) and each Pal's fixed drop pool (§4.7), not staffing.",
+  "structures": [
+    { "structureId": "ranch", "count": 4 }
+  ],
+  "suggestedRoster": [
+    { "palId": "Lamball", "count": 1 },
+    { "palId": "Chikipi", "count": 1 },
+    { "palId": "Mozzarina", "count": 1 },
+    { "palId": "Cinnamoth", "count": 1 },
+    { "palId": "Dumud_Gild", "count": 1 }
+  ]
+}

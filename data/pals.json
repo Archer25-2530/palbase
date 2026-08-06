@@ -1,0 +1,6696 @@
+{
+  "meta": {
+    "buildString": "1.0 (released 2026-07-10)",
+    "source": "MagitekZed/palworld-helper data/pals_work_suitability.json + data/pals_partner_skills.json (paldb.cc-derived)",
+    "retrieved": "2026-07-27",
+    "confidence": "good",
+    "notes": "298 pals; Astralym (paldex #204) excluded upstream as an uncatchable/unbreedable story boss. Partner skill tags are upstream-derived from trigger phrases, not first-party."
+  },
+  "pals": [
+    {
+      "id": "Lamball",
+      "paldexNumber": "1",
+      "name": "Lamball",
+      "suitability": {
+        "Handiwork": 1,
+        "Transporting": 1,
+        "Farming": 1
+      },
+      "partnerSkill": {
+        "name": "Fluffy Shield",
+        "description": "When activated, equips to the player and becomes a shield. Sometimes drops Wool when assigned to Ranch.",
+        "tags": [
+          "ranch",
+          "active"
+        ]
+      },
+      "ranchDrops": [
+        "Wool"
+      ],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_SheepBall_icon_normal.webp",
+      "elements": [
+        "Neutral"
+      ]
+    },
+    {
+      "id": "Cattiva",
+      "paldexNumber": "2",
+      "name": "Cattiva",
+      "suitability": {
+        "Handiwork": 1,
+        "Gathering": 1,
+        "Mining": 1,
+        "Transporting": 1
+      },
+      "partnerSkill": {
+        "name": "Cat Helper",
+        "description": "While in party, Cattiva helps carry supplies, increasing the player's max carrying capacity by (100~200). (Does not stack)",
+        "tags": [
+          "party"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_PinkCat_icon_normal.webp",
+      "elements": [
+        "Neutral"
+      ]
+    },
+    {
+      "id": "Chikipi",
+      "paldexNumber": "3",
+      "name": "Chikipi",
+      "suitability": {
+        "Gathering": 1,
+        "Farming": 1
+      },
+      "partnerSkill": {
+        "name": "Egg Layer",
+        "description": "Sometimes lays an Egg when assigned to Ranch.",
+        "tags": [
+          "ranch"
+        ]
+      },
+      "ranchDrops": [
+        "Egg"
+      ],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_ChickenPal_icon_normal.webp",
+      "elements": [
+        "Neutral"
+      ]
+    },
+    {
+      "id": "Lifmunk",
+      "paldexNumber": "4",
+      "name": "Lifmunk",
+      "suitability": {
+        "Planting": 1,
+        "Handiwork": 1,
+        "Gathering": 1,
+        "Lumbering": 1,
+        "MedicineProduction": 1
+      },
+      "partnerSkill": {
+        "name": "Lifmunk Recoil",
+        "description": "When activated, leaps onto the player's head and uses a submachine gun to follows up player attacks.",
+        "tags": [
+          "active"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_Carbunclo_icon_normal.webp",
+      "elements": [
+        "Grass"
+      ]
+    },
+    {
+      "id": "Fuack",
+      "paldexNumber": "5",
+      "name": "Fuack",
+      "suitability": {
+        "Watering": 1,
+        "Handiwork": 1,
+        "Transporting": 1
+      },
+      "partnerSkill": {
+        "name": "Surfing Slam",
+        "description": "When activated, Fuack body surfs towards an enemy and slams into them.",
+        "tags": [
+          "active"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_BluePlatypus_icon_normal.webp",
+      "elements": [
+        "Water"
+      ]
+    },
+    {
+      "id": "Fuack_Ignis",
+      "paldexNumber": "5B",
+      "name": "Fuack Ignis",
+      "suitability": {
+        "Kindling": 2,
+        "Watering": 2,
+        "Handiwork": 1,
+        "Transporting": 1
+      },
+      "partnerSkill": {
+        "name": "Fire Tackle",
+        "description": "When activated, Fuack Ignis fire surfs towards an enemy and slams into them.",
+        "tags": [
+          "active"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_BluePlatypus_Fire_icon_normal.webp",
+      "elements": [
+        "Water",
+        "Fire"
+      ]
+    },
+    {
+      "id": "Vixy",
+      "paldexNumber": "6",
+      "name": "Vixy",
+      "suitability": {
+        "Gathering": 1,
+        "Farming": 1
+      },
+      "partnerSkill": {
+        "name": "Dig Here!",
+        "description": "Sometimes digs up items from the ground when assigned to Ranch.",
+        "tags": [
+          "ranch"
+        ]
+      },
+      "ranchDrops": [
+        "Pal Sphere",
+        "Arrow",
+        "Bone",
+        "Mega Sphere",
+        "Giga Sphere",
+        "Hyper Sphere"
+      ],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_CuteFox_icon_normal.webp",
+      "elements": [
+        "Neutral"
+      ]
+    },
+    {
+      "id": "Celaray",
+      "paldexNumber": "7",
+      "name": "Celaray",
+      "suitability": {
+        "Watering": 1,
+        "Transporting": 1
+      },
+      "partnerSkill": {
+        "name": "Zephyr Glider",
+        "description": "While in party, modifies the performance of the equipped glider. Prevents fall damage and extends the duration of high-speed gliding.",
+        "tags": [
+          "party"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_FlyingManta_icon_normal.webp",
+      "elements": [
+        "Water"
+      ]
+    },
+    {
+      "id": "Celaray_Lux",
+      "paldexNumber": "7B",
+      "name": "Celaray Lux",
+      "suitability": {
+        "Watering": 1,
+        "GeneratingElectricity": 2,
+        "Transporting": 1
+      },
+      "partnerSkill": {
+        "name": "Jolt Glider",
+        "description": "While in party, modifies the performance of the equipped glider. Prevents fall damage and extends the duration of high-speed gliding.",
+        "tags": [
+          "party"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_FlyingManta_Thunder_icon_normal.webp",
+      "elements": [
+        "Water",
+        "Electric"
+      ]
+    },
+    {
+      "id": "Cremis",
+      "paldexNumber": "8",
+      "name": "Cremis",
+      "suitability": {
+        "Gathering": 1,
+        "Farming": 2
+      },
+      "partnerSkill": {
+        "name": "Fluffy Wool",
+        "description": "While in party, increases Attack of Neutral Pals by (15~30)%. (Does not stack) Sometimes drops Wool when assigned to Ranch.",
+        "tags": [
+          "ranch",
+          "party"
+        ]
+      },
+      "ranchDrops": [
+        "Wool"
+      ],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_WoolFox_icon_normal.webp",
+      "elements": [
+        "Neutral"
+      ]
+    },
+    {
+      "id": "Croajiro",
+      "paldexNumber": "9",
+      "name": "Croajiro",
+      "suitability": {
+        "Watering": 1,
+        "Handiwork": 1,
+        "Gathering": 1,
+        "Transporting": 1
+      },
+      "partnerSkill": {
+        "name": "Leap Stance",
+        "description": "When activated, Croajiro Noct channels its loyalty and puffs up its abdomen to store energy. Climbing on top will propel the player high into the air. While airborne before landing, the player's Attack is increased by (50~86)%.",
+        "tags": [
+          "active"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_KendoFrog_icon_normal.webp",
+      "elements": [
+        "Water"
+      ]
+    },
+    {
+      "id": "Croajiro_Noct",
+      "paldexNumber": "9B",
+      "name": "Croajiro Noct",
+      "suitability": {
+        "Watering": 1,
+        "Handiwork": 2,
+        "Gathering": 1,
+        "Transporting": 1
+      },
+      "partnerSkill": {
+        "name": "Shadow Stance",
+        "description": "When activated, Croajiro Noct channels its loyalty and puffs up its abdomen to store energy. Climbing on top will propel the player high into the air. While in party, improves player's and Pals' Dark damage to enemy weak points by (25~40)%. (Does not stack)",
+        "tags": [
+          "party",
+          "active"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_KendoFrog_Dark_icon_normal.webp",
+      "elements": [
+        "Water",
+        "Dark"
+      ]
+    },
+    {
+      "id": "Herbil",
+      "paldexNumber": "10",
+      "name": "Herbil",
+      "suitability": {
+        "Planting": 1,
+        "Gathering": 1,
+        "Transporting": 1
+      },
+      "partnerSkill": {
+        "name": "Herbil Pulse",
+        "description": "While in party, Herbil uses its healing powers to restore (30~60)% of the player's Max Health when incapacitated.",
+        "tags": [
+          "party"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_LeafMomonga_icon_normal.webp",
+      "elements": [
+        "Grass",
+        "Neutral"
+      ]
+    },
+    {
+      "id": "Teafant",
+      "paldexNumber": "11",
+      "name": "Teafant",
+      "suitability": {
+        "Watering": 1
+      },
+      "partnerSkill": {
+        "name": "Soothing Shower",
+        "description": "While in party, restores (20~40)% of the player's Health when Health falls below 30%. (Does not stack) (120-second cooldown after activation)",
+        "tags": [
+          "party"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_Ganesha_icon_normal.webp",
+      "elements": [
+        "Water"
+      ]
+    },
+    {
+      "id": "Gumoss",
+      "paldexNumber": "12",
+      "name": "Gumoss",
+      "suitability": {
+        "Planting": 1
+      },
+      "partnerSkill": {
+        "name": "Logging Assistance",
+        "description": "While in party, improves logging efficiency by (30~50)% and reduces weight of all types of wood by (40~60)%. (Does not stack)",
+        "tags": [
+          "party"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_PlantSlime_icon_normal.webp",
+      "elements": [
+        "Grass",
+        "Ground"
+      ]
+    },
+    {
+      "id": "Pupperai",
+      "paldexNumber": "13",
+      "name": "Pupperai",
+      "suitability": {
+        "Gathering": 1,
+        "Lumbering": 1,
+        "Transporting": 1
+      },
+      "partnerSkill": {
+        "name": "Best Boy",
+        "description": "While in party, increases the player's melee weapon damage by (10~35)%. (Does not stack)",
+        "tags": [
+          "party"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_SamuraiDog_icon_normal.webp",
+      "elements": [
+        "Ground"
+      ]
+    },
+    {
+      "id": "Clovee",
+      "paldexNumber": "14",
+      "name": "Clovee",
+      "suitability": {
+        "Planting": 1,
+        "Gathering": 1
+      },
+      "partnerSkill": {
+        "name": "Happy Clover",
+        "description": "While at a base, increases the Gathering Work Suitability Level for all other Base Pals by +1. (Does not stack)",
+        "tags": [
+          "base"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_CloverFairy_icon_normal.webp",
+      "elements": [
+        "Grass",
+        "Neutral"
+      ]
+    },
+    {
+      "id": "Jolthog",
+      "paldexNumber": "15",
+      "name": "Jolthog",
+      "suitability": {
+        "GeneratingElectricity": 1
+      },
+      "partnerSkill": {
+        "name": "Jolt Bomb",
+        "description": "When activated, equips Jolthog to the player to be thrown at an enemy, causing an Electric explosion upon impact.",
+        "tags": [
+          "active"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_Hedgehog_icon_normal.webp",
+      "elements": [
+        "Electric"
+      ]
+    },
+    {
+      "id": "Jolthog_Cryst",
+      "paldexNumber": "15B",
+      "name": "Jolthog Cryst",
+      "suitability": {
+        "Cooling": 1
+      },
+      "partnerSkill": {
+        "name": "Cold Bomb",
+        "description": "When activated, equips Jolthog Cryst to the player to be thrown at an enemy, causing an Ice explosion upon impact.",
+        "tags": [
+          "active"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_Hedgehog_Ice_icon_normal.webp",
+      "elements": [
+        "Ice"
+      ]
+    },
+    {
+      "id": "Depresso",
+      "paldexNumber": "16",
+      "name": "Depresso",
+      "suitability": {
+        "Handiwork": 1,
+        "Mining": 1,
+        "Transporting": 1,
+        "Farming": 1
+      },
+      "partnerSkill": {
+        "name": "Caffeine Inoculation",
+        "description": "When activated, Depresso chugs an entire energy drink, increasing its Movement Speed and Work Speed by (100~900)%. Sometimes drops Venom Gland when assigned to Ranch.",
+        "tags": [
+          "ranch",
+          "active"
+        ]
+      },
+      "ranchDrops": [
+        "Venom Gland"
+      ],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_NegativeKoala_icon_normal.webp",
+      "elements": [
+        "Dark"
+      ]
+    },
+    {
+      "id": "Pengullet",
+      "paldexNumber": "17",
+      "name": "Pengullet",
+      "suitability": {
+        "Watering": 1,
+        "Handiwork": 1,
+        "Cooling": 1,
+        "Transporting": 1
+      },
+      "partnerSkill": {
+        "name": "Pengullet Launcher",
+        "description": "When activated, the player equips a Rocket Launcher to fire Pengullet as ammunition. Pengullet explodes on impact and is incapacitated.",
+        "tags": [
+          "active"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_Penguin_icon_normal.webp",
+      "elements": [
+        "Water",
+        "Ice"
+      ]
+    },
+    {
+      "id": "Pengullet_Lux",
+      "paldexNumber": "17B",
+      "name": "Pengullet Lux",
+      "suitability": {
+        "Watering": 1,
+        "GeneratingElectricity": 2,
+        "Handiwork": 1,
+        "Transporting": 1
+      },
+      "partnerSkill": {
+        "name": "Pengullet Lux Launcher",
+        "description": "When activated, the player equips Pengullet Lux to fire Rocket Launcher as ammunition. Pengullet Lux explodes on impact and is incapacitated.",
+        "tags": [
+          "active"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_Penguin_Electric_icon_normal.webp",
+      "elements": [
+        "Water",
+        "Electric"
+      ]
+    },
+    {
+      "id": "Penking",
+      "paldexNumber": "18",
+      "name": "Penking",
+      "suitability": {
+        "Watering": 2,
+        "Handiwork": 2,
+        "Mining": 3,
+        "Cooling": 2,
+        "Transporting": 3
+      },
+      "partnerSkill": {
+        "name": "Brave Sailor",
+        "description": "While in party, Fire Pals drop (40~80)% more items when defeated. (Does not stack)",
+        "tags": [
+          "party"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_CaptainPenguin_icon_normal.webp",
+      "elements": [
+        "Water",
+        "Ice"
+      ]
+    },
+    {
+      "id": "Penking_Lux",
+      "paldexNumber": "18B",
+      "name": "Penking Lux",
+      "suitability": {
+        "Watering": 2,
+        "GeneratingElectricity": 3,
+        "Handiwork": 2,
+        "Mining": 3,
+        "Transporting": 3
+      },
+      "partnerSkill": {
+        "name": "Unyielding Storm Commander",
+        "description": "While in party, improves player's and Pals' Water damage to enemy weak points by (25~40)%. (Does not stack)",
+        "tags": [
+          "party"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_CaptainPenguin_Black_icon_normal.webp",
+      "elements": [
+        "Water",
+        "Electric"
+      ]
+    },
+    {
+      "id": "Hoocrates",
+      "paldexNumber": "19",
+      "name": "Hoocrates",
+      "suitability": {
+        "Gathering": 1
+      },
+      "partnerSkill": {
+        "name": "Dark Knowledge",
+        "description": "While in party, increases Attack of Dark Pals by (15~30)%. (Does not stack)",
+        "tags": [
+          "party"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_WizardOwl_icon_normal.webp",
+      "elements": [
+        "Dark"
+      ]
+    },
+    {
+      "id": "Melpaca",
+      "paldexNumber": "20",
+      "name": "Melpaca",
+      "suitability": {
+        "Farming": 2
+      },
+      "partnerSkill": {
+        "name": "Pacapaca Wool",
+        "description": "Can be ridden. While in party, increases Kingpaca's Defense and Movement Speed. Sometimes drops Wool when assigned to Ranch.",
+        "tags": [
+          "ranch",
+          "party",
+          "mount"
+        ]
+      },
+      "ranchDrops": [
+        "Wool"
+      ],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_Alpaca_icon_normal.webp",
+      "elements": [
+        "Neutral"
+      ]
+    },
+    {
+      "id": "Kingpaca",
+      "paldexNumber": "21",
+      "name": "Kingpaca",
+      "suitability": {
+        "Gathering": 2
+      },
+      "partnerSkill": {
+        "name": "King of Muscles",
+        "description": "Can be ridden. This Pal's Defense and Movement Speed increase by (5~14)% for each Melpaca in party.",
+        "tags": [
+          "party",
+          "mount"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_KingAlpaca_icon_normal.webp",
+      "elements": [
+        "Neutral"
+      ]
+    },
+    {
+      "id": "Kingpaca_Cryst",
+      "paldexNumber": "21B",
+      "name": "Kingpaca Cryst",
+      "suitability": {
+        "Gathering": 2,
+        "Cooling": 4
+      },
+      "partnerSkill": {
+        "name": "Coldhearted King",
+        "description": "Can be ridden. This Pal's Defense and Movement Speed increase by (5~14)% for each Melpaca in party.",
+        "tags": [
+          "party",
+          "mount"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_KingAlpaca_Ice_icon_normal.webp",
+      "elements": [
+        "Ice"
+      ]
+    },
+    {
+      "id": "Daedream",
+      "paldexNumber": "22",
+      "name": "Daedream",
+      "suitability": {
+        "Handiwork": 1,
+        "Gathering": 1,
+        "Transporting": 1
+      },
+      "partnerSkill": {
+        "name": "Dream Chaser",
+        "description": "While in party, appears near the player. Attacks hostile enemies with Dark magic bullets. These bullets will not reduce the target's Health below 1.",
+        "tags": [
+          "party"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_DreamDemon_icon_normal.webp",
+      "elements": [
+        "Dark"
+      ]
+    },
+    {
+      "id": "Tanzee",
+      "paldexNumber": "23",
+      "name": "Tanzee",
+      "suitability": {
+        "Planting": 1,
+        "Handiwork": 1,
+        "Gathering": 1,
+        "Lumbering": 1,
+        "Transporting": 1
+      },
+      "partnerSkill": {
+        "name": "Cheery Rifle",
+        "description": "When activated, Tanzee will mercilessly fire an assault rifle at nearby enemies for a limited time.",
+        "tags": [
+          "active"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_Monkey_icon_normal.webp",
+      "elements": [
+        "Grass"
+      ]
+    },
+    {
+      "id": "Tanzee_Ignis",
+      "paldexNumber": "23B",
+      "name": "Tanzee Ignis",
+      "suitability": {
+        "Kindling": 1,
+        "Handiwork": 1,
+        "Lumbering": 1,
+        "Transporting": 1
+      },
+      "partnerSkill": {
+        "name": "Chipper Chimp Gunfire",
+        "description": "When activated, Tanzee Ignis will mercilessly fire a Fire assault rifle at nearby enemies for a limited time.",
+        "tags": [
+          "active"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_Monkey_Fire_icon_normal.webp",
+      "elements": [
+        "Fire"
+      ]
+    },
+    {
+      "id": "Nox",
+      "paldexNumber": "24",
+      "name": "Nox",
+      "suitability": {
+        "Gathering": 1
+      },
+      "partnerSkill": {
+        "name": "Kuudere",
+        "description": "When activated, detects the location of nearby Pal Effigies.",
+        "tags": [
+          "active"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_NightFox_icon_normal.webp",
+      "elements": [
+        "Dark"
+      ]
+    },
+    {
+      "id": "Flambelle",
+      "paldexNumber": "25",
+      "name": "Flambelle",
+      "suitability": {
+        "Kindling": 1,
+        "Handiwork": 1,
+        "Transporting": 1,
+        "Farming": 1
+      },
+      "partnerSkill": {
+        "name": "Magma Tears",
+        "description": "While in party, recovers Health of the player and Party Pals by (0.1~0.5)% per second outside of combat. (Does not stack) Sometimes drops Flame Organ when assigned to Ranch.",
+        "tags": [
+          "ranch",
+          "party"
+        ]
+      },
+      "ranchDrops": [
+        "Flame Organ"
+      ],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_LavaGirl_icon_normal.webp",
+      "elements": [
+        "Fire"
+      ]
+    },
+    {
+      "id": "Rooby",
+      "paldexNumber": "26",
+      "name": "Rooby",
+      "suitability": {
+        "Kindling": 1,
+        "Farming": 1
+      },
+      "partnerSkill": {
+        "name": "Tiny Spark",
+        "description": "While in party, increases Defense of Fire Pals by (15~30)%. (Does not stack) Sometimes drops Flame Organ when assigned to Ranch.",
+        "tags": [
+          "ranch",
+          "party"
+        ]
+      },
+      "ranchDrops": [
+        "Flame Organ"
+      ],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_FlameBambi_icon_normal.webp",
+      "elements": [
+        "Fire"
+      ]
+    },
+    {
+      "id": "Mau",
+      "paldexNumber": "27",
+      "name": "Mau",
+      "suitability": {
+        "Gathering": 1,
+        "Farming": 1
+      },
+      "partnerSkill": {
+        "name": "Gold Digger",
+        "description": "Sometimes digs up Gold Coin when assigned to Ranch.",
+        "tags": [
+          "ranch"
+        ]
+      },
+      "ranchDrops": [
+        "Gold Coin"
+      ],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_Bastet_icon_normal.webp",
+      "elements": [
+        "Dark"
+      ]
+    },
+    {
+      "id": "Mau_Cryst",
+      "paldexNumber": "27B",
+      "name": "Mau Cryst",
+      "suitability": {
+        "Cooling": 1,
+        "Farming": 1
+      },
+      "partnerSkill": {
+        "name": "Icy Whispers",
+        "description": "Sometimes drops Ice Organ when assigned to Ranch.",
+        "tags": [
+          "ranch"
+        ]
+      },
+      "ranchDrops": [
+        "Ice Organ"
+      ],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_Bastet_Ice_icon_normal.webp",
+      "elements": [
+        "Ice"
+      ]
+    },
+    {
+      "id": "Rushoar",
+      "paldexNumber": "28",
+      "name": "Rushoar",
+      "suitability": {
+        "Mining": 1
+      },
+      "partnerSkill": {
+        "name": "Hard Head",
+        "description": "Can be ridden. While mounted, increases efficiency of destroying Stone by (500~2000)%.",
+        "tags": [
+          "mount"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_Boar_icon_normal.webp",
+      "elements": [
+        "Ground"
+      ]
+    },
+    {
+      "id": "Foxparks",
+      "paldexNumber": "29",
+      "name": "Foxparks",
+      "suitability": {
+        "Kindling": 1
+      },
+      "partnerSkill": {
+        "name": "Huggy Fire",
+        "description": "When activated, equips to the player and transforms into a flamethrower.",
+        "tags": [
+          "active"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_Kitsunebi_icon_normal.webp",
+      "elements": [
+        "Fire"
+      ]
+    },
+    {
+      "id": "Foxparks_Cryst",
+      "paldexNumber": "29B",
+      "name": "Foxparks Cryst",
+      "suitability": {
+        "Cooling": 2
+      },
+      "partnerSkill": {
+        "name": "Huggy Frost",
+        "description": "When activated, equips to the player and attacks using frigid air.",
+        "tags": [
+          "active"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_Kitsunebi_Ice_icon_normal.webp",
+      "elements": [
+        "Ice"
+      ]
+    },
+    {
+      "id": "Killamari",
+      "paldexNumber": "30",
+      "name": "Killamari",
+      "suitability": {
+        "Watering": 1,
+        "Gathering": 1,
+        "Transporting": 2
+      },
+      "partnerSkill": {
+        "name": "Fried Squid",
+        "description": "While in party, modifies the performance of the equipped glider. Enables gentle floating while gliding for an extended time.",
+        "tags": [
+          "party"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_NegativeOctopus_icon_normal.webp",
+      "elements": [
+        "Dark",
+        "Water"
+      ]
+    },
+    {
+      "id": "Killamari_Primo",
+      "paldexNumber": "30B",
+      "name": "Killamari Primo",
+      "suitability": {
+        "Watering": 1,
+        "Gathering": 1,
+        "Transporting": 2
+      },
+      "partnerSkill": {
+        "name": "Fried Killamari",
+        "description": "While in party, modifies the performance of the equipped glider. Enables gentle floating while gliding for an extended time.",
+        "tags": [
+          "party"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_NegativeOctopus_Neutral_icon_normal.webp",
+      "elements": [
+        "Neutral",
+        "Water"
+      ]
+    },
+    {
+      "id": "Fuddler",
+      "paldexNumber": "31",
+      "name": "Fuddler",
+      "suitability": {
+        "Handiwork": 1,
+        "Mining": 1,
+        "Transporting": 1
+      },
+      "partnerSkill": {
+        "name": "Mining Assistance",
+        "description": "While in party, improves player mining efficiency by (30~60)% and reduces Stone weight by (80~100)%. (Does not stack)",
+        "tags": [
+          "party"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_CuteMole_icon_normal.webp",
+      "elements": [
+        "Ground"
+      ]
+    },
+    {
+      "id": "Eikthyrdeer",
+      "paldexNumber": "32",
+      "name": "Eikthyrdeer",
+      "suitability": {
+        "Lumbering": 2
+      },
+      "partnerSkill": {
+        "name": "Guardian of the Forest",
+        "description": "Can be ridden. Can perform a double jump while mounted and increases lumbering efficiency by (220~500)%.",
+        "tags": [
+          "mount"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_Deer_icon_normal.webp",
+      "elements": [
+        "Neutral"
+      ]
+    },
+    {
+      "id": "Eikthyrdeer_Terra",
+      "paldexNumber": "32B",
+      "name": "Eikthyrdeer Terra",
+      "suitability": {
+        "Lumbering": 2
+      },
+      "partnerSkill": {
+        "name": "Guardian of the Golden Forest",
+        "description": "Can be ridden. Can perform a double jump while mounted. While at a base, increases the Lumbering Work Suitability Level for all other Base Pals by +1 (Does not stack)",
+        "tags": [
+          "base",
+          "mount"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_Deer_Ground_icon_normal.webp",
+      "elements": [
+        "Ground"
+      ]
+    },
+    {
+      "id": "Direhowl",
+      "paldexNumber": "33",
+      "name": "Direhowl",
+      "suitability": {
+        "Gathering": 1
+      },
+      "partnerSkill": {
+        "name": "Direhowl Rider",
+        "description": "Can be ridden. Moves slightly faster than most mounts.",
+        "tags": [
+          "mount"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_Garm_icon_normal.webp",
+      "elements": [
+        "Neutral"
+      ]
+    },
+    {
+      "id": "Caprity",
+      "paldexNumber": "34",
+      "name": "Caprity",
+      "suitability": {
+        "Planting": 2,
+        "Farming": 1
+      },
+      "partnerSkill": {
+        "name": "Berry Picker",
+        "description": "Sometimes drops Red Berries from its back when assigned to Ranch. While in party, restores (100~200) Pal’s Hunger to the Pal with the lowest Hunger every 5 minutes. (Does not stack)",
+        "tags": [
+          "ranch",
+          "party"
+        ]
+      },
+      "ranchDrops": [
+        "Red Berries"
+      ],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_BerryGoat_icon_normal.webp",
+      "elements": [
+        "Grass"
+      ]
+    },
+    {
+      "id": "Caprity_Noct",
+      "paldexNumber": "34B",
+      "name": "Caprity Noct",
+      "suitability": {
+        "Planting": 2,
+        "Farming": 1
+      },
+      "partnerSkill": {
+        "name": "Venom Picker",
+        "description": "Sometimes drops Venom Gland from its back when assigned to Ranch. While in party, restores (100~200) Pal’s Hunger to the Pal with the lowest Hunger every 5 minutes. (Does not stack)",
+        "tags": [
+          "ranch",
+          "party"
+        ]
+      },
+      "ranchDrops": [
+        "Venom Gland"
+      ],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_BerryGoat_Dark_icon_normal.webp",
+      "elements": [
+        "Dark"
+      ]
+    },
+    {
+      "id": "Swee",
+      "paldexNumber": "35",
+      "name": "Swee",
+      "suitability": {
+        "Gathering": 1,
+        "Cooling": 1
+      },
+      "partnerSkill": {
+        "name": "Fluffy",
+        "description": "While in party, increases Attack and Defense of Sweepa.",
+        "tags": [
+          "party"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_MopBaby_icon_normal.webp",
+      "elements": [
+        "Ice"
+      ]
+    },
+    {
+      "id": "Sweepa",
+      "paldexNumber": "36",
+      "name": "Sweepa",
+      "suitability": {
+        "Gathering": 2,
+        "Cooling": 3
+      },
+      "partnerSkill": {
+        "name": "King of Fluff",
+        "description": "Can be ridden. This Pal's Attack and Defense increase by (12~24)% for each Swee in party.",
+        "tags": [
+          "party",
+          "mount"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_MopKing_icon_normal.webp",
+      "elements": [
+        "Ice"
+      ]
+    },
+    {
+      "id": "Turtacle",
+      "paldexNumber": "37",
+      "name": "Turtacle",
+      "suitability": {
+        "Watering": 2,
+        "Mining": 1,
+        "Transporting": 1
+      },
+      "partnerSkill": {
+        "name": "Spikey Carrier",
+        "description": "While in party, reduces Ore weight by (80~100)%. (Does not stack)",
+        "tags": [
+          "party"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_TentacleTurtle_icon_normal.webp",
+      "elements": [
+        "Water"
+      ]
+    },
+    {
+      "id": "Turtacle_Terra",
+      "paldexNumber": "37B",
+      "name": "Turtacle Terra",
+      "suitability": {
+        "Watering": 2,
+        "Mining": 3,
+        "Transporting": 1
+      },
+      "partnerSkill": {
+        "name": "Shiny Hauler",
+        "description": "While in party, reduces weight of Sulfur and Coal by (80~100)%. Also improves player's and Pals' Ground damage to enemy weak points by (80~100)%. (Does not stack)",
+        "tags": [
+          "party"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_TentacleTurtle_Ground_icon_normal.webp",
+      "elements": [
+        "Water",
+        "Ground"
+      ]
+    },
+    {
+      "id": "Hangyu",
+      "paldexNumber": "38",
+      "name": "Hangyu",
+      "suitability": {
+        "Handiwork": 1,
+        "Gathering": 1,
+        "Transporting": 2
+      },
+      "partnerSkill": {
+        "name": "Flying Trapeze",
+        "description": "While in party, modifies the performance of the equipped glider. Enables slow ascension while gliding.",
+        "tags": [
+          "party"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_WindChimes_icon_normal.webp",
+      "elements": [
+        "Ground"
+      ]
+    },
+    {
+      "id": "Hangyu_Cryst",
+      "paldexNumber": "38B",
+      "name": "Hangyu Cryst",
+      "suitability": {
+        "Handiwork": 3,
+        "Gathering": 2,
+        "Cooling": 2,
+        "Transporting": 3
+      },
+      "partnerSkill": {
+        "name": "Winter Trapeze",
+        "description": "While in party, modifies the performance of the equipped glider. Enables slow ascension while gliding.",
+        "tags": [
+          "party"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_WindChimes_Ice_icon_normal.webp",
+      "elements": [
+        "Ice"
+      ]
+    },
+    {
+      "id": "Woolipop",
+      "paldexNumber": "39",
+      "name": "Woolipop",
+      "suitability": {
+        "Farming": 1
+      },
+      "partnerSkill": {
+        "name": "Candy Pop",
+        "description": "Sometimes drops Cotton Candy when assigned to Ranch. While at a base, reduces Hunger depletion rate of Base Pals by (-10~-20)%. (Does not stack)",
+        "tags": [
+          "base",
+          "ranch"
+        ]
+      },
+      "ranchDrops": [
+        "Cotton Candy"
+      ],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_SweetsSheep_icon_normal.webp",
+      "elements": [
+        "Neutral"
+      ]
+    },
+    {
+      "id": "Woolipop_Terra",
+      "paldexNumber": "39B",
+      "name": "Woolipop Terra",
+      "suitability": {
+        "Farming": 1
+      },
+      "partnerSkill": {
+        "name": "Bitter Pop",
+        "description": "Sometimes drops Caramel Cotton Candy when assigned to Ranch. While at a base, reduces Hunger depletion rate of Base Pals by (-15~-25)%. (Does not stack)",
+        "tags": [
+          "base",
+          "ranch"
+        ]
+      },
+      "ranchDrops": [
+        "Caramel Cotton Candy"
+      ],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_SweetsSheep_Ground_icon_normal.webp",
+      "elements": [
+        "Ground"
+      ]
+    },
+    {
+      "id": "Mozzarina",
+      "paldexNumber": "40",
+      "name": "Mozzarina",
+      "suitability": {
+        "Farming": 2
+      },
+      "partnerSkill": {
+        "name": "Milk Maker",
+        "description": "Sometimes drops Milk when assigned to Ranch.",
+        "tags": [
+          "ranch"
+        ]
+      },
+      "ranchDrops": [
+        "Milk"
+      ],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_CowPal_icon_normal.webp",
+      "elements": [
+        "Neutral"
+      ]
+    },
+    {
+      "id": "Azurobe",
+      "paldexNumber": "41",
+      "name": "Azurobe",
+      "suitability": {
+        "Watering": 4
+      },
+      "partnerSkill": {
+        "name": "Waterwing Dance",
+        "description": "Can be ridden to travel on water. While mounted, changes the player's attack type to Water and increases Attack by (5~20)%.",
+        "tags": [
+          "mount"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_BlueDragon_icon_normal.webp",
+      "elements": [
+        "Water",
+        "Dragon"
+      ]
+    },
+    {
+      "id": "Azurobe_Cryst",
+      "paldexNumber": "41B",
+      "name": "Azurobe Cryst",
+      "suitability": {
+        "Cooling": 4
+      },
+      "partnerSkill": {
+        "name": "Icewing Dance",
+        "description": "Can be ridden to travel on water. While mounted, changes the player’s attack type to Ice and increases Attack by (5~20)%.",
+        "tags": [
+          "mount"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_BlueDragon_Ice_icon_normal.webp",
+      "elements": [
+        "Ice",
+        "Dragon"
+      ]
+    },
+    {
+      "id": "Sparkit",
+      "paldexNumber": "42",
+      "name": "Sparkit",
+      "suitability": {
+        "GeneratingElectricity": 1,
+        "Handiwork": 1,
+        "Transporting": 1,
+        "Farming": 1
+      },
+      "partnerSkill": {
+        "name": "Static Electricity",
+        "description": "While in party, increases Attack of Electric Pals by (15~30)%. (Does not stack) Sometimes drops Electric Organ when assigned to Ranch.",
+        "tags": [
+          "ranch",
+          "party"
+        ]
+      },
+      "ranchDrops": [
+        "Electric Organ"
+      ],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_ElecCat_icon_normal.webp",
+      "elements": [
+        "Electric"
+      ]
+    },
+    {
+      "id": "Kelpsea",
+      "paldexNumber": "43",
+      "name": "Kelpsea",
+      "suitability": {
+        "Watering": 1,
+        "Farming": 1
+      },
+      "partnerSkill": {
+        "name": "Aqua Spout",
+        "description": "While in party, increases Attack of Water Pals by (15~30)%. (Does not stack) Sometimes drops Aquatic Pal Fluids when assigned to Ranch.",
+        "tags": [
+          "ranch",
+          "party"
+        ]
+      },
+      "ranchDrops": [
+        "Aquatic Pal Fluids"
+      ],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_Kelpie_icon_normal.webp",
+      "elements": [
+        "Water"
+      ]
+    },
+    {
+      "id": "Kelpsea_Ignis",
+      "paldexNumber": "43B",
+      "name": "Kelpsea Ignis",
+      "suitability": {
+        "Kindling": 1,
+        "Farming": 1
+      },
+      "partnerSkill": {
+        "name": "Lava Spout",
+        "description": "While in party, increases Attack of Fire Pals by (15~30)%. (Does not stack) Sometimes drops Flame Organ when assigned to Ranch.",
+        "tags": [
+          "ranch",
+          "party"
+        ]
+      },
+      "ranchDrops": [
+        "Flame Organ"
+      ],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_Kelpie_Fire_icon_normal.webp",
+      "elements": [
+        "Fire"
+      ]
+    },
+    {
+      "id": "Ribbuny",
+      "paldexNumber": "44",
+      "name": "Ribbuny",
+      "suitability": {
+        "Handiwork": 1,
+        "Gathering": 1,
+        "Transporting": 1
+      },
+      "partnerSkill": {
+        "name": "Happy-Go-Lucky Bunny",
+        "description": "While in party, increases Attack of Neutral Pals by (15~30)%. (Does not stack) While at a base, increases the Handiwork Work Suitability Level for all other Base Pals by +1. (Does not stack)",
+        "tags": [
+          "base",
+          "party"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_PinkRabbit_icon_normal.webp",
+      "elements": [
+        "Neutral"
+      ]
+    },
+    {
+      "id": "Ribbuny_Botan",
+      "paldexNumber": "44B",
+      "name": "Ribbuny Botan",
+      "suitability": {
+        "Planting": 2,
+        "Handiwork": 2,
+        "Gathering": 2,
+        "Transporting": 1
+      },
+      "partnerSkill": {
+        "name": "Ground 'n' Pound",
+        "description": "While in party, improves player's and Pals' Grass damage to enemy weak points by (25~40)%. (Does not stack) Increases efficiency by (200~400)% when working at a Weapon Workbench, Weapon Assembly Line, or other related facilities.",
+        "tags": [
+          "party"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_PinkRabbit_Grass_icon_normal.webp",
+      "elements": [
+        "Grass"
+      ]
+    },
+    {
+      "id": "Jelliette",
+      "paldexNumber": "45",
+      "name": "Jelliette",
+      "suitability": {
+        "Watering": 2,
+        "Handiwork": 1,
+        "Transporting": 1
+      },
+      "partnerSkill": {
+        "name": "Jelliette Drop",
+        "description": "While in party, increases items obtained from fishing by (55~95)%. While Jelliette and Jellroy are in your base, Jelliette's watering speed increases by (50~120)%. (Does not stack)",
+        "tags": [
+          "party"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_JellyfishFairy_icon_normal.webp",
+      "elements": [
+        "Water"
+      ]
+    },
+    {
+      "id": "Jellroy",
+      "paldexNumber": "46",
+      "name": "Jellroy",
+      "suitability": {
+        "Watering": 2,
+        "Handiwork": 1,
+        "MedicineProduction": 1,
+        "Transporting": 1
+      },
+      "partnerSkill": {
+        "name": "Jellroy Drop",
+        "description": "While in party, increases items obtained from salvaging by (55~95)%. While Jelliette and Jellroy are in your base, Jellroy's watering speed increases by (50~120)%. (Does not stack)",
+        "tags": [
+          "party"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_JellyfishGhost_icon_normal.webp",
+      "elements": [
+        "Water",
+        "Dark"
+      ]
+    },
+    {
+      "id": "Amione",
+      "paldexNumber": "47",
+      "name": "Amione",
+      "suitability": {
+        "Watering": 1,
+        "Handiwork": 2,
+        "Transporting": 1
+      },
+      "partnerSkill": {
+        "name": "Magical Twin Powers",
+        "description": "While at a base, increases the Watering Work Suitability Level for all other Base Pals by +1. (Does not stack)",
+        "tags": [
+          "base"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_ClioneTwins_icon_normal.webp",
+      "elements": [
+        "Water"
+      ]
+    },
+    {
+      "id": "Gloopie",
+      "paldexNumber": "48",
+      "name": "Gloopie",
+      "suitability": {
+        "Watering": 2,
+        "Handiwork": 2,
+        "Transporting": 2
+      },
+      "partnerSkill": {
+        "name": "Sticky Princess",
+        "description": "While in party, the capture gauge decreases (12~35)% more slowly while the bars are not overlapping during the fishing minigame. (Does not stack)",
+        "tags": [
+          "party"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_OctopusGirl_icon_normal.webp",
+      "elements": [
+        "Water",
+        "Dark"
+      ]
+    },
+    {
+      "id": "Gloopie_Primo",
+      "paldexNumber": "48B",
+      "name": "Gloopie Primo",
+      "suitability": {
+        "Watering": 2,
+        "Handiwork": 2,
+        "Transporting": 2
+      },
+      "partnerSkill": {
+        "name": "Cephalo-Princess",
+        "description": "While in party, increases Defense of Water Pals by (15~30)%. (Does not stack)",
+        "tags": [
+          "party"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_OctopusGirl_Neutral_icon_normal.webp",
+      "elements": [
+        "Water",
+        "Neutral"
+      ]
+    },
+    {
+      "id": "Galeclaw",
+      "paldexNumber": "49",
+      "name": "Galeclaw",
+      "suitability": {
+        "Gathering": 2
+      },
+      "partnerSkill": {
+        "name": "Galeclaw Glider",
+        "description": "While in party, modifies the performance of the equipped glider. Enables high-speed gliding and allows shooting with the right hand.",
+        "tags": [
+          "party"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_Eagle_icon_normal.webp",
+      "elements": [
+        "Neutral"
+      ]
+    },
+    {
+      "id": "Wispaw",
+      "paldexNumber": "50",
+      "name": "Wispaw",
+      "suitability": {
+        "Handiwork": 2,
+        "Lumbering": 1,
+        "MedicineProduction": 1,
+        "Transporting": 1
+      },
+      "partnerSkill": {
+        "name": "Death-Cheating Feline",
+        "description": "While in party, increases the capture rate when awarded a back bonus. (Does not stack)",
+        "tags": [
+          "party"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_GhostBlackCat_icon_normal.webp",
+      "elements": [
+        "Dark"
+      ]
+    },
+    {
+      "id": "Nitewing",
+      "paldexNumber": "51",
+      "name": "Nitewing",
+      "suitability": {
+        "Gathering": 2
+      },
+      "partnerSkill": {
+        "name": "Travel Companion",
+        "description": "Can be ridden as a flying mount.",
+        "tags": [
+          "mount"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_HawkBird_icon_normal.webp",
+      "elements": [
+        "Neutral"
+      ]
+    },
+    {
+      "id": "Tombat",
+      "paldexNumber": "52",
+      "name": "Tombat",
+      "suitability": {
+        "Gathering": 2,
+        "Mining": 3,
+        "Transporting": 2
+      },
+      "partnerSkill": {
+        "name": "Ultrasonic Sensor",
+        "description": "When activated, uses ultrasonic waves to detect nearby dungeons, treasure chests, and scrap.",
+        "tags": [
+          "active"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_CatBat_icon_normal.webp",
+      "elements": [
+        "Dark"
+      ]
+    },
+    {
+      "id": "Tocotoco",
+      "paldexNumber": "53",
+      "name": "Tocotoco",
+      "suitability": {
+        "Gathering": 1
+      },
+      "partnerSkill": {
+        "name": "Eggbomb Launcher",
+        "description": "When activated, equips to the player and transforms into an egg launcher.",
+        "tags": [
+          "active"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_ColorfulBird_icon_normal.webp",
+      "elements": [
+        "Neutral"
+      ]
+    },
+    {
+      "id": "Univolt",
+      "paldexNumber": "54",
+      "name": "Univolt",
+      "suitability": {
+        "GeneratingElectricity": 3,
+        "Lumbering": 1
+      },
+      "partnerSkill": {
+        "name": "Swift Deity",
+        "description": "Can be ridden. While in party, improves player's and Pals' Electric damage to weak points by (25~40)%. (Does not stack)",
+        "tags": [
+          "party",
+          "mount"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_Kirin_icon_normal.webp",
+      "elements": [
+        "Electric"
+      ]
+    },
+    {
+      "id": "Univolt_Cryst",
+      "paldexNumber": "54B",
+      "name": "Univolt Cryst",
+      "suitability": {
+        "Lumbering": 3,
+        "Cooling": 6
+      },
+      "partnerSkill": {
+        "name": "Frigid Deity",
+        "description": "Can be ridden. While mounted, changes the player’s attack type to Ice and increases Attack by (5~20)%.",
+        "tags": [
+          "mount"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_Kirin_Ice_icon_normal.webp",
+      "elements": [
+        "Ice"
+      ]
+    },
+    {
+      "id": "Gobfin",
+      "paldexNumber": "55",
+      "name": "Gobfin",
+      "suitability": {
+        "Watering": 2,
+        "Handiwork": 2,
+        "Transporting": 1
+      },
+      "partnerSkill": {
+        "name": "Angry Shark",
+        "description": "When activated, attacks targeted enemy with Aqua Gun. When this Pal uses Aqua Gun, it has a x(1.1~2.5) damage multiplier. While in party, increases the player's Attack by (10~20)%.",
+        "tags": [
+          "party",
+          "active"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_SharkKid_icon_normal.webp",
+      "elements": [
+        "Water"
+      ]
+    },
+    {
+      "id": "Gobfin_Ignis",
+      "paldexNumber": "55B",
+      "name": "Gobfin Ignis",
+      "suitability": {
+        "Kindling": 2,
+        "Handiwork": 2,
+        "Transporting": 1
+      },
+      "partnerSkill": {
+        "name": "Angry Shark",
+        "description": "When activated, attacks targeted enemy with Spirit Fire. When this Pal uses Spirit Fire, it has a x(1.1~2.5) damage multiplier. While in party, increases the player's Attack by (10~20)%.",
+        "tags": [
+          "party",
+          "active"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_SharkKid_Fire_icon_normal.webp",
+      "elements": [
+        "Fire"
+      ]
+    },
+    {
+      "id": "Loupmoon",
+      "paldexNumber": "56",
+      "name": "Loupmoon",
+      "suitability": {
+        "Handiwork": 2
+      },
+      "partnerSkill": {
+        "name": "Dark Gleam Strike",
+        "description": "When activated, attacks targeted enemy with Jumping Claw. When this Pal uses Jumping Claw, it has a x(1.1~2.5) damage multiplier. While in party, increases the player's melee weapon attack speed by (15~30)%. (Does not stack)",
+        "tags": [
+          "party",
+          "active"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_Werewolf_icon_normal.webp",
+      "elements": [
+        "Dark"
+      ]
+    },
+    {
+      "id": "Loupmoon_Cryst",
+      "paldexNumber": "56B",
+      "name": "Loupmoon Cryst",
+      "suitability": {
+        "Handiwork": 4,
+        "Cooling": 4
+      },
+      "partnerSkill": {
+        "name": "Frozen Gleam Strike",
+        "description": "When activated, attacks targeted enemy with Snow Claw. When this Pal uses Snow Claw, it has a x(1.1~2.5) damage multiplier. While in party, increases the player's melee weapon attack speed by (15~30)%. (Does not stack)",
+        "tags": [
+          "party",
+          "active"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_Werewolf_Ice_icon_normal.webp",
+      "elements": [
+        "Ice"
+      ]
+    },
+    {
+      "id": "Cawgnito",
+      "paldexNumber": "57",
+      "name": "Cawgnito",
+      "suitability": {
+        "Lumbering": 2,
+        "Farming": 1
+      },
+      "partnerSkill": {
+        "name": "Eerie Nightstreaker",
+        "description": "When activated, grants Night Vision to see in dark places. Activate again to turn off. Sometimes digs up Bone when assigned to Ranch.",
+        "tags": [
+          "ranch",
+          "active"
+        ]
+      },
+      "ranchDrops": [
+        "Bone"
+      ],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_DarkCrow_icon_normal.webp",
+      "elements": [
+        "Dark"
+      ]
+    },
+    {
+      "id": "Arsox",
+      "paldexNumber": "58",
+      "name": "Arsox",
+      "suitability": {
+        "Kindling": 3,
+        "Lumbering": 2
+      },
+      "partnerSkill": {
+        "name": "Warm Body",
+        "description": "Can be ridden. While in party, the player gains Cold Resistance +2. (Does not stack)",
+        "tags": [
+          "party",
+          "mount"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_FlameBuffalo_icon_normal.webp",
+      "elements": [
+        "Fire"
+      ]
+    },
+    {
+      "id": "Muffly",
+      "paldexNumber": "59",
+      "name": "Muffly",
+      "suitability": {
+        "Cooling": 2,
+        "Transporting": 1
+      },
+      "partnerSkill": {
+        "name": "Fluffy Flutterer",
+        "description": "While in party, increases the capture rate of Pals afflicted with Freeze. (Does not stack)",
+        "tags": [
+          "party"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_FluffyBird_icon_normal.webp",
+      "elements": [
+        "Ice"
+      ]
+    },
+    {
+      "id": "Bristla",
+      "paldexNumber": "60",
+      "name": "Bristla",
+      "suitability": {
+        "Planting": 2,
+        "Handiwork": 2,
+        "Gathering": 2,
+        "MedicineProduction": 2,
+        "Transporting": 1
+      },
+      "partnerSkill": {
+        "name": "Princess Gaze",
+        "description": "While in party, increases Attack of Grass Pals by (15~30)%. (Does not stack)",
+        "tags": [
+          "party"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_LittleBriarRose_icon_normal.webp",
+      "elements": [
+        "Grass"
+      ]
+    },
+    {
+      "id": "Cinnamoth",
+      "paldexNumber": "61",
+      "name": "Cinnamoth",
+      "suitability": {
+        "Planting": 2,
+        "Gathering": 2,
+        "MedicineProduction": 2
+      },
+      "partnerSkill": {
+        "name": "Mysterious Scales",
+        "description": "When activated, attacks the targeted enemy with Poison Fog. While at a base, increases the Farming Work Suitability Level for all other Base Pals by +1. (Does not stack)",
+        "tags": [
+          "base",
+          "active"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_CuteButterfly_icon_normal.webp",
+      "elements": [
+        "Grass"
+      ]
+    },
+    {
+      "id": "Puffolt",
+      "paldexNumber": "62",
+      "name": "Puffolt",
+      "suitability": {
+        "GeneratingElectricity": 2,
+        "Transporting": 1
+      },
+      "partnerSkill": {
+        "name": "Crackle Booster",
+        "description": "While at a base, increases the Generating Electricity Work Suitability Level for all other Base Pals by +1. (Does not stack)",
+        "tags": [
+          "base"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_ElecPomeranian_icon_normal.webp",
+      "elements": [
+        "Electric"
+      ]
+    },
+    {
+      "id": "Elphidran",
+      "paldexNumber": "63",
+      "name": "Elphidran",
+      "suitability": {
+        "Lumbering": 3
+      },
+      "partnerSkill": {
+        "name": "Amicable Holy Dragon",
+        "description": "Can be ridden as a flying mount. While flying, Movement Speed is increased. While in party, Dark Pals drop (40~80)% more items when defeated. (Does not stack)",
+        "tags": [
+          "party",
+          "mount"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_FairyDragon_icon_normal.webp",
+      "elements": [
+        "Dragon"
+      ]
+    },
+    {
+      "id": "Elphidran_Aqua",
+      "paldexNumber": "63B",
+      "name": "Elphidran Aqua",
+      "suitability": {
+        "Watering": 4,
+        "Lumbering": 3
+      },
+      "partnerSkill": {
+        "name": "Amicable Water Dragon",
+        "description": "Can be ridden as a flying mount. While flying, Movement Speed is increased. While in party, player and party Pals take (15~30)% less Fire damage and are immune to Burn. (Does not stack)",
+        "tags": [
+          "party",
+          "mount"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_FairyDragon_Water_icon_normal.webp",
+      "elements": [
+        "Dragon",
+        "Water"
+      ]
+    },
+    {
+      "id": "Vanwyrm",
+      "paldexNumber": "64",
+      "name": "Vanwyrm",
+      "suitability": {
+        "Kindling": 2,
+        "Transporting": 3
+      },
+      "partnerSkill": {
+        "name": "Aerial Marauder",
+        "description": "Can be ridden as a flying mount. While in party, increases damage player deals to enemy weak points by (20~40)%. (Does not stack)",
+        "tags": [
+          "party",
+          "mount"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_BirdDragon_icon_normal.webp",
+      "elements": [
+        "Fire",
+        "Dark"
+      ]
+    },
+    {
+      "id": "Vanwyrm_Cryst",
+      "paldexNumber": "64B",
+      "name": "Vanwyrm Cryst",
+      "suitability": {
+        "Cooling": 2,
+        "Transporting": 3
+      },
+      "partnerSkill": {
+        "name": "Aerial Marauder",
+        "description": "Can be ridden as a flying mount. While in party, increases damage player deals to enemy weak points by (30~50)%. (Does not stack)",
+        "tags": [
+          "party",
+          "mount"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_BirdDragon_Ice_icon_normal.webp",
+      "elements": [
+        "Ice",
+        "Dark"
+      ]
+    },
+    {
+      "id": "Felbat",
+      "paldexNumber": "65",
+      "name": "Felbat",
+      "suitability": {
+        "MedicineProduction": 3
+      },
+      "partnerSkill": {
+        "name": "Life Steal",
+        "description": "While fighting together, grants the player and Felbat a life steal effect that restores (5~9)% of damage dealt as Health.",
+        "tags": [
+          "party"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_CatVampire_icon_normal.webp",
+      "elements": [
+        "Dark"
+      ]
+    },
+    {
+      "id": "Vaelet",
+      "paldexNumber": "66",
+      "name": "Vaelet",
+      "suitability": {
+        "Planting": 3,
+        "Handiwork": 3,
+        "Gathering": 3,
+        "MedicineProduction": 3,
+        "Transporting": 2,
+        "Farming": 2
+      },
+      "partnerSkill": {
+        "name": "Purification of Gaia",
+        "description": "While in party, Ground Pals drop (40~80)% more items when defeated. (Does not stack) Sometimes drops various seeds when assigned to Ranch.",
+        "tags": [
+          "ranch",
+          "party"
+        ]
+      },
+      "ranchDrops": [
+        "Tomato Seeds",
+        "Wheat Seeds",
+        "Potato Seeds",
+        "Carrot Seeds",
+        "Onion Seeds",
+        "Lettuce Seeds"
+      ],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_VioletFairy_icon_normal.webp",
+      "elements": [
+        "Grass"
+      ]
+    },
+    {
+      "id": "Beegarde",
+      "paldexNumber": "67",
+      "name": "Beegarde",
+      "suitability": {
+        "Planting": 2,
+        "Handiwork": 2,
+        "Gathering": 3,
+        "Lumbering": 2,
+        "MedicineProduction": 2,
+        "Transporting": 2,
+        "Farming": 3
+      },
+      "partnerSkill": {
+        "name": "Worker Bee",
+        "description": "While in party, increases Elizabee's Attack. Sometimes drops Honey when assigned to Ranch.",
+        "tags": [
+          "ranch",
+          "party"
+        ]
+      },
+      "ranchDrops": [
+        "Honey"
+      ],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_SoldierBee_icon_normal.webp",
+      "elements": [
+        "Grass"
+      ]
+    },
+    {
+      "id": "Elizabee",
+      "paldexNumber": "68",
+      "name": "Elizabee",
+      "suitability": {
+        "Planting": 4,
+        "Handiwork": 4,
+        "Gathering": 4,
+        "Lumbering": 3,
+        "MedicineProduction": 4
+      },
+      "partnerSkill": {
+        "name": "Queen Bee Command",
+        "description": "This Pal's Attack increases by (12~24)% for each Beegarde in party.",
+        "tags": [
+          "party"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_QueenBee_icon_normal.webp",
+      "elements": [
+        "Grass"
+      ]
+    },
+    {
+      "id": "Lovander",
+      "paldexNumber": "69",
+      "name": "Lovander",
+      "suitability": {
+        "Handiwork": 3,
+        "Mining": 2,
+        "MedicineProduction": 3,
+        "Transporting": 2
+      },
+      "partnerSkill": {
+        "name": "Heart Drain",
+        "description": "While fighting together, grants the player and Lovander a life steal effect that restores (5~9)% of damage dealt as Health.",
+        "tags": [
+          "party"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_PinkLizard_icon_normal.webp",
+      "elements": [
+        "Dark"
+      ]
+    },
+    {
+      "id": "Grintale",
+      "paldexNumber": "70",
+      "name": "Grintale",
+      "suitability": {
+        "Gathering": 3
+      },
+      "partnerSkill": {
+        "name": "Glaring Cat's Eye",
+        "description": "Can be ridden. While in party, picking up a Pal Egg has a (50~75)% chance of receiving one extra. (Does not stack)",
+        "tags": [
+          "party",
+          "mount"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_NaughtyCat_icon_normal.webp",
+      "elements": [
+        "Neutral"
+      ]
+    },
+    {
+      "id": "Tarantriss",
+      "paldexNumber": "71",
+      "name": "Tarantriss",
+      "suitability": {
+        "Handiwork": 3,
+        "Gathering": 3,
+        "MedicineProduction": 2,
+        "Transporting": 2
+      },
+      "partnerSkill": {
+        "name": "Tarantriss’ Web",
+        "description": "Can be ridden. Can double jump while mounted. Additionally, can shoot spider web to grapple and move at high speed.",
+        "tags": [
+          "mount"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_PurpleSpider_icon_normal.webp",
+      "elements": [
+        "Dark"
+      ]
+    },
+    {
+      "id": "Polapup",
+      "paldexNumber": "72",
+      "name": "Polapup",
+      "suitability": {
+        "Watering": 3,
+        "Cooling": 4
+      },
+      "partnerSkill": {
+        "name": "Rider of the Snowy Mountain",
+        "description": "Can be ridden. Movement Speed is increased by (80~160)% while mounted on snow. Can also slide quickly down slopes.",
+        "tags": [
+          "mount"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_IceSeal_icon_normal.webp",
+      "elements": [
+        "Ice",
+        "Water"
+      ]
+    },
+    {
+      "id": "Polapup_Terra",
+      "paldexNumber": "72B",
+      "name": "Polapup Terra",
+      "suitability": {
+        "Mining": 4,
+        "Cooling": 4
+      },
+      "partnerSkill": {
+        "name": "Snowy Mountain Slider",
+        "description": "Can be ridden. Movement Speed is increased by (80~160)% while mounted on snow. Can also slide quickly down slopes. While it starts out slow, the top speed it can hit while sliding is no joke.",
+        "tags": [
+          "mount"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_IceSeal_Ground_icon_normal.webp",
+      "elements": [
+        "Ice",
+        "Ground"
+      ]
+    },
+    {
+      "id": "Leezpunk",
+      "paldexNumber": "73",
+      "name": "Leezpunk",
+      "suitability": {
+        "Handiwork": 2,
+        "Gathering": 1,
+        "Transporting": 1
+      },
+      "partnerSkill": {
+        "name": "Too Cool to be Seen",
+        "description": "When activated, Leezpunk and the player become invisible, making them undetectable to enemies for (10~20) seconds.",
+        "tags": [
+          "active"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_LizardMan_icon_normal.webp",
+      "elements": [
+        "Dark"
+      ]
+    },
+    {
+      "id": "Leezpunk_Ignis",
+      "paldexNumber": "73B",
+      "name": "Leezpunk Ignis",
+      "suitability": {
+        "Kindling": 2,
+        "Handiwork": 2,
+        "Gathering": 1,
+        "Transporting": 1
+      },
+      "partnerSkill": {
+        "name": "Too Cool to be Seen",
+        "description": "When activated, Leezpunk Ignis and the player become invisible, making them undetectable to enemies for (10~20) seconds.",
+        "tags": [
+          "active"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_LizardMan_Fire_icon_normal.webp",
+      "elements": [
+        "Fire"
+      ]
+    },
+    {
+      "id": "Gorirat",
+      "paldexNumber": "74",
+      "name": "Gorirat",
+      "suitability": {
+        "Handiwork": 2,
+        "Lumbering": 3,
+        "Transporting": 3
+      },
+      "partnerSkill": {
+        "name": "Full-Power Gorilla Mode",
+        "description": "When activated, unleashes a primal fury that increases Gorirat's Attack by (75~300)% for a limited time.",
+        "tags": [
+          "active"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_Gorilla_icon_normal.webp",
+      "elements": [
+        "Neutral"
+      ]
+    },
+    {
+      "id": "Gorirat_Terra",
+      "paldexNumber": "74B",
+      "name": "Gorirat Terra",
+      "suitability": {
+        "Handiwork": 2,
+        "Mining": 3,
+        "Transporting": 3
+      },
+      "partnerSkill": {
+        "name": "Full-Power Gorilla Pound",
+        "description": "While in party, increases the player's climbing speed by (50~100)%. (Does not stack)",
+        "tags": [
+          "party"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_Gorilla_Ground_icon_normal.webp",
+      "elements": [
+        "Ground"
+      ]
+    },
+    {
+      "id": "Surfent",
+      "paldexNumber": "75",
+      "name": "Surfent",
+      "suitability": {
+        "Watering": 3,
+        "Farming": 2
+      },
+      "partnerSkill": {
+        "name": "Swift Swimmer",
+        "description": "Can be ridden to travel on water. Sometimes drops Leather when assigned to Ranch.",
+        "tags": [
+          "ranch",
+          "mount"
+        ]
+      },
+      "ranchDrops": [
+        "Leather"
+      ],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_Serpent_icon_normal.webp",
+      "elements": [
+        "Water"
+      ]
+    },
+    {
+      "id": "Surfent_Terra",
+      "paldexNumber": "75B",
+      "name": "Surfent Terra",
+      "suitability": {
+        "Gathering": 3
+      },
+      "partnerSkill": {
+        "name": "Sand Swimmer",
+        "description": "Can be ridden. While in party, the player's attacks inflict Muddy (2~6). (Does not stack)",
+        "tags": [
+          "party",
+          "mount"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_Serpent_Ground_icon_normal.webp",
+      "elements": [
+        "Ground"
+      ]
+    },
+    {
+      "id": "Robinquill",
+      "paldexNumber": "76",
+      "name": "Robinquill",
+      "suitability": {
+        "Planting": 2,
+        "Handiwork": 3,
+        "Gathering": 3,
+        "Lumbering": 2,
+        "MedicineProduction": 1,
+        "Transporting": 2
+      },
+      "partnerSkill": {
+        "name": "Grounded Archer",
+        "description": "While in party, increases the player's bow damage by (10~35)%. (Does not stack)",
+        "tags": [
+          "party"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_RobinHood_icon_normal.webp",
+      "elements": [
+        "Grass"
+      ]
+    },
+    {
+      "id": "Robinquill_Terra",
+      "paldexNumber": "76B",
+      "name": "Robinquill Terra",
+      "suitability": {
+        "Handiwork": 3,
+        "Gathering": 3,
+        "Lumbering": 2,
+        "MedicineProduction": 2,
+        "Transporting": 2
+      },
+      "partnerSkill": {
+        "name": "Master Archer",
+        "description": "While in party, increases the player's bow charge speed by (15~30)%. (Does not stack)",
+        "tags": [
+          "party"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_RobinHood_Ground_icon_normal.webp",
+      "elements": [
+        "Grass",
+        "Ground"
+      ]
+    },
+    {
+      "id": "Flopie",
+      "paldexNumber": "77",
+      "name": "Flopie",
+      "suitability": {
+        "Planting": 2,
+        "Handiwork": 2,
+        "Gathering": 2,
+        "MedicineProduction": 1,
+        "Transporting": 1
+      },
+      "partnerSkill": {
+        "name": "Helper Bunny",
+        "description": "While in party, appears near the player. Automatically picks up nearby items.",
+        "tags": [
+          "party"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_FlowerRabbit_icon_normal.webp",
+      "elements": [
+        "Grass"
+      ]
+    },
+    {
+      "id": "Wixen",
+      "paldexNumber": "78",
+      "name": "Wixen",
+      "suitability": {
+        "Kindling": 3,
+        "Handiwork": 3,
+        "Transporting": 2
+      },
+      "partnerSkill": {
+        "name": "Lord Fox",
+        "description": "When activated, Wixen changes the player's attack type to Fire and increases Attack by (30~50)%.",
+        "tags": [
+          "active"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_FoxMage_icon_normal.webp",
+      "elements": [
+        "Fire"
+      ]
+    },
+    {
+      "id": "Wixen_Noct",
+      "paldexNumber": "78B",
+      "name": "Wixen Noct",
+      "suitability": {
+        "Kindling": 4,
+        "Handiwork": 4,
+        "Transporting": 2
+      },
+      "partnerSkill": {
+        "name": "Black Fox Lord",
+        "description": "When activated, Wixen Noct changes the player's attack type to Dark and increases Attack by (30~50)%.",
+        "tags": [
+          "active"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_FoxMage_Dark_icon_normal.webp",
+      "elements": [
+        "Fire",
+        "Dark"
+      ]
+    },
+    {
+      "id": "Katress",
+      "paldexNumber": "79",
+      "name": "Katress",
+      "suitability": {
+        "Handiwork": 3,
+        "MedicineProduction": 3,
+        "Transporting": 2
+      },
+      "partnerSkill": {
+        "name": "Mystical Black Magic",
+        "description": "While in party, Neutral Pals drop (40~80)% more items when defeated. Also has a (10~50)% chance to prevent Pal Sphere consumption when thrown. (Does not stack)",
+        "tags": [
+          "party"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_CatMage_icon_normal.webp",
+      "elements": [
+        "Dark"
+      ]
+    },
+    {
+      "id": "Katress_Ignis",
+      "paldexNumber": "79B",
+      "name": "Katress Ignis",
+      "suitability": {
+        "Kindling": 3,
+        "Handiwork": 3,
+        "MedicineProduction": 3,
+        "Transporting": 2
+      },
+      "partnerSkill": {
+        "name": "Blazing Black Magic",
+        "description": "While at a base, increases the Kindling Work Suitability Level for all other Base Pals by +1. (Does not stack)",
+        "tags": [
+          "base"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_CatMage_Fire_icon_normal.webp",
+      "elements": [
+        "Dark",
+        "Fire"
+      ]
+    },
+    {
+      "id": "Helzephyr",
+      "paldexNumber": "80",
+      "name": "Helzephyr",
+      "suitability": {
+        "Transporting": 4
+      },
+      "partnerSkill": {
+        "name": "Wings of Death",
+        "description": "Can be ridden as a flying mount. While mounted, changes the player’s attack type to Dark and increases Attack by (5~20)%.",
+        "tags": [
+          "mount"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_HadesBird_icon_normal.webp",
+      "elements": [
+        "Dark"
+      ]
+    },
+    {
+      "id": "Helzephyr_Lux",
+      "paldexNumber": "80B",
+      "name": "Helzephyr Lux",
+      "suitability": {
+        "GeneratingElectricity": 4,
+        "Transporting": 5
+      },
+      "partnerSkill": {
+        "name": "Wings of Thunder",
+        "description": "Can be ridden as a flying mount. While mounted, changes the player’s attack type to Electric and increases Attack by (5~20)%.",
+        "tags": [
+          "mount"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_HadesBird_Electric_icon_normal.webp",
+      "elements": [
+        "Dark",
+        "Electric"
+      ]
+    },
+    {
+      "id": "Elgrove",
+      "paldexNumber": "81",
+      "name": "Elgrove",
+      "suitability": {
+        "Planting": 3,
+        "Gathering": 2,
+        "Lumbering": 3,
+        "Mining": 2,
+        "Transporting": 3
+      },
+      "partnerSkill": {
+        "name": "Mother Nature's Menace",
+        "description": "When activated, Elgrove changes the player's attack type to Grass and increases Attack by (30~50)%.",
+        "tags": [
+          "active"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_GrassMinotaur_icon_normal.webp",
+      "elements": [
+        "Grass"
+      ]
+    },
+    {
+      "id": "Elgrove_Cryst",
+      "paldexNumber": "81B",
+      "name": "Elgrove Cryst",
+      "suitability": {
+        "Lumbering": 3,
+        "Mining": 3,
+        "Cooling": 5,
+        "Transporting": 3
+      },
+      "partnerSkill": {
+        "name": "Father Winter's Threat",
+        "description": "While in party, grants the player the ability to Freeze enemies afflicted with Soak in one strike.",
+        "tags": [
+          "party"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_GrassMinotaur_Ice_icon_normal.webp",
+      "elements": [
+        "Ice"
+      ]
+    },
+    {
+      "id": "Lunaris",
+      "paldexNumber": "82",
+      "name": "Lunaris",
+      "suitability": {
+        "Handiwork": 4,
+        "Gathering": 2,
+        "Transporting": 2
+      },
+      "partnerSkill": {
+        "name": "Antigravity",
+        "description": "While in party, spheres home in on Pals, and carrying capacity increases by (300~600). (Does not stack)",
+        "tags": [
+          "party"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_Mutant_icon_normal.webp",
+      "elements": [
+        "Neutral"
+      ]
+    },
+    {
+      "id": "Fenglope",
+      "paldexNumber": "83",
+      "name": "Fenglope",
+      "suitability": {
+        "Lumbering": 3
+      },
+      "partnerSkill": {
+        "name": "Wind and Clouds",
+        "description": "Can be ridden. Can double jump while mounted.",
+        "tags": [
+          "mount"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_FengyunDeeper_icon_normal.webp",
+      "elements": [
+        "Neutral"
+      ]
+    },
+    {
+      "id": "Fenglope_Lux",
+      "paldexNumber": "83B",
+      "name": "Fenglope Lux",
+      "suitability": {
+        "GeneratingElectricity": 5,
+        "Lumbering": 4
+      },
+      "partnerSkill": {
+        "name": "Stormcloud",
+        "description": "Can be ridden. Can double jump while mounted. While in party, Water Pals drop (40~80)% more items when defeated. (Does not stack)",
+        "tags": [
+          "party",
+          "mount"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_FengyunDeeper_Electric_icon_normal.webp",
+      "elements": [
+        "Electric"
+      ]
+    },
+    {
+      "id": "Dinossom",
+      "paldexNumber": "84",
+      "name": "Dinossom",
+      "suitability": {
+        "Planting": 3,
+        "Lumbering": 3
+      },
+      "partnerSkill": {
+        "name": "Fragrant Dragon",
+        "description": "Can be ridden. While in party, increase Defense of Dragon Pals by (15~30)%. (Does not stack)",
+        "tags": [
+          "party",
+          "mount"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_FlowerDinosaur_icon_normal.webp",
+      "elements": [
+        "Grass",
+        "Dragon"
+      ]
+    },
+    {
+      "id": "Dinossom_Lux",
+      "paldexNumber": "84B",
+      "name": "Dinossom Lux",
+      "suitability": {
+        "GeneratingElectricity": 3,
+        "Lumbering": 4
+      },
+      "partnerSkill": {
+        "name": "Thunder Dragon",
+        "description": "Can be ridden. While in party, increases Defense of Electric Pals by (15~30)%. (Does not stack)",
+        "tags": [
+          "party",
+          "mount"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_FlowerDinosaur_Electric_icon_normal.webp",
+      "elements": [
+        "Electric",
+        "Dragon"
+      ]
+    },
+    {
+      "id": "Bushi",
+      "paldexNumber": "85",
+      "name": "Bushi",
+      "suitability": {
+        "Kindling": 2,
+        "Handiwork": 2,
+        "Gathering": 1,
+        "Lumbering": 3,
+        "Transporting": 2
+      },
+      "partnerSkill": {
+        "name": "Brandish Blade",
+        "description": "When activated, attacks targeted enemy with Iaigiri. When this Pal uses Iaigiri, it has a x(1.1~2.5) damage multiplier.",
+        "tags": [
+          "active"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_Ronin_icon_normal.webp",
+      "elements": [
+        "Fire"
+      ]
+    },
+    {
+      "id": "Bushi_Noct",
+      "paldexNumber": "85B",
+      "name": "Bushi Noct",
+      "suitability": {
+        "Kindling": 2,
+        "Handiwork": 2,
+        "Gathering": 1,
+        "Lumbering": 5,
+        "Transporting": 2
+      },
+      "partnerSkill": {
+        "name": "Void Blade",
+        "description": "When activated, attacks targeted enemy with Iaigiri. When this Pal uses Iaigiri, it has a x(1.1~2.5) damage multiplier. While in party, increases the player's melee weapon damage by (30~65)% but only when not in combat. (Does not stack)",
+        "tags": [
+          "party",
+          "active"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_Ronin_Dark_icon_normal.webp",
+      "elements": [
+        "Fire",
+        "Dark"
+      ]
+    },
+    {
+      "id": "Munchill",
+      "paldexNumber": "86",
+      "name": "Munchill",
+      "suitability": {
+        "Watering": 2,
+        "Cooling": 3,
+        "Transporting": 1
+      },
+      "partnerSkill": {
+        "name": "Icy Maw",
+        "description": "While in party, reduces the weight of ingredient and food by (30~60)%. When paired with another Ice Pal, their Rot Speed also reduces by (-30~-80)%. (Does not stack)",
+        "tags": [
+          "party"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_IceCrocodile_icon_normal.webp",
+      "elements": [
+        "Ice",
+        "Water"
+      ]
+    },
+    {
+      "id": "Mammorest",
+      "paldexNumber": "87",
+      "name": "Mammorest",
+      "suitability": {
+        "Planting": 4,
+        "Lumbering": 4,
+        "Mining": 4
+      },
+      "partnerSkill": {
+        "name": "Gaia Crusher",
+        "description": "Can be ridden. While mounted, increases logging efficiency by (220~500)% and mining efficiency by (500~2000)%.",
+        "tags": [
+          "mount"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_GrassMammoth_icon_normal.webp",
+      "elements": [
+        "Grass",
+        "Ground"
+      ]
+    },
+    {
+      "id": "Mammorest_Cryst",
+      "paldexNumber": "87B",
+      "name": "Mammorest Cryst",
+      "suitability": {
+        "Lumbering": 5,
+        "Mining": 4,
+        "Cooling": 5
+      },
+      "partnerSkill": {
+        "name": "Ice Crusher",
+        "description": "Can be ridden. While mounted, increases logging efficiency by (220~500)% and mining efficiency by (500~2000)%.",
+        "tags": [
+          "mount"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_GrassMammoth_Ice_icon_normal.webp",
+      "elements": [
+        "Ice",
+        "Ground"
+      ]
+    },
+    {
+      "id": "Finsider",
+      "paldexNumber": "88",
+      "name": "Finsider",
+      "suitability": {
+        "Watering": 2,
+        "Transporting": 1
+      },
+      "partnerSkill": {
+        "name": "Water Gun",
+        "description": "When activated, Finsider changes the player's attack type to Water and increases Attack by (30~50)%.",
+        "tags": [
+          "active"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_StuffedShark_icon_normal.webp",
+      "elements": [
+        "Water"
+      ]
+    },
+    {
+      "id": "Finsider_Ignis",
+      "paldexNumber": "88B",
+      "name": "Finsider Ignis",
+      "suitability": {
+        "Kindling": 2,
+        "Watering": 2,
+        "Transporting": 1
+      },
+      "partnerSkill": {
+        "name": "Ember Chamber",
+        "description": "While in party, Finsider Ignis helps carry supplies, reducing the weight of weapons in your inventory by (60~100)%. Also improves player's and Pals' Fire damage to enemy weak points by (25~40)%. (Does not stack)",
+        "tags": [
+          "party"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_StuffedShark_Fire_icon_normal.webp",
+      "elements": [
+        "Water",
+        "Fire"
+      ]
+    },
+    {
+      "id": "Petallia",
+      "paldexNumber": "89",
+      "name": "Petallia",
+      "suitability": {
+        "Planting": 4,
+        "Handiwork": 3,
+        "Gathering": 3,
+        "MedicineProduction": 4,
+        "Transporting": 2
+      },
+      "partnerSkill": {
+        "name": "Blessing of the Flower Spirit",
+        "description": "When activated, soothing blossoms restore the player's Health by (75~85)%. While at a base, increases the Planting Work Suitability Level for all other Base Pals by +1. (Does not stack)",
+        "tags": [
+          "base",
+          "active"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_FlowerDoll_icon_normal.webp",
+      "elements": [
+        "Grass"
+      ]
+    },
+    {
+      "id": "Petallia_Ignis",
+      "paldexNumber": "89B",
+      "name": "Petallia Ignis",
+      "suitability": {
+        "Kindling": 4,
+        "Handiwork": 3,
+        "Gathering": 3,
+        "MedicineProduction": 4,
+        "Transporting": 2
+      },
+      "partnerSkill": {
+        "name": "Passion of the Flower Spirit",
+        "description": "When activated, soothing blossoms restore the player's Health by (80~90)%. While in party, player and party Pals take (15~30)% less Grass damage, and are immune to Ivy-Covered. (Does not stack)",
+        "tags": [
+          "party",
+          "active"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_FlowerDoll_Fire_icon_normal.webp",
+      "elements": [
+        "Grass",
+        "Fire"
+      ]
+    },
+    {
+      "id": "Leafan",
+      "paldexNumber": "90",
+      "name": "Leafan",
+      "suitability": {
+        "Planting": 3,
+        "Handiwork": 3,
+        "Gathering": 3,
+        "Transporting": 2
+      },
+      "partnerSkill": {
+        "name": "Selfless Discipline",
+        "description": "This Pal's Attack and Defense increase by (2~6)% for each other Grass Pal in your party.",
+        "tags": [
+          "party"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_PandaGirl_icon_normal.webp",
+      "elements": [
+        "Grass"
+      ]
+    },
+    {
+      "id": "Incineram",
+      "paldexNumber": "91",
+      "name": "Incineram",
+      "suitability": {
+        "Kindling": 3,
+        "Handiwork": 2,
+        "Mining": 3,
+        "Transporting": 2
+      },
+      "partnerSkill": {
+        "name": "Flameclaw Hunter",
+        "description": "When activated, attacks the targeted enemy with Hellfire Claw. When this Pal uses Hellfire Claw, it has a x(1.1~2.5) damage multiplier.",
+        "tags": [
+          "active"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_Baphomet_icon_normal.webp",
+      "elements": [
+        "Fire",
+        "Dark"
+      ]
+    },
+    {
+      "id": "Incineram_Noct",
+      "paldexNumber": "91B",
+      "name": "Incineram Noct",
+      "suitability": {
+        "Handiwork": 3,
+        "Mining": 4,
+        "Transporting": 3
+      },
+      "partnerSkill": {
+        "name": "Darkclaw Hunter",
+        "description": "When activated, attacks the targeted enemy with Nightmare Claw. When this Pal uses Nightmare Claw, it has a x(1.1~2.5) damage multiplier.",
+        "tags": [
+          "active"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_Baphomet_Dark_icon_normal.webp",
+      "elements": [
+        "Dark"
+      ]
+    },
+    {
+      "id": "Dazzi",
+      "paldexNumber": "92",
+      "name": "Dazzi",
+      "suitability": {
+        "GeneratingElectricity": 3,
+        "Handiwork": 2,
+        "Transporting": 2
+      },
+      "partnerSkill": {
+        "name": "Lady of Lightning",
+        "description": "While in party, appears near the player. Attacks hostile enemies with Electric bolts. These bolts will not reduce the target's Health below 1.",
+        "tags": [
+          "party"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_RaijinDaughter_icon_normal.webp",
+      "elements": [
+        "Electric"
+      ]
+    },
+    {
+      "id": "Dazzi_Noct",
+      "paldexNumber": "92B",
+      "name": "Dazzi Noct",
+      "suitability": {
+        "GeneratingElectricity": 1,
+        "Handiwork": 1,
+        "MedicineProduction": 1,
+        "Transporting": 2
+      },
+      "partnerSkill": {
+        "name": "Lady of Dark Lightning",
+        "description": "While in party, appears near the player. Attacks hostile enemies with Dark bolts. These bolts will not reduce the target's Health below 1.",
+        "tags": [
+          "party"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_RaijinDaughter_Water_icon_normal.webp",
+      "elements": [
+        "Dark",
+        "Electric"
+      ]
+    },
+    {
+      "id": "Pyrin",
+      "paldexNumber": "93",
+      "name": "Pyrin",
+      "suitability": {
+        "Kindling": 4,
+        "Lumbering": 2
+      },
+      "partnerSkill": {
+        "name": "Red Hare",
+        "description": "Can be ridden. While mounted, changes the player’s attack type to Fire and increases Attack by (5~20)%.",
+        "tags": [
+          "mount"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_FireKirin_icon_normal.webp",
+      "elements": [
+        "Fire"
+      ]
+    },
+    {
+      "id": "Pyrin_Noct",
+      "paldexNumber": "93B",
+      "name": "Pyrin Noct",
+      "suitability": {
+        "Kindling": 4,
+        "Lumbering": 3
+      },
+      "partnerSkill": {
+        "name": "Black Hare",
+        "description": "Can be ridden. While mounted, changes the player’s attack type toDark and increases Attack by (5~20)%.",
+        "tags": [
+          "mount"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_FireKirin_Dark_icon_normal.webp",
+      "elements": [
+        "Fire",
+        "Dark"
+      ]
+    },
+    {
+      "id": "Relaxaurus",
+      "paldexNumber": "94",
+      "name": "Relaxaurus",
+      "suitability": {
+        "Watering": 3,
+        "Transporting": 3
+      },
+      "partnerSkill": {
+        "name": "Hungry Missile",
+        "description": "Can be ridden. Can rapidly fire a missile launcher while mounted.",
+        "tags": [
+          "mount"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_LazyDragon_icon_normal.webp",
+      "elements": [
+        "Dragon",
+        "Water"
+      ]
+    },
+    {
+      "id": "Relaxaurus_Lux",
+      "paldexNumber": "94B",
+      "name": "Relaxaurus Lux",
+      "suitability": {
+        "GeneratingElectricity": 4,
+        "Transporting": 3
+      },
+      "partnerSkill": {
+        "name": "Missile Party",
+        "description": "Can be ridden. Can rapidly fire a missile launcher while mounted.",
+        "tags": [
+          "mount"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_LazyDragon_Electric_icon_normal.webp",
+      "elements": [
+        "Dragon",
+        "Electric"
+      ]
+    },
+    {
+      "id": "Foxcicle",
+      "paldexNumber": "95",
+      "name": "Foxcicle",
+      "suitability": {
+        "Cooling": 4,
+        "Farming": 3
+      },
+      "partnerSkill": {
+        "name": "Aurora Guide",
+        "description": "While in party, increases Attack of Ice Pals by (15~30)%. (Does not stack) Sometimes drops Ice Organ when assigned to Ranch.",
+        "tags": [
+          "ranch",
+          "party"
+        ]
+      },
+      "ranchDrops": [
+        "Ice Organ"
+      ],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_IceFox_icon_normal.webp",
+      "elements": [
+        "Ice"
+      ]
+    },
+    {
+      "id": "Beakon",
+      "paldexNumber": "96",
+      "name": "Beakon",
+      "suitability": {
+        "GeneratingElectricity": 4,
+        "Gathering": 2,
+        "Transporting": 5
+      },
+      "partnerSkill": {
+        "name": "Thunderous",
+        "description": "Can be ridden as a flying mount. While mounted, changes the player's attack type to Electric and increases Attack by (5~20)%. This Pal’s Movement Speed increases by (5~25)% for each other Electric Pal in your party. (Excluding Beakon)",
+        "tags": [
+          "party",
+          "mount"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_ThunderBird_icon_normal.webp",
+      "elements": [
+        "Electric"
+      ]
+    },
+    {
+      "id": "Beakon_Cryst",
+      "paldexNumber": "96B",
+      "name": "Beakon Cryst",
+      "suitability": {
+        "Gathering": 2,
+        "Cooling": 5,
+        "Transporting": 5
+      },
+      "partnerSkill": {
+        "name": "Coldsnap",
+        "description": "Can be ridden as a flying mount. While mounted, changes the player's attack type to Ice and increases Attack by (5~20)%. This Pal’s Movement Speed increases by (5~25)% for each other Ice Pal in your party. (Excluding Beakon Cryst)",
+        "tags": [
+          "party",
+          "mount"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_ThunderBird_Ice_icon_normal.webp",
+      "elements": [
+        "Ice"
+      ]
+    },
+    {
+      "id": "Ghangler",
+      "paldexNumber": "97",
+      "name": "Ghangler",
+      "suitability": {
+        "Watering": 5,
+        "Transporting": 2
+      },
+      "partnerSkill": {
+        "name": "Master of Darkness",
+        "description": "Can be ridden to travel on water. This Pal’s Movement Speed increases by (5~25)% for each other Dark or Water Pal in your party. (Excluding Ghangler)",
+        "tags": [
+          "party",
+          "mount"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_GhostAnglerfish_icon_normal.webp",
+      "elements": [
+        "Dark",
+        "Water"
+      ]
+    },
+    {
+      "id": "Ghangler_Ignis",
+      "paldexNumber": "97B",
+      "name": "Ghangler Ignis",
+      "suitability": {
+        "Kindling": 5,
+        "Watering": 5,
+        "Transporting": 2
+      },
+      "partnerSkill": {
+        "name": "Abyssal Celebrity Chef",
+        "description": "Can be ridden to travel on water. This Pal’s Movement Speed increases by (5~25)% for each other Fire or Water Pal in your party. (Excluding Ghangler Ignis)",
+        "tags": [
+          "party",
+          "mount"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_GhostAnglerfish_Fire_icon_normal.webp",
+      "elements": [
+        "Fire",
+        "Water"
+      ]
+    },
+    {
+      "id": "Rayhound",
+      "paldexNumber": "98",
+      "name": "Rayhound",
+      "suitability": {
+        "GeneratingElectricity": 4
+      },
+      "partnerSkill": {
+        "name": "Lightning Shepherd",
+        "description": "Can be ridden. Can perform a double jump while mounted. This Pal’s Movement Speed increases by (5~25)% for each other Electric Pal in your party. (Excluding Rayhound)",
+        "tags": [
+          "party",
+          "mount"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_ThunderDog_icon_normal.webp",
+      "elements": [
+        "Electric"
+      ]
+    },
+    {
+      "id": "Rayhound_Cryst",
+      "paldexNumber": "98B",
+      "name": "Rayhound Cryst",
+      "suitability": {
+        "Cooling": 3
+      },
+      "partnerSkill": {
+        "name": "Snow Shepherd",
+        "description": "Can be ridden. Can perform a double jump while mounted. While in party, increases Defense of Ice Pals by (15~30)%. (Does not stack)",
+        "tags": [
+          "party",
+          "mount"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_ThunderDog_Ice_icon_normal.webp",
+      "elements": [
+        "Ice"
+      ]
+    },
+    {
+      "id": "Menasting",
+      "paldexNumber": "99",
+      "name": "Menasting",
+      "suitability": {
+        "Lumbering": 3,
+        "Mining": 5
+      },
+      "partnerSkill": {
+        "name": "Steel Scorpion",
+        "description": "While in party, player's Defense increases by (5~10)%, and Electric Pals drop (40~80)% more items when defeated. (Does not stack)",
+        "tags": [
+          "party"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_DarkScorpion_icon_normal.webp",
+      "elements": [
+        "Dark",
+        "Ground"
+      ]
+    },
+    {
+      "id": "Menasting_Terra",
+      "paldexNumber": "99B",
+      "name": "Menasting Terra",
+      "suitability": {
+        "Lumbering": 3,
+        "Mining": 6
+      },
+      "partnerSkill": {
+        "name": "Golden Scorpion",
+        "description": "While in party, player's Defense increases by (5~10)%, and Electric Pals drop (40~80)% more items when defeated. (Does not stack)",
+        "tags": [
+          "party"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_DarkScorpion_Ground_icon_normal.webp",
+      "elements": [
+        "Ground"
+      ]
+    },
+    {
+      "id": "Needoll",
+      "paldexNumber": "100",
+      "name": "Needoll",
+      "suitability": {
+        "Planting": 3,
+        "Gathering": 3,
+        "Transporting": 1
+      },
+      "partnerSkill": {
+        "name": "Hug Me Please",
+        "description": "While in party, increases player's and Pals' damage to enemies afflicted with Ivy-Covered by (50~65)%. (Does not stack)",
+        "tags": [
+          "party"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_CactusDoll_icon_normal.webp",
+      "elements": [
+        "Grass"
+      ]
+    },
+    {
+      "id": "Needoll_Noct",
+      "paldexNumber": "100B",
+      "name": "Needoll Noct",
+      "suitability": {
+        "Planting": 3,
+        "Gathering": 3,
+        "Transporting": 1
+      },
+      "partnerSkill": {
+        "name": "Hug You So Much",
+        "description": "While in party, the player's attacks inflict Ivy-Covered (2~6). (Does not stack)",
+        "tags": [
+          "party"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_CactusDoll_Dark_icon_normal.webp",
+      "elements": [
+        "Dark",
+        "Grass"
+      ]
+    },
+    {
+      "id": "Reindrix",
+      "paldexNumber": "101",
+      "name": "Reindrix",
+      "suitability": {
+        "Lumbering": 3,
+        "Cooling": 3
+      },
+      "partnerSkill": {
+        "name": "Cool Body",
+        "description": "Can be ridden. While in party, the player gains Heat Resistance +2. (Does not stack)",
+        "tags": [
+          "party",
+          "mount"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_IceDeer_icon_normal.webp",
+      "elements": [
+        "Ice"
+      ]
+    },
+    {
+      "id": "Mossanda",
+      "paldexNumber": "102",
+      "name": "Mossanda",
+      "suitability": {
+        "Planting": 3,
+        "Handiwork": 2,
+        "Lumbering": 4,
+        "Transporting": 4
+      },
+      "partnerSkill": {
+        "name": "Grenadier Panda",
+        "description": "Can be ridden. Can rapidly fire a grenade launcher while mounted.",
+        "tags": [
+          "mount"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_GrassPanda_icon_normal.webp",
+      "elements": [
+        "Grass"
+      ]
+    },
+    {
+      "id": "Mossanda_Lux",
+      "paldexNumber": "102B",
+      "name": "Mossanda Lux",
+      "suitability": {
+        "GeneratingElectricity": 4,
+        "Handiwork": 3,
+        "Lumbering": 4,
+        "Transporting": 4
+      },
+      "partnerSkill": {
+        "name": "Grenadier Panda",
+        "description": "Can be ridden. Can rapidly fire a grenade launcher while mounted.",
+        "tags": [
+          "mount"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_GrassPanda_Electric_icon_normal.webp",
+      "elements": [
+        "Electric"
+      ]
+    },
+    {
+      "id": "Chillet",
+      "paldexNumber": "103",
+      "name": "Chillet",
+      "suitability": {
+        "Gathering": 1,
+        "Cooling": 2
+      },
+      "partnerSkill": {
+        "name": "Wriggling Weasel",
+        "description": "Can be ridden. While mounted, changes the player’s attack type to Dragon and increases Attack by (5~20)%.",
+        "tags": [
+          "mount"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_WeaselDragon_icon_normal.webp",
+      "elements": [
+        "Ice",
+        "Dragon"
+      ]
+    },
+    {
+      "id": "Chillet_Ignis",
+      "paldexNumber": "103B",
+      "name": "Chillet Ignis",
+      "suitability": {
+        "Kindling": 4,
+        "Gathering": 3
+      },
+      "partnerSkill": {
+        "name": "Sparkling Weasel",
+        "description": "Can be ridden. While mounted, changes the player’s attack type to Fire and increases Attack by (5~20)%.",
+        "tags": [
+          "mount"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_WeaselDragon_Fire_icon_normal.webp",
+      "elements": [
+        "Fire",
+        "Dragon"
+      ]
+    },
+    {
+      "id": "Ragnahawk",
+      "paldexNumber": "104",
+      "name": "Ragnahawk",
+      "suitability": {
+        "Kindling": 4,
+        "Transporting": 5
+      },
+      "partnerSkill": {
+        "name": "Flame Wing",
+        "description": "Can be ridden as a flying mount. While mounted, changes the player’s attack type to Fire and increases Attack by (5~20)%.",
+        "tags": [
+          "mount"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_RedArmorBird_icon_normal.webp",
+      "elements": [
+        "Fire"
+      ]
+    },
+    {
+      "id": "Moldron",
+      "paldexNumber": "105",
+      "name": "Moldron",
+      "suitability": {
+        "Kindling": 5,
+        "Mining": 5
+      },
+      "partnerSkill": {
+        "name": "Magma Overload",
+        "description": "Can be ridden as a mount. This Pal's Attack increases by (4~8)% for each other Fire or Ground Pal in your party.",
+        "tags": [
+          "party",
+          "mount"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_VolcanoDragon_icon_normal.webp",
+      "elements": [
+        "Fire",
+        "Ground"
+      ]
+    },
+    {
+      "id": "Moldron_Cryst",
+      "paldexNumber": "105B",
+      "name": "Moldron Cryst",
+      "suitability": {
+        "Mining": 5,
+        "Cooling": 5
+      },
+      "partnerSkill": {
+        "name": "Ice Overload",
+        "description": "Can be ridden. While in party, improves player's and Pals' Ice damage to enemy weak points by (25~40)%. (Does not stack)",
+        "tags": [
+          "party",
+          "mount"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_VolcanoDragon_Ice_icon_normal.webp",
+      "elements": [
+        "Ice",
+        "Ground"
+      ]
+    },
+    {
+      "id": "Palumba",
+      "paldexNumber": "106",
+      "name": "Palumba",
+      "suitability": {
+        "Planting": 4,
+        "Gathering": 4,
+        "Mining": 5
+      },
+      "partnerSkill": {
+        "name": "Samba Step",
+        "description": "Can be ridden. Movement Speed is increased by (155~240)% while mounted on grass.",
+        "tags": [
+          "mount"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_TropicalOstrich_icon_normal.webp",
+      "elements": [
+        "Grass"
+      ]
+    },
+    {
+      "id": "Digtoise",
+      "paldexNumber": "107",
+      "name": "Digtoise",
+      "suitability": {
+        "Mining": 4
+      },
+      "partnerSkill": {
+        "name": "Drill Crusher",
+        "description": "When activated, enters the Shell Spin state. Follows the player while spinning, increasing ore mining efficiency by (800~2000)%.",
+        "tags": [
+          "active"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_DrillGame_icon_normal.webp",
+      "elements": [
+        "Ground"
+      ]
+    },
+    {
+      "id": "Broncherry",
+      "paldexNumber": "108",
+      "name": "Broncherry",
+      "suitability": {
+        "Planting": 5
+      },
+      "partnerSkill": {
+        "name": "Love's First Blossom",
+        "description": "Can be ridden. While in party, Pal Eggs you pick up have a (35~45)% chance of becoming an Alpha Pal Egg. (Does not stack)",
+        "tags": [
+          "party",
+          "mount"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_SakuraSaurus_icon_normal.webp",
+      "elements": [
+        "Grass"
+      ]
+    },
+    {
+      "id": "Broncherry_Aqua",
+      "paldexNumber": "108B",
+      "name": "Broncherry Aqua",
+      "suitability": {
+        "Watering": 5
+      },
+      "partnerSkill": {
+        "name": "Purity's Full Bloom",
+        "description": "Can be ridden. While in party, Pal Eggs you pick up have a (45~55)% chance of becoming an Alpha Pal Egg. (Does not stack)",
+        "tags": [
+          "party",
+          "mount"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_SakuraSaurus_Water_icon_normal.webp",
+      "elements": [
+        "Grass",
+        "Water"
+      ]
+    },
+    {
+      "id": "Dumud",
+      "paldexNumber": "109",
+      "name": "Dumud",
+      "suitability": {
+        "Watering": 2,
+        "Mining": 2,
+        "Transporting": 1,
+        "Farming": 1
+      },
+      "partnerSkill": {
+        "name": "Soil Improver",
+        "description": "While in party, increases Attack of Ground Pals by (15~30)%. (Does not stack) Sometimes drops High Quality Pal Oil when assigned to Ranch.",
+        "tags": [
+          "ranch",
+          "party"
+        ]
+      },
+      "ranchDrops": [
+        "High Quality Pal Oil"
+      ],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_LazyCatfish_icon_normal.webp",
+      "elements": [
+        "Ground",
+        "Water"
+      ]
+    },
+    {
+      "id": "Dumud_Gild",
+      "paldexNumber": "109B",
+      "name": "Dumud Gild",
+      "suitability": {
+        "Watering": 2,
+        "Mining": 2,
+        "Transporting": 1,
+        "Farming": 4
+      },
+      "partnerSkill": {
+        "name": "Golden Harvest",
+        "description": "While in party, increases amount of Gold Coin dropped by enemies by +(100~200)%. Sometimes drops High Quality Pal Oil when assigned to Ranch, with a small chance to drop Gold Coin. (Does not stack)",
+        "tags": [
+          "ranch",
+          "party"
+        ]
+      },
+      "ranchDrops": [
+        "High Quality Pal Oil"
+      ],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_LazyCatfish_Gold_icon_normal.webp",
+      "elements": [
+        "Ground",
+        "Water"
+      ]
+    },
+    {
+      "id": "Braloha",
+      "paldexNumber": "110",
+      "name": "Braloha",
+      "suitability": {
+        "Planting": 5,
+        "Gathering": 5,
+        "Mining": 3
+      },
+      "partnerSkill": {
+        "name": "Balmy Weather",
+        "description": "Can be ridden. While in your base, increases the egg production speed of Pals assigned to Breeding Farm by (20~50)%. (Does not stack)",
+        "tags": [
+          "base",
+          "mount"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_Plesiosaur_icon_normal.webp",
+      "elements": [
+        "Grass",
+        "Ground"
+      ]
+    },
+    {
+      "id": "Kitsun",
+      "paldexNumber": "111",
+      "name": "Kitsun",
+      "suitability": {
+        "Kindling": 3
+      },
+      "partnerSkill": {
+        "name": "Wolf of the Sun",
+        "description": "Can be ridden. While in party, player and party Pals take (15~30)% less Ice damage and are immune to Freeze. (Does not stack)",
+        "tags": [
+          "party",
+          "mount"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_AmaterasuWolf_icon_normal.webp",
+      "elements": [
+        "Fire"
+      ]
+    },
+    {
+      "id": "Kitsun_Noct",
+      "paldexNumber": "111B",
+      "name": "Kitsun Noct",
+      "suitability": {
+        "Kindling": 4
+      },
+      "partnerSkill": {
+        "name": "Gloomhowl",
+        "description": "Can be ridden. While in party, player and party Pals take (15~30)% less Dark damage and are immune to Blind. (Does not stack)",
+        "tags": [
+          "party",
+          "mount"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_AmaterasuWolf_Dark_icon_normal.webp",
+      "elements": [
+        "Dark"
+      ]
+    },
+    {
+      "id": "Blazehowl",
+      "paldexNumber": "112",
+      "name": "Blazehowl",
+      "suitability": {
+        "Kindling": 5,
+        "Lumbering": 3
+      },
+      "partnerSkill": {
+        "name": "Hellflame Lion",
+        "description": "Can be ridden. While in party, Grass Pals drop (40~80)% more items when defeated. (Does not stack)",
+        "tags": [
+          "party",
+          "mount"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_Manticore_icon_normal.webp",
+      "elements": [
+        "Fire"
+      ]
+    },
+    {
+      "id": "Blazehowl_Noct",
+      "paldexNumber": "112B",
+      "name": "Blazehowl Noct",
+      "suitability": {
+        "Kindling": 5,
+        "Lumbering": 3
+      },
+      "partnerSkill": {
+        "name": "Darkflame Lion",
+        "description": "Can be ridden. While in party, Neutral Pals drop (40~80)% more items when defeated. (Does not stack)",
+        "tags": [
+          "party",
+          "mount"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_Manticore_Dark_icon_normal.webp",
+      "elements": [
+        "Fire",
+        "Dark"
+      ]
+    },
+    {
+      "id": "Warsect",
+      "paldexNumber": "113",
+      "name": "Warsect",
+      "suitability": {
+        "Planting": 3,
+        "Handiwork": 3,
+        "Lumbering": 4,
+        "Transporting": 5
+      },
+      "partnerSkill": {
+        "name": "Cast-Iron Shell",
+        "description": "While in your party, generates a barrier around the player after 5 melee hits are landed within (5~9) seconds. (Does not stack)",
+        "tags": [
+          "party"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_HerculesBeetle_icon_normal.webp",
+      "elements": [
+        "Ground",
+        "Grass"
+      ]
+    },
+    {
+      "id": "Warsect_Terra",
+      "paldexNumber": "113B",
+      "name": "Warsect Terra",
+      "suitability": {
+        "Handiwork": 2,
+        "Mining": 5,
+        "Transporting": 5
+      },
+      "partnerSkill": {
+        "name": "Fullmetal Shell",
+        "description": "While in your party, generates a barrier around the player after 5 melee hits are landed within (5~9) seconds. (Does not stack)",
+        "tags": [
+          "party"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_HerculesBeetle_Ground_icon_normal.webp",
+      "elements": [
+        "Ground"
+      ]
+    },
+    {
+      "id": "Frostplume",
+      "paldexNumber": "114",
+      "name": "Frostplume",
+      "suitability": {
+        "Gathering": 2,
+        "Cooling": 4
+      },
+      "partnerSkill": {
+        "name": "Peacock Pounce",
+        "description": "While in party, Frostplume's icy aura sharpens focus, increasing the player's reload speeds by (20~50)%. (Does not stack)",
+        "tags": [
+          "party"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_SnowPeafowl_icon_normal.webp",
+      "elements": [
+        "Ice"
+      ]
+    },
+    {
+      "id": "Majex",
+      "paldexNumber": "115",
+      "name": "Majex",
+      "suitability": {
+        "Kindling": 4,
+        "Handiwork": 5,
+        "MedicineProduction": 3,
+        "Transporting": 2
+      },
+      "partnerSkill": {
+        "name": "Phantasmal Arcana",
+        "description": "While in party, when the player attacks an enemy afflicted with Burn, the enemy creates flames around itself, dealing continuous damage equal to (15~30)% of the player's attack damage to enemies that come into contact with them. (Does not stack.)",
+        "tags": [
+          "party"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_DarkFlameFox_icon_normal.webp",
+      "elements": [
+        "Dark",
+        "Fire"
+      ]
+    },
+    {
+      "id": "Sibelyx",
+      "paldexNumber": "116",
+      "name": "Sibelyx",
+      "suitability": {
+        "MedicineProduction": 3,
+        "Cooling": 3,
+        "Farming": 3
+      },
+      "partnerSkill": {
+        "name": "Silk Shroud",
+        "description": "When activated, attacks targeted enemy with Blizzard Spike. When this Pal uses Blizzard Spike, it has a x(1.1~2.5) damage multiplier. Sometimes makes High Quality Cloth when assigned to Ranch.",
+        "tags": [
+          "ranch",
+          "active"
+        ]
+      },
+      "ranchDrops": [
+        "High Quality Cloth"
+      ],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_WhiteMoth_icon_normal.webp",
+      "elements": [
+        "Ice"
+      ]
+    },
+    {
+      "id": "Sibelyx_Primo",
+      "paldexNumber": "116B",
+      "name": "Sibelyx Primo",
+      "suitability": {
+        "MedicineProduction": 3,
+        "Farming": 4
+      },
+      "partnerSkill": {
+        "name": "Gilded Shroud",
+        "description": "While in party, increases Defense of Neutral Pals by (15~30)%. (Does not stack) Sometimes makes High Quality Cloth when assigned to Ranch.",
+        "tags": [
+          "ranch",
+          "party"
+        ]
+      },
+      "ranchDrops": [
+        "High Quality Cloth"
+      ],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_WhiteMoth_Neutral_icon_normal.webp",
+      "elements": [
+        "Neutral"
+      ]
+    },
+    {
+      "id": "Maraith",
+      "paldexNumber": "117",
+      "name": "Maraith",
+      "suitability": {
+        "Gathering": 4,
+        "Mining": 4
+      },
+      "partnerSkill": {
+        "name": "Messenger of Death",
+        "description": "Can be ridden. While in party, all Party Pals' Active Skill cooldowns are reduced by (30~60)% whenever you defeat an enemy. (Does not stack)",
+        "tags": [
+          "party",
+          "mount"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_GhostBeast_icon_normal.webp",
+      "elements": [
+        "Dark"
+      ]
+    },
+    {
+      "id": "Shroomer",
+      "paldexNumber": "118",
+      "name": "Shroomer",
+      "suitability": {
+        "Planting": 3,
+        "Handiwork": 2,
+        "Gathering": 3,
+        "Lumbering": 2,
+        "Farming": 3
+      },
+      "partnerSkill": {
+        "name": "Rampant Spores",
+        "description": "Can be ridden. Sometimes drops Mushroom or Cavern Mushroom when assigned to Ranch.",
+        "tags": [
+          "ranch",
+          "mount"
+        ]
+      },
+      "ranchDrops": [
+        "Cavern Mushroom"
+      ],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_MushroomDragon_icon_normal.webp",
+      "elements": [
+        "Grass"
+      ]
+    },
+    {
+      "id": "Shroomer_Noct",
+      "paldexNumber": "118B",
+      "name": "Shroomer Noct",
+      "suitability": {
+        "Planting": 3,
+        "Handiwork": 3,
+        "Gathering": 3,
+        "Lumbering": 2
+      },
+      "partnerSkill": {
+        "name": "Roiling Spores",
+        "description": "Can be ridden. While at a base, its mysterious spores slow the rate at which the SAN value of allies at the base decreases by (10~15)%.",
+        "tags": [
+          "base",
+          "mount"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_MushroomDragon_Dark_icon_normal.webp",
+      "elements": [
+        "Grass",
+        "Dark"
+      ]
+    },
+    {
+      "id": "Icelyn",
+      "paldexNumber": "119",
+      "name": "Icelyn",
+      "suitability": {
+        "Handiwork": 5,
+        "MedicineProduction": 4,
+        "Cooling": 5,
+        "Transporting": 2
+      },
+      "partnerSkill": {
+        "name": "Witch's Icy Veil",
+        "description": "When activated, Icelyn changes the player's attack type to Ice and increases Attack by (30~50)%.",
+        "tags": [
+          "active"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_IceWitch_icon_normal.webp",
+      "elements": [
+        "Ice"
+      ]
+    },
+    {
+      "id": "Gildra",
+      "paldexNumber": "120",
+      "name": "Gildra",
+      "suitability": {
+        "Handiwork": 5,
+        "MedicineProduction": 4,
+        "Transporting": 2
+      },
+      "partnerSkill": {
+        "name": "Resurrection",
+        "description": "While fighting together, when Gildra is incapacitated, it revives with its Hunger reduced to 0.",
+        "tags": [
+          "party"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_MummyPal_icon_normal.webp",
+      "elements": [
+        "Dark",
+        "Ground"
+      ]
+    },
+    {
+      "id": "Jormuntide",
+      "paldexNumber": "121",
+      "name": "Jormuntide",
+      "suitability": {
+        "Watering": 7
+      },
+      "partnerSkill": {
+        "name": "Stormbringer Sea Dragon",
+        "description": "Can be ridden to travel on water. While in party, increases player's and Pals' damage to enemies afflicted with Soak by (50~65)%. (Does not stack)",
+        "tags": [
+          "party",
+          "mount"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_Umihebi_icon_normal.webp",
+      "elements": [
+        "Dragon",
+        "Water"
+      ]
+    },
+    {
+      "id": "Jormuntide_Ignis",
+      "paldexNumber": "121B",
+      "name": "Jormuntide Ignis",
+      "suitability": {
+        "Kindling": 7
+      },
+      "partnerSkill": {
+        "name": "Stormbringer Lava Dragon",
+        "description": "Can be ridden. While in party, nullifies lava damage and increases player's and Pals' damage to enemies afflicted with Burn by (50~65)%. (Does not stack)",
+        "tags": [
+          "party",
+          "mount"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_Umihebi_Fire_icon_normal.webp",
+      "elements": [
+        "Dragon",
+        "Fire"
+      ]
+    },
+    {
+      "id": "Suzaku",
+      "paldexNumber": "122",
+      "name": "Suzaku",
+      "suitability": {
+        "Kindling": 5
+      },
+      "partnerSkill": {
+        "name": "Wings of Flame",
+        "description": "Can be ridden as a flying mount. This Pal’s Movement Speed increases by (5~25)% for each other Fire Pal in your party. (Excluding Suzaku)",
+        "tags": [
+          "party",
+          "mount"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_Suzaku_icon_normal.webp",
+      "elements": [
+        "Fire"
+      ]
+    },
+    {
+      "id": "Suzaku_Aqua",
+      "paldexNumber": "122B",
+      "name": "Suzaku Aqua",
+      "suitability": {
+        "Watering": 6
+      },
+      "partnerSkill": {
+        "name": "Wings of Water",
+        "description": "Can be ridden as a flying mount. This Pal’s Movement Speed increases by (5~25)% for each other Water Pal in your party. (Excluding Suzaku Aqua)",
+        "tags": [
+          "party",
+          "mount"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_Suzaku_Water_icon_normal.webp",
+      "elements": [
+        "Water"
+      ]
+    },
+    {
+      "id": "Dazemu",
+      "paldexNumber": "123",
+      "name": "Dazemu",
+      "suitability": {
+        "Gathering": 2
+      },
+      "partnerSkill": {
+        "name": "Sand Sprint",
+        "description": "Can be ridden. Movement Speed is increased by (50~100)% while mounted on sand.",
+        "tags": [
+          "mount"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_FeatherOstrich_icon_normal.webp",
+      "elements": [
+        "Ground"
+      ]
+    },
+    {
+      "id": "Quivern",
+      "paldexNumber": "124",
+      "name": "Quivern",
+      "suitability": {
+        "Handiwork": 2,
+        "Gathering": 3,
+        "Mining": 4,
+        "Transporting": 5
+      },
+      "partnerSkill": {
+        "name": "Sky Dragon Affection",
+        "description": "Can be ridden as a flying mount. While in party, increases Attack of Dragon Pals by (15~30)%. (Does not stack)",
+        "tags": [
+          "party",
+          "mount"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_SkyDragon_icon_normal.webp",
+      "elements": [
+        "Dragon"
+      ]
+    },
+    {
+      "id": "Quivern_Botan",
+      "paldexNumber": "124B",
+      "name": "Quivern Botan",
+      "suitability": {
+        "Planting": 5,
+        "Handiwork": 2,
+        "Gathering": 4,
+        "Mining": 3,
+        "Transporting": 4
+      },
+      "partnerSkill": {
+        "name": "Grass Dragon Affection",
+        "description": "Can be ridden as a flying mount. While mounted, changes the player’s attack type to Grass and increases Attack by (5~20)%.",
+        "tags": [
+          "mount"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_SkyDragon_Grass_icon_normal.webp",
+      "elements": [
+        "Dragon",
+        "Grass"
+      ]
+    },
+    {
+      "id": "Lullu",
+      "paldexNumber": "125",
+      "name": "Lullu",
+      "suitability": {
+        "Planting": 3,
+        "Handiwork": 3,
+        "Gathering": 2,
+        "MedicineProduction": 3
+      },
+      "partnerSkill": {
+        "name": "Floral Boost",
+        "description": "While at a base, Lullu fills farms with good spirits, increasing the growth rate of the crops by (50~70)%.",
+        "tags": [
+          "base"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_LeafPrincess_icon_normal.webp",
+      "elements": [
+        "Grass"
+      ]
+    },
+    {
+      "id": "Kikit",
+      "paldexNumber": "126",
+      "name": "Kikit",
+      "suitability": {
+        "Mining": 1
+      },
+      "partnerSkill": {
+        "name": "Sandball Soccer",
+        "description": "While in party, increases Defense of Ground Pals by (15~30)%. (Does not stack)",
+        "tags": [
+          "party"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_SmallArmadillo_icon_normal.webp",
+      "elements": [
+        "Ground"
+      ]
+    },
+    {
+      "id": "Yakumo",
+      "paldexNumber": "127",
+      "name": "Yakumo",
+      "suitability": {
+        "Gathering": 2
+      },
+      "partnerSkill": {
+        "name": "Birds of a Feather",
+        "description": "Can be ridden. While fighting together, (15~30)% increased chance of encountering pals with the same Passive Skill as this Pal. (Excludes certain Passive Skills)",
+        "tags": [
+          "party",
+          "mount"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_GuardianDog_icon_normal.webp",
+      "elements": [
+        "Neutral"
+      ]
+    },
+    {
+      "id": "Skutlass",
+      "paldexNumber": "128",
+      "name": "Skutlass",
+      "suitability": {
+        "Watering": 4,
+        "Gathering": 1,
+        "Lumbering": 4
+      },
+      "partnerSkill": {
+        "name": "Fish Fillet",
+        "description": "When activated, Skutlass becomes the player's katana (Attack: (2600~3900)). If it does not revert to its normal form quickly, Skutlass will become incapacitated. It will also become incapacitated if Iaigiri is used.",
+        "tags": [
+          "active"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_SwordCutlassfish_icon_normal.webp",
+      "elements": [
+        "Water"
+      ]
+    },
+    {
+      "id": "Skutlass_Ignis",
+      "paldexNumber": "128B",
+      "name": "Skutlass Ignis",
+      "suitability": {
+        "Kindling": 3,
+        "Watering": 2,
+        "Gathering": 2,
+        "Lumbering": 3
+      },
+      "partnerSkill": {
+        "name": "Seared Fish Fillet",
+        "description": "When activated, Skutlass Ignis becomes the player's katana (Attack: (2900~4200)). If it does not revert to its normal form quickly, Skutlass Ignis will become incapacitated. It will also become incapacitated if Iaigiri is used.",
+        "tags": [
+          "active"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_SwordCutlassfish_Fire_icon_normal.webp",
+      "elements": [
+        "Water",
+        "Fire"
+      ]
+    },
+    {
+      "id": "Reptyro",
+      "paldexNumber": "129",
+      "name": "Reptyro",
+      "suitability": {
+        "Kindling": 5,
+        "Mining": 5
+      },
+      "partnerSkill": {
+        "name": "Ore-Loving Beast",
+        "description": "Can be ridden. While in party, reduces weight of all types of ore by (30~60)%. (Does not stack)",
+        "tags": [
+          "party",
+          "mount"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_VolcanicMonster_icon_normal.webp",
+      "elements": [
+        "Fire",
+        "Ground"
+      ]
+    },
+    {
+      "id": "Reptyro_Cryst",
+      "paldexNumber": "129B",
+      "name": "Reptyro Cryst",
+      "suitability": {
+        "Mining": 5,
+        "Cooling": 5
+      },
+      "partnerSkill": {
+        "name": "Ice-Loving Beast",
+        "description": "Can be ridden. While in party, reduces weight of all types of ore by (35~65)%. (Does not stack)",
+        "tags": [
+          "party",
+          "mount"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_VolcanicMonster_Ice_icon_normal.webp",
+      "elements": [
+        "Ice",
+        "Ground"
+      ]
+    },
+    {
+      "id": "Starryon",
+      "paldexNumber": "130",
+      "name": "Starryon",
+      "suitability": {
+        "Gathering": 5
+      },
+      "partnerSkill": {
+        "name": "Night Dancer",
+        "description": "Can be ridden. Boosts jumping ability while mounted. This Pal's movement speed increases by +(50~100)% at night.",
+        "tags": [
+          "mount"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_NightBlueHorse_icon_normal.webp",
+      "elements": [
+        "Dark"
+      ]
+    },
+    {
+      "id": "Starryon_Primo",
+      "paldexNumber": "130B",
+      "name": "Starryon Primo",
+      "suitability": {
+        "Gathering": 7
+      },
+      "partnerSkill": {
+        "name": "Light Dancer",
+        "description": "Can be ridden. Boosts Jump Power while mounted. This Pal’s Movement Speed increases by (5~25)% for each other Neutral Pal in your party. (Excluding Starryon Primo)",
+        "tags": [
+          "party",
+          "mount"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_NightBlueHorse_Neutral_icon_normal.webp",
+      "elements": [
+        "Neutral"
+      ]
+    },
+    {
+      "id": "Pierdon",
+      "paldexNumber": "131",
+      "name": "Pierdon",
+      "suitability": {
+        "Mining": 5
+      },
+      "partnerSkill": {
+        "name": "Power Stone",
+        "description": "While in party, increases player's and Pals' damage to enemies afflicted with Muddy by (50~65)%. (Does not stack)",
+        "tags": [
+          "party"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_RockBeast_icon_normal.webp",
+      "elements": [
+        "Ground"
+      ]
+    },
+    {
+      "id": "Pierdon_Cryst",
+      "paldexNumber": "131B",
+      "name": "Pierdon Cryst",
+      "suitability": {
+        "Mining": 5,
+        "Cooling": 6
+      },
+      "partnerSkill": {
+        "name": "Power Crystal",
+        "description": "While in party, player and party Pals take (15~30)% less Dragon damage. (Does not stack)",
+        "tags": [
+          "party"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_RockBeast_Ice_icon_normal.webp",
+      "elements": [
+        "Ice"
+      ]
+    },
+    {
+      "id": "Cryolinx",
+      "paldexNumber": "132",
+      "name": "Cryolinx",
+      "suitability": {
+        "Handiwork": 3,
+        "Lumbering": 4,
+        "Cooling": 4,
+        "Transporting": 4
+      },
+      "partnerSkill": {
+        "name": "Dragon Hunter",
+        "description": "While in party, Dragon Pals drop (40~80)% more items when defeated. (Does not stack)",
+        "tags": [
+          "party"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_WhiteTiger_icon_normal.webp",
+      "elements": [
+        "Ice"
+      ]
+    },
+    {
+      "id": "Cryolinx_Terra",
+      "paldexNumber": "132B",
+      "name": "Cryolinx Terra",
+      "suitability": {
+        "Handiwork": 2,
+        "Lumbering": 6,
+        "Mining": 5,
+        "Transporting": 4
+      },
+      "partnerSkill": {
+        "name": "Explosive Strength",
+        "description": "While in party, when attacking enemy weak point, increases the power of the next weak point attack by (30~60)%. (Does not stack)",
+        "tags": [
+          "party"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_WhiteTiger_Ground_icon_normal.webp",
+      "elements": [
+        "Ground"
+      ]
+    },
+    {
+      "id": "Snugloo",
+      "paldexNumber": "133",
+      "name": "Snugloo",
+      "suitability": {
+        "Handiwork": 2,
+        "Mining": 3,
+        "Cooling": 3,
+        "Transporting": 2
+      },
+      "partnerSkill": {
+        "name": "Invisible Eye",
+        "description": "While in party, reduces the chance of being detected by enemies. (Does not stack)",
+        "tags": [
+          "party"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_SmallYeti_icon_normal.webp",
+      "elements": [
+        "Ice"
+      ]
+    },
+    {
+      "id": "Wumpo",
+      "paldexNumber": "134",
+      "name": "Wumpo",
+      "suitability": {
+        "Handiwork": 3,
+        "Lumbering": 5,
+        "Cooling": 5,
+        "Transporting": 6
+      },
+      "partnerSkill": {
+        "name": "Guardian of the Snowy Mountain",
+        "description": "Can be ridden. While at a base, increases the Transporting Work Suitability Level for all other Base Pals by +1. (Does not stack)",
+        "tags": [
+          "base",
+          "mount"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_Yeti_icon_normal.webp",
+      "elements": [
+        "Ice"
+      ]
+    },
+    {
+      "id": "Wumpo_Botan",
+      "paldexNumber": "134B",
+      "name": "Wumpo Botan",
+      "suitability": {
+        "Planting": 3,
+        "Handiwork": 3,
+        "Lumbering": 5,
+        "Transporting": 6
+      },
+      "partnerSkill": {
+        "name": "Guardian of the South",
+        "description": "Can be ridden. While in party, player and party Pals take (15~30)% less Ground damage and are immune to Muddy status. (Does not stack)",
+        "tags": [
+          "party",
+          "mount"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_Yeti_Grass_icon_normal.webp",
+      "elements": [
+        "Grass"
+      ]
+    },
+    {
+      "id": "Sootseer",
+      "paldexNumber": "135",
+      "name": "Sootseer",
+      "suitability": {
+        "Kindling": 3,
+        "Handiwork": 3,
+        "Gathering": 2,
+        "Mining": 3,
+        "Farming": 2
+      },
+      "partnerSkill": {
+        "name": "Grave Robber",
+        "description": "While in party, player and party Pals take (15~30)% less Neutral damage. (Does not stack) Sometimes digs up Bone when assigned to Ranch.",
+        "tags": [
+          "ranch",
+          "party"
+        ]
+      },
+      "ranchDrops": [
+        "Bone"
+      ],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_CandleGhost_icon_normal.webp",
+      "elements": [
+        "Dark",
+        "Fire"
+      ]
+    },
+    {
+      "id": "Carnibora",
+      "paldexNumber": "136",
+      "name": "Carnibora",
+      "suitability": {
+        "Planting": 6,
+        "Handiwork": 4,
+        "Gathering": 4,
+        "Transporting": 2
+      },
+      "partnerSkill": {
+        "name": "Entangling Tongue",
+        "description": "While in party, when the player performs a dodge roll or dodge step, Carnibora creates a whirlwind that deals damage to enemies it touches (Grass / Power: (40~80)). (Does not stack)",
+        "tags": [
+          "party"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_VenusFlytrap_icon_normal.webp",
+      "elements": [
+        "Grass"
+      ]
+    },
+    {
+      "id": "Blazamut",
+      "paldexNumber": "137",
+      "name": "Blazamut",
+      "suitability": {
+        "Kindling": 6,
+        "Mining": 7
+      },
+      "partnerSkill": {
+        "name": "Magma Kaiser",
+        "description": "Can be ridden. While in party, increases the Attack and Defense of the Pal fighting alongside you by (5~10)% whenever you defeat an enemy. This effect lasts 20 seconds and stacks up to five times.",
+        "tags": [
+          "party",
+          "mount"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_KingBahamut_icon_normal.webp",
+      "elements": [
+        "Fire"
+      ]
+    },
+    {
+      "id": "Blazamut_Ryu",
+      "paldexNumber": "137B",
+      "name": "Blazamut Ryu",
+      "suitability": {
+        "Kindling": 6,
+        "Mining": 7
+      },
+      "partnerSkill": {
+        "name": "Dragon Kaiser",
+        "description": "Can be ridden. While in party, improves player's and Pals' Dragon damage to enemy weak points by (25~40)%. (Does not stack)",
+        "tags": [
+          "party",
+          "mount"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_KingBahamut_Dragon_icon_normal.webp",
+      "elements": [
+        "Dragon",
+        "Fire"
+      ]
+    },
+    {
+      "id": "Dualith",
+      "paldexNumber": "138",
+      "name": "Dualith",
+      "suitability": {
+        "Planting": 3,
+        "Gathering": 3,
+        "Lumbering": 5,
+        "Mining": 6,
+        "Transporting": 6
+      },
+      "partnerSkill": {
+        "name": "Forest Laser",
+        "description": "Can be ridden. When activated, Dualith fires a powerful Grass laser from its right hand.",
+        "tags": [
+          "active",
+          "mount"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_GrassGolem_icon_normal.webp",
+      "elements": [
+        "Ground",
+        "Grass"
+      ]
+    },
+    {
+      "id": "Dualith_Noct",
+      "paldexNumber": "138B",
+      "name": "Dualith Noct",
+      "suitability": {
+        "Planting": 3,
+        "Gathering": 3,
+        "Lumbering": 5,
+        "Mining": 6,
+        "Transporting": 6
+      },
+      "partnerSkill": {
+        "name": "Corruption Laser",
+        "description": "Can be ridden. When activated, Dualith Noct fires a powerful Dark laser from its right hand.",
+        "tags": [
+          "active",
+          "mount"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_GrassGolem_Dark_icon_normal.webp",
+      "elements": [
+        "Ground",
+        "Dark"
+      ]
+    },
+    {
+      "id": "Anubis",
+      "paldexNumber": "139",
+      "name": "Anubis",
+      "suitability": {
+        "Handiwork": 6,
+        "Mining": 6,
+        "Transporting": 4
+      },
+      "partnerSkill": {
+        "name": "Guardian of the Desert",
+        "description": "When activated, Anubis changes the player's attack type to Ground and increases Attack by (30~50)%. Occasionally evades attacks with a flash sidestep during battle.",
+        "tags": [
+          "active"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_Anubis_icon_normal.webp",
+      "elements": [
+        "Ground"
+      ]
+    },
+    {
+      "id": "Sekhmet",
+      "paldexNumber": "140",
+      "name": "Sekhmet",
+      "suitability": {
+        "Handiwork": 6,
+        "Mining": 3,
+        "Transporting": 2
+      },
+      "partnerSkill": {
+        "name": "Desert Empress",
+        "description": "While at base, boosts Anubis's work speed by (20~40)%. Increases efficiency by (30~60)% if Sekhmet is also working at a Workbench, Workshop, or other related facilities. (Does not stack)",
+        "tags": [
+          "base"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_Sekhmet_icon_normal.webp",
+      "elements": [
+        "Ground"
+      ]
+    },
+    {
+      "id": "Prixter",
+      "paldexNumber": "141",
+      "name": "Prixter",
+      "suitability": {
+        "Gathering": 2,
+        "Lumbering": 4,
+        "MedicineProduction": 2
+      },
+      "partnerSkill": {
+        "name": "Phantom Venom",
+        "description": "While in party, increases player's and Pals' damage to enemies afflicted with Poison by (50~65)%. (Does not stack)",
+        "tags": [
+          "party"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_ScorpionMan_icon_normal.webp",
+      "elements": [
+        "Dark",
+        "Ground"
+      ]
+    },
+    {
+      "id": "Prixter_Lux",
+      "paldexNumber": "141B",
+      "name": "Prixter Lux",
+      "suitability": {
+        "GeneratingElectricity": 3,
+        "Gathering": 2,
+        "Lumbering": 4,
+        "MedicineProduction": 2
+      },
+      "partnerSkill": {
+        "name": "Scorpion Longwave",
+        "description": "When activated, Prixter Lux changes the player's attack type to Electric and increases Attack by (30~50)%.",
+        "tags": [
+          "active"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_ScorpionMan_Electric_icon_normal.webp",
+      "elements": [
+        "Electric",
+        "Ground"
+      ]
+    },
+    {
+      "id": "Tetroise",
+      "paldexNumber": "142",
+      "name": "Tetroise",
+      "suitability": {
+        "Mining": 4
+      },
+      "partnerSkill": {
+        "name": "Masonry Archelon",
+        "description": "Can be ridden While at a base, increases the Mining Work Suitability Level for all other Base Pals by +1. (Does not stack)",
+        "tags": [
+          "base",
+          "mount"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_CubeTurtle_icon_normal.webp",
+      "elements": [
+        "Ground"
+      ]
+    },
+    {
+      "id": "Tetroise_Primo",
+      "paldexNumber": "142B",
+      "name": "Tetroise Primo",
+      "suitability": {
+        "Mining": 6
+      },
+      "partnerSkill": {
+        "name": "Stone-Chaser Archelon",
+        "description": "Can be ridden. While in party, increases the durability of all weapons and armor by (80~100)%. (Does not stack)",
+        "tags": [
+          "party",
+          "mount"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_CubeTurtle_Neutral_icon_normal.webp",
+      "elements": [
+        "Neutral"
+      ]
+    },
+    {
+      "id": "Nyafia",
+      "paldexNumber": "143",
+      "name": "Nyafia",
+      "suitability": {
+        "Handiwork": 4,
+        "Gathering": 4,
+        "Lumbering": 2,
+        "Transporting": 3
+      },
+      "partnerSkill": {
+        "name": "Shot-Nyan Mode",
+        "description": "When activated, Nyafia will fire a shotgun at nearby enemies for a limited time. While in party, increases the player's shotgun damage by (10~35)%. (Does not stack)",
+        "tags": [
+          "party",
+          "active"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_BadCatgirl_icon_normal.webp",
+      "elements": [
+        "Dark"
+      ]
+    },
+    {
+      "id": "Mimog",
+      "paldexNumber": "144",
+      "name": "Mimog",
+      "suitability": {
+        "Gathering": 1,
+        "Transporting": 2
+      },
+      "partnerSkill": {
+        "name": "Master of Unlocking",
+        "description": "While fighting together, Mimog can open treasure chests without using a key.",
+        "tags": [
+          "party"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_MimicDog_icon_normal.webp",
+      "elements": [
+        "Neutral"
+      ]
+    },
+    {
+      "id": "Xenovader",
+      "paldexNumber": "145",
+      "name": "Xenovader",
+      "suitability": {
+        "Lumbering": 3,
+        "Transporting": 2
+      },
+      "partnerSkill": {
+        "name": "Unknown Invader",
+        "description": "While in party, increases the damage of the last bullet fired from a full-auto weapon by (100~160)%. (Does not stack)",
+        "tags": [
+          "party"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_DarkAlien_icon_normal.webp",
+      "elements": [
+        "Dark"
+      ]
+    },
+    {
+      "id": "Xenogard",
+      "paldexNumber": "146",
+      "name": "Xenogard",
+      "suitability": {
+        "Mining": 4
+      },
+      "partnerSkill": {
+        "name": "Unknown Intruder",
+        "description": "Can be ridden. While in party, increases the player's energy weapon damage by (10~35)%. (Does not stack)",
+        "tags": [
+          "party",
+          "mount"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_WhiteAlienDragon_icon_normal.webp",
+      "elements": [
+        "Dragon"
+      ]
+    },
+    {
+      "id": "Prunelia",
+      "paldexNumber": "147",
+      "name": "Prunelia",
+      "suitability": {
+        "Planting": 3,
+        "Handiwork": 1,
+        "Gathering": 2,
+        "MedicineProduction": 3,
+        "Transporting": 1
+      },
+      "partnerSkill": {
+        "name": "Prayer for Abundant Harvest",
+        "description": "While at a base, Prunelia's prayers bless the crops, increasing their harvest by (18~35)%.",
+        "tags": [
+          "base"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_BlueberryFairy_icon_normal.webp",
+      "elements": [
+        "Grass",
+        "Dark"
+      ]
+    },
+    {
+      "id": "Nitemary",
+      "paldexNumber": "148",
+      "name": "Nitemary",
+      "suitability": {
+        "Handiwork": 4,
+        "Transporting": 2
+      },
+      "partnerSkill": {
+        "name": "Soul Collector",
+        "description": "While fighting together, Pals drop +(100~200)% more Pal Souls when defeated. (Does not stack)",
+        "tags": [
+          "party"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_GhostRabbit_icon_normal.webp",
+      "elements": [
+        "Dark"
+      ]
+    },
+    {
+      "id": "Nitemary_Botan",
+      "paldexNumber": "148B",
+      "name": "Nitemary Botan",
+      "suitability": {
+        "Planting": 3,
+        "Handiwork": 4,
+        "Transporting": 2
+      },
+      "partnerSkill": {
+        "name": "Soul Binder",
+        "description": "While in party, increases Defense of Grass Pals by (15~30)%. (Does not stack)",
+        "tags": [
+          "party"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_GhostRabbit_Grass_icon_normal.webp",
+      "elements": [
+        "Grass"
+      ]
+    },
+    {
+      "id": "Smokie",
+      "paldexNumber": "149",
+      "name": "Smokie",
+      "suitability": {
+        "Gathering": 2
+      },
+      "partnerSkill": {
+        "name": "Dig, Smokie! Dig!",
+        "description": "When activated, uses its sharp sense of smell to detect nearby Chromite. While fighting together, Chromite acquisition increases by +(100~200)%.",
+        "tags": [
+          "party",
+          "active"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_BlackPuppy_icon_normal.webp",
+      "elements": [
+        "Dark"
+      ]
+    },
+    {
+      "id": "Smokie_Cryst",
+      "paldexNumber": "149B",
+      "name": "Smokie Cryst",
+      "suitability": {
+        "Gathering": 2,
+        "Cooling": 2
+      },
+      "partnerSkill": {
+        "name": "Cryo Instincts",
+        "description": "While at a base, increases the Cooling Work Suitability Level for all other Base Pals by +1. (Does not stack)",
+        "tags": [
+          "base"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_BlackPuppy_Ice_icon_normal.webp",
+      "elements": [
+        "Dark",
+        "Ice"
+      ]
+    },
+    {
+      "id": "Omascul",
+      "paldexNumber": "150",
+      "name": "Omascul",
+      "suitability": {
+        "Gathering": 5
+      },
+      "partnerSkill": {
+        "name": "Masquerade Dance",
+        "description": "While in party, increases Party Pals' EXP gained by (40~80)%. (Does not stack)",
+        "tags": [
+          "party"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_MysteryMask_icon_normal.webp",
+      "elements": [
+        "Dark"
+      ]
+    },
+    {
+      "id": "Whalaska",
+      "paldexNumber": "151",
+      "name": "Whalaska",
+      "suitability": {
+        "Watering": 5,
+        "Cooling": 6
+      },
+      "partnerSkill": {
+        "name": "Chilled Whale Cruiser",
+        "description": "Can be ridden. While in party, fishing minigames start with the capture gauge increased by (5~14)%. Additionally, while the bars overlap, capture progress increases by (5~14)%. (Does not stack)",
+        "tags": [
+          "party",
+          "mount"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_IceNarwhal_icon_normal.webp",
+      "elements": [
+        "Ice",
+        "Water"
+      ]
+    },
+    {
+      "id": "Whalaska_Ignis",
+      "paldexNumber": "151B",
+      "name": "Whalaska Ignis",
+      "suitability": {
+        "Kindling": 5,
+        "Cooling": 6
+      },
+      "partnerSkill": {
+        "name": "Cozy Whale Cruiser",
+        "description": "Can be ridden. While in party, fishing minigame begins with the capture gauge (7~17)% higher than usual, and capture progress increases by (7~17)% while the bars overlap. (Does not stack)",
+        "tags": [
+          "party",
+          "mount"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_IceNarwhal_Fire_icon_normal.webp",
+      "elements": [
+        "Ice",
+        "Fire"
+      ]
+    },
+    {
+      "id": "Verdash",
+      "paldexNumber": "152",
+      "name": "Verdash",
+      "suitability": {
+        "Planting": 4,
+        "Handiwork": 5,
+        "Gathering": 5,
+        "Lumbering": 3,
+        "Transporting": 3
+      },
+      "partnerSkill": {
+        "name": "Grassland Gymnast",
+        "description": "While in party, grants 1 additional jump and 1 additional mid-air dash. (Does not stack)",
+        "tags": [
+          "party"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_GrassRabbitMan_icon_normal.webp",
+      "elements": [
+        "Grass"
+      ]
+    },
+    {
+      "id": "Splatterina",
+      "paldexNumber": "153",
+      "name": "Splatterina",
+      "suitability": {
+        "Handiwork": 6,
+        "Lumbering": 3,
+        "MedicineProduction": 5,
+        "Transporting": 2
+      },
+      "partnerSkill": {
+        "name": "Blade of Uncontrolled Passion",
+        "description": "While in party, the amount of items obtained from using the Meat Cleaver increases by (100~200)%. (Does not stack)",
+        "tags": [
+          "party"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_GrimGirl_icon_normal.webp",
+      "elements": [
+        "Dark"
+      ]
+    },
+    {
+      "id": "Gildane",
+      "paldexNumber": "154",
+      "name": "Gildane",
+      "suitability": {
+        "Gathering": 5
+      },
+      "partnerSkill": {
+        "name": "Sandstorm's Blessing",
+        "description": "Can be ridden. While mounted, changes the player’s attack type to Ground and increases Attack by (5~20)%.",
+        "tags": [
+          "mount"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_GoldenHorse_icon_normal.webp",
+      "elements": [
+        "Ground"
+      ]
+    },
+    {
+      "id": "Dogen",
+      "paldexNumber": "155",
+      "name": "Dogen",
+      "suitability": {
+        "Handiwork": 4,
+        "Gathering": 3,
+        "Lumbering": 3,
+        "MedicineProduction": 2,
+        "Transporting": 3
+      },
+      "partnerSkill": {
+        "name": "Homeward Prayer",
+        "description": "When activated, teleports to the nearest base. Cannot be used inside dungeons or similar areas.",
+        "tags": [
+          "active"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_SifuDog_icon_normal.webp",
+      "elements": [
+        "Neutral"
+      ]
+    },
+    {
+      "id": "Bulldosu",
+      "paldexNumber": "156",
+      "name": "Bulldosu",
+      "suitability": {
+        "Mining": 4,
+        "Transporting": 3
+      },
+      "partnerSkill": {
+        "name": "Yokozuna's Presence",
+        "description": "Can be ridden. While in party, player and party Pals take (15~30)% less Electric damage and are immune to Electrify. (Does not stack)",
+        "tags": [
+          "party",
+          "mount"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_SumoDog_icon_normal.webp",
+      "elements": [
+        "Ground"
+      ]
+    },
+    {
+      "id": "Celesdir",
+      "paldexNumber": "157",
+      "name": "Celesdir",
+      "suitability": {
+        "Gathering": 4,
+        "Lumbering": 7
+      },
+      "partnerSkill": {
+        "name": "Blessing of Purification",
+        "description": "Can be ridden. This Pal's Attack and Movement Speed increases by (2~6)% for each other Neutral Pal in your party. When in party, recovers Health of the player and Party Pals by (0.15~0.75)% per second. (Does not stack)",
+        "tags": [
+          "party",
+          "mount"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_WhiteDeer_icon_normal.webp",
+      "elements": [
+        "Neutral"
+      ]
+    },
+    {
+      "id": "Celesdir_Noct",
+      "paldexNumber": "157B",
+      "name": "Celesdir Noct",
+      "suitability": {
+        "Gathering": 4,
+        "Lumbering": 8
+      },
+      "partnerSkill": {
+        "name": "Blessing of Chaos",
+        "description": "Can be ridden. While in party, the Pal fighting alongside you gradually loses Health in exchange for (40~80)% Attack increase. (Does not stack)",
+        "tags": [
+          "party",
+          "mount"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_WhiteDeer_Dark_icon_normal.webp",
+      "elements": [
+        "Dark"
+      ]
+    },
+    {
+      "id": "Astegon",
+      "paldexNumber": "158",
+      "name": "Astegon",
+      "suitability": {
+        "Handiwork": 3,
+        "Mining": 7
+      },
+      "partnerSkill": {
+        "name": "Black Ankylosaur",
+        "description": "Can be ridden as a flying mount. Increases the damage dealt to ores by (1100~3300)%, and you can obtain (150~300)% more Ore while mounted.",
+        "tags": [
+          "mount"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_BlackMetalDragon_icon_normal.webp",
+      "elements": [
+        "Dragon",
+        "Dark"
+      ]
+    },
+    {
+      "id": "Knocklem",
+      "paldexNumber": "159",
+      "name": "Knocklem",
+      "suitability": {
+        "Gathering": 4,
+        "Mining": 7,
+        "Transporting": 7
+      },
+      "partnerSkill": {
+        "name": "Steel Guardian Mode",
+        "description": "When activated, a steel resolve increases Knocklem's Attack by (50~200)% and Defense by (50~200)% for a limited time.",
+        "tags": [
+          "active"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_WingGolem_icon_normal.webp",
+      "elements": [
+        "Ground"
+      ]
+    },
+    {
+      "id": "Knocklem_Ignis",
+      "paldexNumber": "159B",
+      "name": "Knocklem Ignis",
+      "suitability": {
+        "Kindling": 5,
+        "Mining": 7,
+        "Transporting": 7
+      },
+      "partnerSkill": {
+        "name": "Iron Guardian Mode",
+        "description": "When activated, a steel resolve increases Knocklem Ignis's Attack by (60~210)% and Defense by (60~210)% for a limited time.",
+        "tags": [
+          "active"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_WingGolem_Fire_icon_normal.webp",
+      "elements": [
+        "Fire"
+      ]
+    },
+    {
+      "id": "Silvegis",
+      "paldexNumber": "160",
+      "name": "Silvegis",
+      "suitability": {
+        "Lumbering": 6
+      },
+      "partnerSkill": {
+        "name": "Aegis Shield",
+        "description": "Can be ridden. While in party, reduces shield regeneration delay by (30~60)% and reduces damage taken by your shield by (65~80)%. (Does not stack)",
+        "tags": [
+          "party",
+          "mount"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_WhiteShieldDragon_icon_normal.webp",
+      "elements": [
+        "Dragon"
+      ]
+    },
+    {
+      "id": "Azurmane",
+      "paldexNumber": "161",
+      "name": "Azurmane",
+      "suitability": {
+        "GeneratingElectricity": 5
+      },
+      "partnerSkill": {
+        "name": "Plasma Dash",
+        "description": "Can be ridden. Grants Air Dash, to move at even higher speeds.",
+        "tags": [
+          "mount"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_BlueThunderHorse_icon_normal.webp",
+      "elements": [
+        "Electric"
+      ]
+    },
+    {
+      "id": "Valentail",
+      "paldexNumber": "162",
+      "name": "Valentail",
+      "suitability": {
+        "Gathering": 2
+      },
+      "partnerSkill": {
+        "name": "Big Stretch",
+        "description": "While in party, reduces the effects of gravity on the player, making them more floaty while jumping and falling. (Does not stack)",
+        "tags": [
+          "party"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_LongCat_icon_normal.webp",
+      "elements": [
+        "Neutral"
+      ]
+    },
+    {
+      "id": "Snock",
+      "paldexNumber": "163",
+      "name": "Snock",
+      "suitability": {
+        "GeneratingElectricity": 4
+      },
+      "partnerSkill": {
+        "name": "Charging Shell",
+        "description": "While in party, the player's attacks inflict Electrify (2~6). (Does not stack)",
+        "tags": [
+          "party"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_ElecSnail_icon_normal.webp",
+      "elements": [
+        "Electric"
+      ]
+    },
+    {
+      "id": "Snock_Lux",
+      "paldexNumber": "163B",
+      "name": "Snock Lux",
+      "suitability": {
+        "GeneratingElectricity": 4
+      },
+      "partnerSkill": {
+        "name": "Grounding Shell",
+        "description": "While in party, player and party Pals take (15~30)% less Water damage, and are immune to Soak. (Does not stack)",
+        "tags": [
+          "party"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_ElecSnail_Ground_icon_normal.webp",
+      "elements": [
+        "Electric",
+        "Ground"
+      ]
+    },
+    {
+      "id": "Souffline",
+      "paldexNumber": "164",
+      "name": "Souffline",
+      "suitability": {
+        "Planting": 2,
+        "Transporting": 2
+      },
+      "partnerSkill": {
+        "name": "Fuzzy Fairy",
+        "description": "While in party, increases the capture rate of Pals afflicted with Ivy-Covered. (Does not stack)",
+        "tags": [
+          "party"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_DandelionGirl_icon_normal.webp",
+      "elements": [
+        "Grass"
+      ]
+    },
+    {
+      "id": "Lapiron",
+      "paldexNumber": "165",
+      "name": "Lapiron",
+      "suitability": {
+        "Handiwork": 3,
+        "Gathering": 4,
+        "Mining": 2,
+        "Transporting": 1
+      },
+      "partnerSkill": {
+        "name": "Friend of Earth",
+        "description": "While in party, increases the player's Defense by (50~65)% while sprinting. (Does not stack)",
+        "tags": [
+          "party"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_BrownRabbit_icon_normal.webp",
+      "elements": [
+        "Ground"
+      ]
+    },
+    {
+      "id": "Hoodle",
+      "paldexNumber": "166",
+      "name": "Hoodle",
+      "suitability": {
+        "Handiwork": 1,
+        "Transporting": 1
+      },
+      "partnerSkill": {
+        "name": "Void-Dweller",
+        "description": "While in party, increases the player's damage dealt to enemies that are not in combat by (50~100)%. (Does not stack)",
+        "tags": [
+          "party"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_HoodGhost_icon_normal.webp",
+      "elements": [
+        "Dark"
+      ]
+    },
+    {
+      "id": "Slowatt",
+      "paldexNumber": "167",
+      "name": "Slowatt",
+      "suitability": {
+        "GeneratingElectricity": 3
+      },
+      "partnerSkill": {
+        "name": "Chillswitch",
+        "description": "While in party, when the player attacks an enemy afflicted with Electrify, the enemy discharges electricity, dealing damage equal to (40~60)% of the player's attack damage to nearby enemies. (Does not stack.)",
+        "tags": [
+          "party"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_ElecLizard_icon_normal.webp",
+      "elements": [
+        "Electric"
+      ]
+    },
+    {
+      "id": "Bakemi",
+      "paldexNumber": "168",
+      "name": "Bakemi",
+      "suitability": {
+        "Handiwork": 3,
+        "MedicineProduction": 4,
+        "Transporting": 2
+      },
+      "partnerSkill": {
+        "name": "Grinning Death",
+        "description": "While in party, attacking enemies afflicted with Poison reduces their Attack by (40~80)%. (Does not stack)",
+        "tags": [
+          "party"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_OniGhostGirl_icon_normal.webp",
+      "elements": [
+        "Dark"
+      ]
+    },
+    {
+      "id": "Solmora",
+      "paldexNumber": "169",
+      "name": "Solmora",
+      "suitability": {
+        "Watering": 4
+      },
+      "partnerSkill": {
+        "name": "Charming Fish",
+        "description": "Can be ridden to travel on water. While in party, makes it easier to fish up talented Pals. (Does not stack)",
+        "tags": [
+          "party",
+          "mount"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_KingSunfish_icon_normal.webp",
+      "elements": [
+        "Water"
+      ]
+    },
+    {
+      "id": "Solmora_Lux",
+      "paldexNumber": "169B",
+      "name": "Solmora Lux",
+      "suitability": {
+        "Watering": 4,
+        "GeneratingElectricity": 6
+      },
+      "partnerSkill": {
+        "name": "Shocking Fish",
+        "description": "Can be ridden to travel on water. While mounted, changes the player's attack type to Electric and increases Attack by (5~20)%. While in party, makes it easier to fish up talented Pals. (Does not stack)",
+        "tags": [
+          "party",
+          "mount"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_KingSunfish_Thunder_icon_normal.webp",
+      "elements": [
+        "Water",
+        "Electric"
+      ]
+    },
+    {
+      "id": "Lapure",
+      "paldexNumber": "170",
+      "name": "Lapure",
+      "suitability": {
+        "Handiwork": 6,
+        "Gathering": 5
+      },
+      "partnerSkill": {
+        "name": "Long-Sleeved Hurray",
+        "description": "While in party, reduces the Partner Skill cooldowns for other party Pals by (10~50)%. (Does not stack)",
+        "tags": [
+          "party"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_SleeveRabbit_icon_normal.webp",
+      "elements": [
+        "Neutral"
+      ]
+    },
+    {
+      "id": "Eidrolon",
+      "paldexNumber": "171",
+      "name": "Eidrolon",
+      "suitability": {
+        "Transporting": 6
+      },
+      "partnerSkill": {
+        "name": "Liberated Pterosaur",
+        "description": "Can be ridden as a flying mount. This Pal's Attack and Movement Speed increase by (2~6)% for each other Dragonor Dark Pal in your party.",
+        "tags": [
+          "party",
+          "mount"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_GhostDragon_icon_normal.webp",
+      "elements": [
+        "Dragon",
+        "Dark"
+      ]
+    },
+    {
+      "id": "Eidrolon_Ignis",
+      "paldexNumber": "171B",
+      "name": "Eidrolon Ignis",
+      "suitability": {
+        "Kindling": 6,
+        "Transporting": 6
+      },
+      "partnerSkill": {
+        "name": "Resentful Pterosaur",
+        "description": "Can be ridden as a flying mount. This Pal's Attack and Movement Speed increase by (2~6)% or each other Dragon or Fire Pal in your party. (Excluding Eidrolon Ignis)",
+        "tags": [
+          "party",
+          "mount"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_GhostDragon_Fire_icon_normal.webp",
+      "elements": [
+        "Dragon",
+        "Fire"
+      ]
+    },
+    {
+      "id": "Dynamoff",
+      "paldexNumber": "172",
+      "name": "Dynamoff",
+      "suitability": {
+        "GeneratingElectricity": 6,
+        "Gathering": 3,
+        "Transporting": 3
+      },
+      "partnerSkill": {
+        "name": "Electro-Massage Incubation",
+        "description": "Can be ridden as a flying mount. While at a base, shortens the time it takes to incubate eggs by (20~40)%. (Does not stack)",
+        "tags": [
+          "base",
+          "mount"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_ThunderFluffyBird_icon_normal.webp",
+      "elements": [
+        "Electric"
+      ]
+    },
+    {
+      "id": "Tropicaw",
+      "paldexNumber": "173",
+      "name": "Tropicaw",
+      "suitability": {
+        "Planting": 5,
+        "Gathering": 5
+      },
+      "partnerSkill": {
+        "name": "Flower Dance",
+        "description": "While in party, extends the invincibility period during dodge rolls and dodge steps by (15~30)%. (Does not stack)",
+        "tags": [
+          "party"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_RedFlowerBird_icon_normal.webp",
+      "elements": [
+        "Grass"
+      ]
+    },
+    {
+      "id": "Flaracle",
+      "paldexNumber": "174",
+      "name": "Flaracle",
+      "suitability": {
+        "Kindling": 7,
+        "Handiwork": 6,
+        "Transporting": 2
+      },
+      "partnerSkill": {
+        "name": "Burning Future",
+        "description": "While in party, when the player attacks an enemy afflicted with Burn, the enemy explodes, dealing damage equal to (40~60)% of the player's attack damage to nearby enemies. (Does not stack.)",
+        "tags": [
+          "party"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_FoxExorcist_icon_normal.webp",
+      "elements": [
+        "Fire"
+      ]
+    },
+    {
+      "id": "Ophydia",
+      "paldexNumber": "175",
+      "name": "Ophydia",
+      "suitability": {
+        "Watering": 5,
+        "Planting": 7
+      },
+      "partnerSkill": {
+        "name": "Glorious Mist",
+        "description": "Can be ridden. While in party, the player's attacks inflict Soak (2~6). (Does not stack)",
+        "tags": [
+          "party",
+          "mount"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_LotusDragon_icon_normal.webp",
+      "elements": [
+        "Grass",
+        "Water"
+      ]
+    },
+    {
+      "id": "Dupin",
+      "paldexNumber": "176",
+      "name": "Dupin",
+      "suitability": {
+        "Kindling": 7,
+        "Handiwork": 5,
+        "MedicineProduction": 4,
+        "Transporting": 2
+      },
+      "partnerSkill": {
+        "name": "Trick-Loving Fluffle",
+        "description": "While in party, when the player's Health falls below 50%, Dupin generates an explosion around the player (Fire / Power: (100~200) / Burn buildup: 777). Additionally, while the player's Health is below 50%, the player's Attack is increased by (30~50)%. (Does not stack)",
+        "tags": [
+          "party"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_ClownRabbit_icon_normal.webp",
+      "elements": [
+        "Fire"
+      ]
+    },
+    {
+      "id": "Roujay",
+      "paldexNumber": "177",
+      "name": "Roujay",
+      "suitability": {
+        "Gathering": 5,
+        "Transporting": 5
+      },
+      "partnerSkill": {
+        "name": "Dark-Nester",
+        "description": "Can be ridden as a flying mount. While in party, increases player's and Pals' damage to enemies afflicted with Blind by (50~65)%. (Does not stack)",
+        "tags": [
+          "party",
+          "mount"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_ThiefBird_icon_normal.webp",
+      "elements": [
+        "Dark"
+      ]
+    },
+    {
+      "id": "Venusa",
+      "paldexNumber": "178",
+      "name": "Venusa",
+      "suitability": {
+        "Handiwork": 6,
+        "Gathering": 6,
+        "MedicineProduction": 5,
+        "Transporting": 2
+      },
+      "partnerSkill": {
+        "name": "Snake's Sagacity",
+        "description": "While in party, the player's attacks inflict Blind (2~6). (Does not stack)",
+        "tags": [
+          "party"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_SnakeGirl_icon_normal.webp",
+      "elements": [
+        "Dark"
+      ]
+    },
+    {
+      "id": "Mycora",
+      "paldexNumber": "179",
+      "name": "Mycora",
+      "suitability": {
+        "Planting": 6,
+        "Handiwork": 4,
+        "Gathering": 4,
+        "MedicineProduction": 6
+      },
+      "partnerSkill": {
+        "name": "Charming Spore",
+        "description": "While at a base, increases the Medicine Production Work Suitability Level for all other Base Pals by +1. (Does not stack)",
+        "tags": [
+          "base"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_MushroomLady_icon_normal.webp",
+      "elements": [
+        "Grass"
+      ]
+    },
+    {
+      "id": "Loomen",
+      "paldexNumber": "180",
+      "name": "Loomen",
+      "suitability": {
+        "Kindling": 4,
+        "Handiwork": 4,
+        "MedicineProduction": 4
+      },
+      "partnerSkill": {
+        "name": "Lantern Enchantment",
+        "description": "While in party, the player's arrows explode on contact, dealing additional damage equal to (15~30)% of the player's attack damage. (Does not stack)",
+        "tags": [
+          "party"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_LanternButler_icon_normal.webp",
+      "elements": [
+        "Dark",
+        "Fire"
+      ]
+    },
+    {
+      "id": "Wistella",
+      "paldexNumber": "181",
+      "name": "Wistella",
+      "suitability": {
+        "Handiwork": 6,
+        "MedicineProduction": 6,
+        "Transporting": 1
+      },
+      "partnerSkill": {
+        "name": "Hidden Dark Energy",
+        "description": "While in party, increases Defense of Dark Pals by (15~30)%. (Does not stack)",
+        "tags": [
+          "party"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_MoonChild_icon_normal.webp",
+      "elements": [
+        "Dark"
+      ]
+    },
+    {
+      "id": "Solenne",
+      "paldexNumber": "182",
+      "name": "Solenne",
+      "suitability": {
+        "Handiwork": 8,
+        "Gathering": 4,
+        "Transporting": 2
+      },
+      "partnerSkill": {
+        "name": "Untainted Maiden",
+        "description": "While in party, increases the player's Attack by (30~80)% if all Pals in party are different species. (Does not stack)",
+        "tags": [
+          "party"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_MonochromeQueen_icon_normal.webp",
+      "elements": [
+        "Dark",
+        "Neutral"
+      ]
+    },
+    {
+      "id": "Renjishi",
+      "paldexNumber": "183",
+      "name": "Renjishi",
+      "suitability": {
+        "Kindling": 8,
+        "Handiwork": 6,
+        "Gathering": 5,
+        "Transporting": 5
+      },
+      "partnerSkill": {
+        "name": "Stage Combat",
+        "description": "While in party, the player's attacks inflict Burn (2~6). (Does not stack)",
+        "tags": [
+          "party"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_KabukiMan_icon_normal.webp",
+      "elements": [
+        "Fire"
+      ]
+    },
+    {
+      "id": "Aegidron",
+      "paldexNumber": "184",
+      "name": "Aegidron",
+      "suitability": {
+        "Mining": 8
+      },
+      "partnerSkill": {
+        "name": "Indestructible Fortress",
+        "description": "Can be ridden. While in party, player and party Pals take (60~80)% less damage from explosive attacks, and are immune to Stun. (Does not stack)",
+        "tags": [
+          "party",
+          "mount"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_DomeArmorDragon_icon_normal.webp",
+      "elements": [
+        "Dragon",
+        "Ground"
+      ]
+    },
+    {
+      "id": "Grizzbolt",
+      "paldexNumber": "185",
+      "name": "Grizzbolt",
+      "suitability": {
+        "GeneratingElectricity": 5,
+        "Handiwork": 4,
+        "Lumbering": 3,
+        "Transporting": 5
+      },
+      "partnerSkill": {
+        "name": "Yellow Tank",
+        "description": "Can be ridden. Can rapidly fire a minigun while mounted.",
+        "tags": [
+          "mount"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_ElecPanda_icon_normal.webp",
+      "elements": [
+        "Electric"
+      ]
+    },
+    {
+      "id": "Lyleen",
+      "paldexNumber": "186",
+      "name": "Lyleen",
+      "suitability": {
+        "Planting": 7,
+        "Handiwork": 5,
+        "Gathering": 6,
+        "MedicineProduction": 5
+      },
+      "partnerSkill": {
+        "name": "Harvest Goddess",
+        "description": "When activated, the queen's soothing graces restore the Health of the player and Party Pals by (80~90)%.",
+        "tags": [
+          "active"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_LilyQueen_icon_normal.webp",
+      "elements": [
+        "Grass"
+      ]
+    },
+    {
+      "id": "Lyleen_Noct",
+      "paldexNumber": "186B",
+      "name": "Lyleen Noct",
+      "suitability": {
+        "Handiwork": 5,
+        "Gathering": 6,
+        "MedicineProduction": 7
+      },
+      "partnerSkill": {
+        "name": "Goddess of the Tranquil Light",
+        "description": "When activated, the queen's soothing graces restore the Health of the player and Party Pals by (85~95)%.",
+        "tags": [
+          "active"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_LilyQueen_Dark_icon_normal.webp",
+      "elements": [
+        "Dark"
+      ]
+    },
+    {
+      "id": "Orserk",
+      "paldexNumber": "187",
+      "name": "Orserk",
+      "suitability": {
+        "GeneratingElectricity": 8,
+        "Handiwork": 3,
+        "Transporting": 4
+      },
+      "partnerSkill": {
+        "name": "Ferocious Thunder Dragon",
+        "description": "While in party, hitting an enemy with a bullet increases the Attack and Defense of the Pal fighting alongside you by (1~5)% for 5 seconds. This effect stacks up to 30 times. (Does not stack.)",
+        "tags": [
+          "party"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_ThunderDragonMan_icon_normal.webp",
+      "elements": [
+        "Dragon",
+        "Electric"
+      ]
+    },
+    {
+      "id": "Faleris",
+      "paldexNumber": "188",
+      "name": "Faleris",
+      "suitability": {
+        "Kindling": 6,
+        "Transporting": 3
+      },
+      "partnerSkill": {
+        "name": "Scorching Predator",
+        "description": "Can be ridden as a flying mount. While in party, Ice Pals drop (40~80)% more items when defeated. (Does not stack)",
+        "tags": [
+          "party",
+          "mount"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_Horus_icon_normal.webp",
+      "elements": [
+        "Fire"
+      ]
+    },
+    {
+      "id": "Faleris_Aqua",
+      "paldexNumber": "188B",
+      "name": "Faleris Aqua",
+      "suitability": {
+        "Watering": 6,
+        "Transporting": 5
+      },
+      "partnerSkill": {
+        "name": "Tidal Predator",
+        "description": "Can be ridden as a flying mount. While in party, Fire Pals drop (40~80)% more items when defeated. (Does not stack)",
+        "tags": [
+          "party",
+          "mount"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_Horus_Water_icon_normal.webp",
+      "elements": [
+        "Water"
+      ]
+    },
+    {
+      "id": "Shadowbeak",
+      "paldexNumber": "189",
+      "name": "Shadowbeak",
+      "suitability": {
+        "Gathering": 2
+      },
+      "partnerSkill": {
+        "name": "Modified DNA",
+        "description": "Can be ridden as a flying mount. While flying, Movement Speed is increased. Enhances Dark attacks by (15~30)% while mounted.",
+        "tags": [
+          "mount"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_BlackGriffon_icon_normal.webp",
+      "elements": [
+        "Dark"
+      ]
+    },
+    {
+      "id": "Selyne",
+      "paldexNumber": "190",
+      "name": "Selyne",
+      "suitability": {
+        "Handiwork": 7,
+        "MedicineProduction": 6,
+        "Transporting": 3
+      },
+      "partnerSkill": {
+        "name": "Celestial Darkness",
+        "description": "Can be ridden as a flying mount. While mounted, enhances Neutral and Dark attacks by (15~30)%.",
+        "tags": [
+          "mount"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_MoonQueen_icon_normal.webp",
+      "elements": [
+        "Dark",
+        "Neutral"
+      ]
+    },
+    {
+      "id": "Bastigor",
+      "paldexNumber": "191",
+      "name": "Bastigor",
+      "suitability": {
+        "Lumbering": 6,
+        "Mining": 5,
+        "Cooling": 8
+      },
+      "partnerSkill": {
+        "name": "Blizzard Crash",
+        "description": "Can be ridden. While mounted, delivers crushing blows with a hammer forged from Ice.",
+        "tags": [
+          "mount"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_SnowTigerBeastman_icon_normal.webp",
+      "elements": [
+        "Ice"
+      ]
+    },
+    {
+      "id": "Shaolong",
+      "paldexNumber": "192",
+      "name": "Shaolong",
+      "suitability": {
+        "Watering": 8,
+        "Gathering": 5
+      },
+      "partnerSkill": {
+        "name": "Azure Sovereign",
+        "description": "Can be ridden as a flying mount. This Pal's Attack increases by (4~8)% for each other Dragon Pal in your party.",
+        "tags": [
+          "party",
+          "mount"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_BlueSkyDragon_icon_normal.webp",
+      "elements": [
+        "Dragon",
+        "Water"
+      ]
+    },
+    {
+      "id": "Silvance",
+      "paldexNumber": "193",
+      "name": "Silvance",
+      "suitability": {
+        "Planting": 6,
+        "Handiwork": 6,
+        "Gathering": 4,
+        "MedicineProduction": 8,
+        "Transporting": 2
+      },
+      "partnerSkill": {
+        "name": "Spore Stalwart",
+        "description": "While in party, when the player attacks an enemy afflicted with Ivy-Covered, the enemy explodes, dealing additional damage equal to (40~60)% of the player's attack damage. (Does not stack) Also grants immunity to the World Tree's Explosive Spores to both the player and their Pals.",
+        "tags": [
+          "party"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_Mothman_icon_normal.webp",
+      "elements": [
+        "Grass"
+      ]
+    },
+    {
+      "id": "Dandilord",
+      "paldexNumber": "194",
+      "name": "Dandilord",
+      "suitability": {
+        "Planting": 8,
+        "Handiwork": 6,
+        "Gathering": 5,
+        "MedicineProduction": 6,
+        "Transporting": 3
+      },
+      "partnerSkill": {
+        "name": "Mist Stalwart",
+        "description": "When activated, the player's attacks inflict Poison (2~6). While in party, grants the player and party Pals immunity to Poison, and nullifies the effects of toxic gas in the World Tree area. (Does not stack)",
+        "tags": [
+          "party",
+          "active"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_FlowerPrince_icon_normal.webp",
+      "elements": [
+        "Grass",
+        "Dark"
+      ]
+    },
+    {
+      "id": "Bellanoir",
+      "paldexNumber": "195",
+      "name": "Bellanoir",
+      "suitability": {
+        "Handiwork": 5,
+        "MedicineProduction": 5,
+        "Transporting": 4
+      },
+      "partnerSkill": {
+        "name": "Nightmare Iris",
+        "description": "When activated, attacks targeted enemy with Nightmare Ray. When this Pal uses Nightmare Ray, it has a x(1.1~2.5) damage multiplier.",
+        "tags": [
+          "active"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_NightLady_icon_normal.webp",
+      "elements": [
+        "Dark"
+      ]
+    },
+    {
+      "id": "Bellanoir_Libero",
+      "paldexNumber": "195B",
+      "name": "Bellanoir Libero",
+      "suitability": {
+        "Handiwork": 6,
+        "MedicineProduction": 7,
+        "Transporting": 4
+      },
+      "partnerSkill": {
+        "name": "Nightmare Stare",
+        "description": "When activated, attacks targeted enemy with Nightmare Bloom. When this Pal uses Nightmare Bloom, it has a x(1.1~2.5) damage multiplier.",
+        "tags": [
+          "active"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_NightLady_Dark_icon_normal.webp",
+      "elements": [
+        "Dark"
+      ]
+    },
+    {
+      "id": "Xenolord",
+      "paldexNumber": "196",
+      "name": "Xenolord",
+      "suitability": {
+        "Gathering": 2
+      },
+      "partnerSkill": {
+        "name": "Meteor Wings",
+        "description": "Can be ridden as a flying mount. While in party, damage done by Partner Skills of weapon-wielding Pals increases by (20~50)%. (Does not stack)",
+        "tags": [
+          "party",
+          "mount"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_DarkMechaDragon_icon_normal.webp",
+      "elements": [
+        "Dark",
+        "Dragon"
+      ]
+    },
+    {
+      "id": "Hartalis",
+      "paldexNumber": "197",
+      "name": "Hartalis",
+      "suitability": {
+        "Gathering": 7,
+        "Lumbering": 7
+      },
+      "partnerSkill": {
+        "name": "Sacred Barrier",
+        "description": "Can be ridden. While mounted, it generates a barrier that blocks all attacks. Can triple jump while mounted.",
+        "tags": [
+          "mount"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_LegendDeer_icon_normal.webp",
+      "elements": [
+        "Neutral"
+      ]
+    },
+    {
+      "id": "Paladius",
+      "paldexNumber": "198",
+      "name": "Paladius",
+      "suitability": {
+        "Lumbering": 6,
+        "Mining": 6
+      },
+      "partnerSkill": {
+        "name": "Holy Knight of the Firmament",
+        "description": "Can be ridden. Can triple jump while mounted. Activate Spear Thrust to have Necromus stay by your side and attack enemies in tandem.",
+        "tags": [
+          "mount"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_SaintCentaur_icon_normal.webp",
+      "elements": [
+        "Neutral"
+      ]
+    },
+    {
+      "id": "Necromus",
+      "paldexNumber": "199",
+      "name": "Necromus",
+      "suitability": {
+        "Lumbering": 6,
+        "Mining": 6
+      },
+      "partnerSkill": {
+        "name": "Dark Knight of the Abyss",
+        "description": "Can be ridden. Can double jump while mounted. When Twin Spears skill is activated, a Paladius in your party will appear and attack alongside you.",
+        "tags": [
+          "party",
+          "mount"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_BlackCentaur_icon_normal.webp",
+      "elements": [
+        "Dark"
+      ]
+    },
+    {
+      "id": "Frostallion",
+      "paldexNumber": "200",
+      "name": "Frostallion",
+      "suitability": {
+        "Cooling": 7
+      },
+      "partnerSkill": {
+        "name": "Icy Steed",
+        "description": "Can be ridden as a flying mount. While mounted, changes the player's attack type to Ice, inflict Freeze (2~6), increases Attack by (10~40)%.",
+        "tags": [
+          "mount"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_IceHorse_icon_normal.webp",
+      "elements": [
+        "Ice"
+      ]
+    },
+    {
+      "id": "Frostallion_Noct",
+      "paldexNumber": "200B",
+      "name": "Frostallion Noct",
+      "suitability": {
+        "Gathering": 7
+      },
+      "partnerSkill": {
+        "name": "Black Steed",
+        "description": "Can be ridden as a flying mount. While mounted, changes the player's attack type to Dark, inflict Blind (2~6), increases Attack by (10~40)%.",
+        "tags": [
+          "mount"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_IceHorse_Dark_icon_normal.webp",
+      "elements": [
+        "Dark"
+      ]
+    },
+    {
+      "id": "Neptilius",
+      "paldexNumber": "201",
+      "name": "Neptilius",
+      "suitability": {
+        "Watering": 7
+      },
+      "partnerSkill": {
+        "name": "Sentinel of the Great Sea",
+        "description": "While in party, it follows up the player's attacks with Water spear strikes. Can be ridden to travel on water. While mounted, it can leap high into the air over water.",
+        "tags": [
+          "party",
+          "mount"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_PoseidonOrca_icon_normal.webp",
+      "elements": [
+        "Water"
+      ]
+    },
+    {
+      "id": "Jetragon",
+      "paldexNumber": "202",
+      "name": "Jetragon",
+      "suitability": {
+        "Gathering": 8
+      },
+      "partnerSkill": {
+        "name": "Aerial Missile",
+        "description": "Can be ridden as a flying mount. Can rapidly fire a missile launcher while mounted.",
+        "tags": [
+          "mount"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_JetDragon_icon_normal.webp",
+      "elements": [
+        "Dragon"
+      ]
+    },
+    {
+      "id": "Panthalus",
+      "paldexNumber": "203",
+      "name": "Panthalus",
+      "suitability": {},
+      "partnerSkill": {
+        "name": "Resonant Guardian",
+        "description": "Can be ridden as a flying mount. Only 1 can be summoned to a base. While at a base, it constantly patrols the skies and bombards intruders from high above.",
+        "tags": [
+          "base",
+          "mount"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/T_KingWhale_icon_normal.webp",
+      "elements": [
+        "Water"
+      ]
+    },
+    {
+      "id": "Blue_Slime",
+      "paldexNumber": null,
+      "name": "Blue Slime",
+      "suitability": {
+        "Transporting": 1
+      },
+      "partnerSkill": {
+        "name": "Slime Body",
+        "description": "Can be ridden. Can jump high into the air while mounted.",
+        "tags": [
+          "mount"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/Yakushima/T_YakushimaMonster001_Blue_icon_normal.webp",
+      "elements": [
+        "Water"
+      ]
+    },
+    {
+      "id": "Cave_Bat",
+      "paldexNumber": null,
+      "name": "Cave Bat",
+      "suitability": {
+        "Gathering": 1
+      },
+      "partnerSkill": {
+        "name": "Bat Backup",
+        "description": "While in party, appears near the player. Automatically picks up nearby items.",
+        "tags": [
+          "party"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/Yakushima/T_YakushimaMonster003_icon_normal.webp",
+      "elements": [
+        "Neutral"
+      ]
+    },
+    {
+      "id": "Demon_Eye",
+      "paldexNumber": null,
+      "name": "Demon Eye",
+      "suitability": {
+        "Transporting": 1
+      },
+      "partnerSkill": {
+        "name": "Demonic Sight",
+        "description": "While in party, increases Attack of Dark Pals by (15~30)%. (Does not stack)",
+        "tags": [
+          "party"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/Yakushima/T_YakushimaBoss001_Small_icon_normal.webp",
+      "elements": [
+        "Dark"
+      ]
+    },
+    {
+      "id": "Enchanted_Sword",
+      "paldexNumber": null,
+      "name": "Enchanted Sword",
+      "suitability": {
+        "Lumbering": 1
+      },
+      "partnerSkill": {
+        "name": "Enchant",
+        "description": "While in party, Dark Pals drop (40~80)% more items when defeated. (Does not stack)",
+        "tags": [
+          "party"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/Yakushima/T_YakushimaMonster002_icon_normal.webp",
+      "elements": [
+        "Neutral"
+      ]
+    },
+    {
+      "id": "Eye_of_Cthulhu",
+      "paldexNumber": null,
+      "name": "Eye of Cthulhu",
+      "suitability": {
+        "Transporting": 4
+      },
+      "partnerSkill": {
+        "name": "Mad Eye Lunge",
+        "description": "When activated, Eye of Cthulhu charges and attacks targeted enemy.",
+        "tags": [
+          "active"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/Yakushima/T_YakushimaBoss001_icon_normal.webp",
+      "elements": [
+        "Dark"
+      ]
+    },
+    {
+      "id": "Green_Slime",
+      "paldexNumber": null,
+      "name": "Green Slime",
+      "suitability": {
+        "Transporting": 1
+      },
+      "partnerSkill": {
+        "name": "Slime Body",
+        "description": "Can be ridden. Can jump high into the air while mounted.",
+        "tags": [
+          "mount"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/Yakushima/T_YakushimaMonster001_icon_normal.webp",
+      "elements": [
+        "Grass"
+      ]
+    },
+    {
+      "id": "Illuminant_Bat",
+      "paldexNumber": null,
+      "name": "Illuminant Bat",
+      "suitability": {
+        "Gathering": 1
+      },
+      "partnerSkill": {
+        "name": "Bat Backup",
+        "description": "While in party, appears near the player. Automatically picks up nearby items.",
+        "tags": [
+          "party"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/Yakushima/T_YakushimaMonster003_Purple_icon_normal.webp",
+      "elements": [
+        "Neutral"
+      ]
+    },
+    {
+      "id": "Illuminant_Slime",
+      "paldexNumber": null,
+      "name": "Illuminant Slime",
+      "suitability": {
+        "Transporting": 1
+      },
+      "partnerSkill": {
+        "name": "Slime Body",
+        "description": "Can be ridden. Can jump high into the air while mounted.",
+        "tags": [
+          "mount"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/Yakushima/T_YakushimaMonster001_Pink_icon_normal.webp",
+      "elements": [
+        "Neutral"
+      ]
+    },
+    {
+      "id": "Purple_Slime",
+      "paldexNumber": null,
+      "name": "Purple Slime",
+      "suitability": {
+        "Transporting": 1
+      },
+      "partnerSkill": {
+        "name": "Slime Body",
+        "description": "Can be ridden. Can jump high into the air while mounted.",
+        "tags": [
+          "mount"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/Yakushima/T_YakushimaMonster001_Purple_icon_normal.webp",
+      "elements": [
+        "Dark"
+      ]
+    },
+    {
+      "id": "Rainbow_Slime",
+      "paldexNumber": null,
+      "name": "Rainbow Slime",
+      "suitability": {
+        "Transporting": 1
+      },
+      "partnerSkill": {
+        "name": "Slime Body",
+        "description": "Can be ridden. Can jump high into the air while mounted.",
+        "tags": [
+          "mount"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/Yakushima/T_YakushimaMonster001_Rainbow_icon_normal.webp",
+      "elements": [
+        "Neutral"
+      ]
+    },
+    {
+      "id": "Red_Slime",
+      "paldexNumber": null,
+      "name": "Red Slime",
+      "suitability": {
+        "Transporting": 1
+      },
+      "partnerSkill": {
+        "name": "Slime Body",
+        "description": "Can be ridden. Can jump high into the air while mounted.",
+        "tags": [
+          "mount"
+        ]
+      },
+      "ranchDrops": [],
+      "icon": "https://cdn.paldb.cc/image/Pal/Texture/PalIcon/Normal/Yakushima/T_YakushimaMonster001_Red_icon_normal.webp",
+      "elements": [
+        "Fire"
+      ]
+    }
+  ]
+}

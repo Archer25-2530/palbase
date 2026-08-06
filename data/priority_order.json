@@ -1,0 +1,38 @@
+{
+  "meta": {
+    "buildString": "1.0 (released 2026-07-10)",
+    "source": "PalSphere published UPalGameSetting.WorkTypeAssignPriorityOrder extract",
+    "retrieved": "2026-07-19",
+    "confidence": "unverified",
+    "notes": "Hand-entered from a third-party extract of the game's own priority-order asset; not independently verified against pak data. Lower priority number wins. Fixed globally — never varies with Pal level, star rank, or passives. A job can occupy multiple rows depending on context (e.g. Mining at a Site vs. a world spawn), so the sim keys candidates by `context`, not by `job` alone. ASSUMPTION (not in the source extract): which suitability stat backs 'Refinement', 'Cooking', and 'Production' is inferred from common Palworld wiki convention (Mill/Crusher and Cooking Pot/Campfire draw on Handiwork suitability, not a dedicated stat) and from Farming's role being Ranch-only per §4.7 (so 'Harvest' rows use Gathering, not Farming). Flagged here rather than presented as extracted fact."
+  },
+  "rows": [
+    { "priority": 1, "label": "Defense", "job": null, "context": "defense" },
+    { "priority": 2, "label": "Aid", "job": null, "context": "aid" },
+    { "priority": 2, "label": "Extinguish", "job": null, "context": "extinguish" },
+    { "priority": 3, "label": "Construction", "job": null, "context": "construction" },
+    { "priority": 4, "label": "Assigned Workstation", "job": null, "context": "assigned" },
+    { "priority": 5, "label": "Farming (Ranch)", "job": "Farming", "context": "ranch" },
+    { "priority": 6, "label": "Generating Electricity", "job": "GeneratingElectricity", "context": "electricity" },
+    { "priority": 7, "label": "Repair", "job": null, "context": "repair" },
+    { "priority": 8, "label": "Refinement", "job": "Handiwork", "context": "refinement" },
+    { "priority": 8, "label": "Kindling", "job": "Kindling", "context": "kindling" },
+    { "priority": 9, "label": "Cooking", "job": "Handiwork", "context": "cooking" },
+    { "priority": 10, "label": "Harvest (Farm)", "job": "Gathering", "context": "harvestFarm" },
+    { "priority": 10, "label": "Transport (Food)", "job": "Transporting", "context": "transportFood" },
+    { "priority": 11, "label": "Planting (Farm)", "job": "Planting", "context": "plantingFarm" },
+    { "priority": 11, "label": "Watering (Farm)", "job": "Watering", "context": "wateringFarm" },
+    { "priority": 12, "label": "Medicine Production", "job": "MedicineProduction", "context": "medicine" },
+    { "priority": 12, "label": "Watering", "job": "Watering", "context": "watering" },
+    { "priority": 13, "label": "Handiwork", "job": "Handiwork", "context": "handiwork" },
+    { "priority": 13, "label": "Production", "job": "Handiwork", "context": "production" },
+    { "priority": 14, "label": "Mining (World Spawn)", "job": "Mining", "context": "miningWorldSpawn" },
+    { "priority": 14, "label": "Lumbering (World Spawn)", "job": "Lumbering", "context": "lumberingWorldSpawn" },
+    { "priority": 15, "label": "Mining (Site)", "job": "Mining", "context": "miningSite" },
+    { "priority": 15, "label": "Lumbering (Site)", "job": "Lumbering", "context": "lumberingSite" },
+    { "priority": 16, "label": "Transport (Floor)", "job": "Transporting", "context": "transportFloor" },
+    { "priority": 17, "label": "Transport", "job": "Transporting", "context": "transport" },
+    { "priority": 18, "label": "Harvesting (World Spawn)", "job": "Gathering", "context": "harvestWorldSpawn" },
+    { "priority": 19, "label": "Cooling", "job": "Cooling", "context": "cooling" }
+  ]
+}

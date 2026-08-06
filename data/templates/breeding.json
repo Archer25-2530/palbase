@@ -1,0 +1,13 @@
+{
+  "id": "breeding",
+  "name": "Breeding Pen Support Base",
+  "description": "PalBase does not model breeding itself (no combo calculator, no egg-hatch timers — see the project's explicit scope fence). This template exists only to describe the surrounding base: a light-duty support footprint that keeps a breeding pen's neighbors fed without competing with it for workers. Deliberately job-light — the point is to show what LOW contention looks like next to the ranch/cake archetypes.",
+  "structures": [
+    { "structureId": "ranch", "count": 1 },
+    { "structureId": "cooler_box", "count": 1 }
+  ],
+  "suggestedRoster": [
+    { "palId": "Lamball", "count": 1 },
+    { "palId": "Cattiva", "count": 1 }
+  ]
+}

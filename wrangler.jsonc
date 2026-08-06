@@ -1,0 +1,12 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "palbase",
+  // Bumped periodically; see https://developers.cloudflare.com/workers/configuration/compatibility-dates/
+  "compatibility_date": "2026-08-05",
+  "assets": {
+    "directory": "./dist",
+    // This is a client-side-routed SPA (no server-rendered routes), so
+    // unmatched paths fall back to index.html rather than a 404.
+    "not_found_handling": "single-page-application"
+  }
+}

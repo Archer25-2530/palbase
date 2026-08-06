@@ -1,0 +1,35 @@
+{
+  "id": "fixture-01-kindling-outranks-mining",
+  "description": "The core thesis. Blazamut is Mining 7 / Kindling 6 — better at mining — but Kindling sits at priority 8 and Mining (Site) at priority 15, so it works the furnace and the mine never gets touched. A single Pal and one station per job, so the outcome follows from the published priority order alone and does not depend on the distance tiebreak assumption. The furnace reads ~50% because one worker fills one of its two slots.",
+  "expectationSource": "priority-order",
+  "stub": false,
+  "base": {
+    "id": "fixture-01-kindling-outranks-mining",
+    "name": "Kindling outranks Mining",
+    "roster": [{ "id": "blazamut-1", "speciesId": "Blazamut" }],
+    "structures": [
+      { "id": "mine-1", "structureId": "ore_mine_site" },
+      { "id": "furnace-1", "structureId": "improved_furnace" }
+    ],
+    "worldSettings": { "globalEfficiency": 0.75 }
+  },
+  "durationSeconds": 600,
+  "observed": {
+    "stations": [
+      {
+        "stationInstanceId": "mine-1",
+        "throughputRatio": 0,
+        "throughputTolerance": 0.01,
+        "longestDarkRunSeconds": 600,
+        "darkRunToleranceSeconds": 10
+      },
+      {
+        "stationInstanceId": "furnace-1",
+        "throughputRatio": 0.5,
+        "throughputTolerance": 0.1,
+        "longestDarkRunSeconds": 0,
+        "darkRunToleranceSeconds": 10
+      }
+    ]
+  }
+}

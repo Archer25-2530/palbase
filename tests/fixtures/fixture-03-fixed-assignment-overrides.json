@@ -1,0 +1,41 @@
+{
+  "id": "fixture-03-fixed-assignment-overrides",
+  "description": "The same roster and structures as fixture 01, with Blazamut pinned to the mine. An assigned workstation injects at priority 4, above both Kindling (8) and Mining (15), so the result inverts: the mine is worked and the furnace goes dark. This is the primary remediation the fix queue recommends, so it needs to hold. The mine reads ~50% because one worker fills one of its two slots.",
+  "expectationSource": "priority-order",
+  "stub": false,
+  "base": {
+    "id": "fixture-03-fixed-assignment-overrides",
+    "name": "Fixed assignment overrides priority",
+    "roster": [
+      {
+        "id": "blazamut-1",
+        "speciesId": "Blazamut",
+        "fixedAssignment": { "stationInstanceId": "mine-1", "job": "Mining" }
+      }
+    ],
+    "structures": [
+      { "id": "mine-1", "structureId": "ore_mine_site" },
+      { "id": "furnace-1", "structureId": "improved_furnace" }
+    ],
+    "worldSettings": { "globalEfficiency": 0.75 }
+  },
+  "durationSeconds": 600,
+  "observed": {
+    "stations": [
+      {
+        "stationInstanceId": "mine-1",
+        "throughputRatio": 0.5,
+        "throughputTolerance": 0.1,
+        "longestDarkRunSeconds": 0,
+        "darkRunToleranceSeconds": 10
+      },
+      {
+        "stationInstanceId": "furnace-1",
+        "throughputRatio": 0,
+        "throughputTolerance": 0.01,
+        "longestDarkRunSeconds": 600,
+        "darkRunToleranceSeconds": 10
+      }
+    ]
+  }
+}

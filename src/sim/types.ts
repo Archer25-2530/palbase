@@ -1,0 +1,193 @@
+// Domain types shared by the data layer and the sim engine.
+// This file is the data contract described in the build brief §5.1 — a
+// game patch should mean swapping /data JSON, not touching these shapes.
+
+/** The 12 jobs a Pal can be assigned to, plus Oil Extraction kept for
+ * forward-compat only (§4.1). OIL_EXTRACTION_JOB must never be shown in UI. */
+export const JOBS = [
+  "Kindling",
+  "Watering",
+  "Planting",
+  "GeneratingElectricity",
+  "Handiwork",
+  "Gathering",
+  "Lumbering",
+  "Mining",
+  "MedicineProduction",
+  "Cooling",
+  "Transporting",
+  "Farming",
+] as const;
+
+export type Job = (typeof JOBS)[number];
+
+/** Exists in game data at level 0 for every Pal; no leader, no aura carrier.
+ * Kept in the schema, excluded from all UI per §4.1. */
+export const OIL_EXTRACTION_JOB = "OilExtraction" as const;
+
+/** Natural suitability ceilings observed in the wild (§4.2). 10 is an
+ * investment ceiling (condensing/handbooks), never a natural roll. */
+export const NATURAL_CEILING: Record<Job, number> = {
+  Kindling: 8,
+  Watering: 8,
+  Planting: 8,
+  GeneratingElectricity: 8,
+  Handiwork: 8,
+  Gathering: 8,
+  Lumbering: 8,
+  Mining: 8,
+  MedicineProduction: 8,
+  Cooling: 8,
+  Transporting: 7,
+  Farming: 4,
+};
+
+export const INVESTMENT_CEILING = 10;
+
+export interface TableMeta {
+  /** Palworld game build string this table was derived from/for. */
+  buildString: string;
+  source: string;
+  /** ISO 8601 date the data was retrieved/verified. */
+  retrieved: string;
+  confidence: "good" | "medium" | "unverified";
+  notes?: string;
+}
+
+export interface PartnerSkill {
+  name: string;
+  description: string;
+  tags: string[];
+}
+
+export interface Pal {
+  id: string;
+  paldexNumber: string;
+  name: string;
+  /** Natural suitability levels, keyed by job. Missing job = 0/not suited. */
+  suitability: Partial<Record<Job, number>>;
+  partnerSkill?: PartnerSkill;
+  /** Ranch drop pool — species-specific, doesn't scale meaningfully with
+   * Farming level (§4.7). Empty for Pals with no Ranch drops. */
+  ranchDrops: string[];
+  icon?: string;
+  elements: string[];
+}
+
+export interface PalsTable {
+  meta: TableMeta;
+  pals: Pal[];
+}
+
+export type StructureCategory =
+  | "kindling"
+  | "watering"
+  | "planting"
+  | "electricity"
+  | "handiwork"
+  | "gathering"
+  | "lumbering"
+  | "mining"
+  | "medicine"
+  | "cooling"
+  | "transporting"
+  | "farming"
+  | "cooking"
+  | "refining"
+  | "research"
+  | "storage";
+
+export interface Structure {
+  id: string;
+  name: string;
+  category: StructureCategory;
+  techLevel?: number;
+  /** One entry normally; two for dual-requirement stations like the
+   * Ancient Furnace (Kindling + Cooling) or Ancient Workbench (Handiwork +
+   * Medicine) — each required job is assigned to independently (§4.6). */
+  requiredJobs: Job[];
+  slots: number;
+  /** Cooking/refining tier multiplier: 1 (T1), 1.5 (T2), 3 (T3), 4.5 (T4).
+   * 1 for stations outside that shared curve (§4.6). */
+  tierMultiplier: number;
+  /** Arbitrary work-value units to drain per production cycle (§8.3). */
+  workload: number;
+}
+
+export interface StructuresTable {
+  meta: TableMeta;
+  structures: Structure[];
+}
+
+/**
+ * A task can occupy multiple priority rows depending on where it happens
+ * (Mining at a Site vs. a world spawn, for instance) — see §4.4. `job` is
+ * null for tasks with no work-suitability job behind them (Defense, Aid,
+ * Extinguish, Construction, Repair).
+ */
+export interface PriorityRow {
+  priority: number;
+  label: string;
+  job: Job | null;
+  /** Machine-readable context key the sim keys assignment candidates by.
+   * e.g. "miningSite" vs "miningWorldSpawn". */
+  context: string;
+}
+
+export interface PriorityTable {
+  meta: TableMeta;
+  rows: PriorityRow[];
+}
+
+export interface AuraCarrier {
+  job: Job;
+  palId: string;
+  /** Flat suitability bonus applied to every other Pal at the base,
+   * clamped at 10. Carrier excluded from its own aura. Duplicates don't
+   * stack (§7). */
+  effect: number;
+}
+
+export interface JobLeader {
+  job: Job;
+  palId: string;
+}
+
+export interface PairCombo {
+  id: string;
+  pals: string[];
+  description: string;
+  /** Multiplicative work-speed bonus, e.g. 0.4 for +40%. Lives in the
+   * Buffs term of the throughput formula, never in the level stack (§7). */
+  workSpeedMultiplier?: number;
+  efficiencyMultiplier?: number;
+  jobFilter?: Job[];
+  stationCategoryFilter?: StructureCategory[];
+}
+
+export interface Debuff {
+  id: string;
+  palId: string;
+  description: string;
+  workSpeedMultiplier: number;
+}
+
+export interface LeversTable {
+  meta: TableMeta;
+  auraCarriers: AuraCarrier[];
+  leaders: JobLeader[];
+  pairCombos: PairCombo[];
+  debuffs: Debuff[];
+}
+
+export interface WorldSettings {
+  workerCap: number;
+  baseCap: number;
+  globalEfficiency: number;
+}
+
+export const DEFAULT_WORLD_SETTINGS: WorldSettings = {
+  workerCap: 15,
+  baseCap: 4,
+  globalEfficiency: 0.75,
+};

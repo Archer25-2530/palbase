@@ -1,0 +1,18 @@
+{
+  "id": "cake",
+  "name": "Cake Production Line",
+  "description": "Flour (Mill, priority 8), Egg and Milk (Ranch, priority 5), and a Cooking Pot (priority 9) all feeding one recipe. Farming/Ranch output wins almost every contention fight it's in, which is exactly why the Cooking Pot at the end of the chain is usually the starved station in this archetype.",
+  "structures": [
+    { "structureId": "ranch", "count": 2 },
+    { "structureId": "mill", "count": 1 },
+    { "structureId": "cooking_pot", "count": 1 },
+    { "structureId": "farm_plot", "count": 1 }
+  ],
+  "suggestedRoster": [
+    { "palId": "Mozzarina", "count": 1 },
+    { "palId": "Chikipi", "count": 1 },
+    { "palId": "Beegarde", "count": 1 },
+    { "palId": "Solenne", "count": 1 },
+    { "palId": "Cinnamoth", "count": 1 }
+  ]
+}

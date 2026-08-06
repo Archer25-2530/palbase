@@ -1,0 +1,35 @@
+{
+  "id": "fixture-02-cooling-is-last",
+  "description": "Cooling sits at priority 19, dead last. Wumpo is Cooling 5 and Handiwork 3, and Handiwork competes at 13, so the workbench wins and the cooler box never gets worked at all — the single most common base failure. One Pal, one station per job, so the result follows from the published priority order alone. The workbench is single-slot, so a lone worker takes it to full capacity.",
+  "expectationSource": "priority-order",
+  "stub": false,
+  "base": {
+    "id": "fixture-02-cooling-is-last",
+    "name": "Cooling never happens",
+    "roster": [{ "id": "wumpo-1", "speciesId": "Wumpo" }],
+    "structures": [
+      { "id": "cooler-1", "structureId": "cooler_box" },
+      { "id": "workbench-1", "structureId": "primitive_workbench" }
+    ],
+    "worldSettings": { "globalEfficiency": 0.75 }
+  },
+  "durationSeconds": 600,
+  "observed": {
+    "stations": [
+      {
+        "stationInstanceId": "cooler-1",
+        "throughputRatio": 0,
+        "throughputTolerance": 0.01,
+        "longestDarkRunSeconds": 600,
+        "darkRunToleranceSeconds": 10
+      },
+      {
+        "stationInstanceId": "workbench-1",
+        "throughputRatio": 1,
+        "throughputTolerance": 0.1,
+        "longestDarkRunSeconds": 0,
+        "darkRunToleranceSeconds": 10
+      }
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "id": "workshop",
+  "name": "Handiwork Workshop",
+  "description": "The single most contested priority tier in the game: Handiwork/Production sits at priority 13, below every fuel, food, and farming task, and it's also what the Pal Labor Research Lab always loses to (§4.4). This archetype exists to demonstrate that collision directly, plus the Ancient Workbench's dual Handiwork+Medicine requirement and the Sekhmet/Anubis workbench pair combo.",
+  "structures": [
+    { "structureId": "primitive_workbench", "count": 1 },
+    { "structureId": "production_assembly_line", "count": 1 },
+    { "structureId": "ancient_workbench", "count": 1 },
+    { "structureId": "pal_labor_research_lab", "count": 1 }
+  ],
+  "suggestedRoster": [
+    { "palId": "Solenne", "count": 1 },
+    { "palId": "Ribbuny", "count": 1 },
+    { "palId": "Silvance", "count": 1 },
+    { "palId": "Sekhmet", "count": 1 },
+    { "palId": "Anubis", "count": 1 }
+  ]
+}

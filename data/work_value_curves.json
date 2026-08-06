@@ -1,0 +1,39 @@
+{
+  "meta": {
+    "buildString": "1.0 (released 2026-07-10)",
+    "source": "Build brief §4.5 anchor points (publicly confirmed L5/L10 work values per job group); curve shape is this project's own fit, not extracted",
+    "retrieved": "2026-07-19",
+    "confidence": "medium",
+    "notes": "Only two anchor points per job group (level 5 and level 10) are publicly confirmed. Everything in between is interpolated with a power curve value(L) = a * L^b, chosen because it passes through both anchors exactly and stays monotonic — not because it's known to match the game's real curve. Fit: b = ln(V10/V5) / ln(2), a = V5 / 5^b. Transporting and Farming are excluded on purpose: Transporting bypasses this formula entirely (level raises carry capacity per trip, not work speed, §4.7), and Farming output barely moves with level (species drop pool dominates, §4.7). Gathering and Cooling have NO confirmed anchors at all — their curves below reuse the Planting/Watering/Lumbering/Mining group's shape as a placeholder and are marked 'unverified'. The UI must label every value derived from this table as interpolated/approximate, never as an extracted fact (§10)."
+  },
+  "groups": [
+    {
+      "id": "handiwork-kindling-medicine",
+      "jobs": ["Handiwork", "Kindling", "MedicineProduction"],
+      "anchors": { "l5": 400, "l10": 5400 },
+      "fit": { "a": 0.9495246806086602, "b": 3.7548875021634687 },
+      "confidence": "good"
+    },
+    {
+      "id": "planting-watering-lumbering-mining",
+      "jobs": ["Planting", "Watering", "Lumbering", "Mining"],
+      "anchors": { "l5": 190, "l10": 1000 },
+      "fit": { "a": 4.018568018970325, "b": 2.3959286763311396 },
+      "confidence": "good"
+    },
+    {
+      "id": "generating-electricity",
+      "jobs": ["GeneratingElectricity"],
+      "anchors": { "l5": 750, "l10": 4000 },
+      "fit": { "a": 15.382343031747636, "b": 2.415037499278844 },
+      "confidence": "good"
+    },
+    {
+      "id": "gathering-cooling-unverified",
+      "jobs": ["Gathering", "Cooling"],
+      "anchors": { "l5": 190, "l10": 1000 },
+      "fit": { "a": 4.018568018970325, "b": 2.3959286763311396 },
+      "confidence": "unverified"
+    }
+  ]
+}

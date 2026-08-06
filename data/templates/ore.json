@@ -1,0 +1,16 @@
+{
+  "id": "ore",
+  "name": "Ore Mining Outpost",
+  "description": "A dedicated ore/coal mining site feeding a smelting line. The classic contention trap: Mining sits at priority 14–15 while Kindling (smelting) sits at priority 8, so a dual-suitability Pal will always drift toward the furnace and leave the mine understaffed unless you split the roster deliberately.",
+  "structures": [
+    { "structureId": "ore_mine_site", "count": 2 },
+    { "structureId": "improved_furnace", "count": 2 }
+  ],
+  "suggestedRoster": [
+    { "palId": "Aegidron", "count": 1 },
+    { "palId": "Digtoise", "count": 2 },
+    { "palId": "Tetroise", "count": 1 },
+    { "palId": "Blazamut", "count": 1 },
+    { "palId": "Renjishi", "count": 1 }
+  ]
+}
