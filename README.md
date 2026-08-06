@@ -1,5 +1,7 @@
 # PalBase
 
+**Live at [palbase.archer25.com](https://palbase.archer25.com)**
+
 A base optimization tool for **Palworld 1.0**. You describe your base
 (structures + roster), and PalBase simulates the game's fixed work-assignment
 priority order to predict which stations get worked and which sit idle —
@@ -57,14 +59,31 @@ tables can be re-normalized from the raw upstream extract with
 
 ## Deploy
 
-Static, git-connected build on Cloudflare Workers (static assets), not
-Pages — Cloudflare's current guidance is to build new static sites on
-Workers with an `assets` binding, and `wrangler.jsonc` here uses
-`not_found_handling: "single-page-application"` for client-side routing.
-Connect the repo in the Cloudflare dashboard (Workers & Pages → Workers
-Builds) with build command `npm run build` and deploy command
-`npx wrangler deploy` — push to `main` deploys, other branches get preview
-URLs. `dist/` is gitignored; never commit build output.
+Static site on Cloudflare Workers with static assets (not Pages —
+Cloudflare's current guidance is to build new static sites on Workers with an
+`assets` binding). `wrangler.jsonc` sets
+`not_found_handling: "single-page-application"` for client-side routing and
+binds the custom domain `palbase.archer25.com`.
+
+```
+npm run deploy      # build (gated on lint/data/tests) then wrangler deploy
+```
+
+`dist/` is gitignored; never commit build output.
+
+**Auto-deploy on push is not wired up yet.** CI runs lint, data validation,
+tests, and the build on every push, but it does not deploy — that last step
+needs credentials, via either:
+
+- **Workers Builds** — connect this repo under Workers & Pages → the
+  `palbase` Worker → Settings → Builds. Requires authorizing the Cloudflare
+  GitHub App, which is an interactive one-time step.
+- **GitHub Actions** — create a Cloudflare API token with Workers Scripts
+  Edit, store it as the `CLOUDFLARE_API_TOKEN` repo secret, and add a deploy
+  job using `cloudflare/wrangler-action`.
+
+Until one of those is set up, `npm run deploy` from a working copy is the
+release path.
 
 ## The five views
 
