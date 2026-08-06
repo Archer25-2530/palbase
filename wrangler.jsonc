@@ -8,5 +8,11 @@
     // This is a client-side-routed SPA (no server-rendered routes), so
     // unmatched paths fall back to index.html rather than a 404.
     "not_found_handling": "single-page-application"
-  }
+  },
+  // Matches the sister project's convention (palforge.archer25.com).
+  // custom_domain creates and manages the DNS record for this hostname.
+  "routes": [{ "pattern": "palbase.archer25.com", "custom_domain": true }],
+  // Non-production branches get their own preview URL rather than
+  // overwriting what's live.
+  "preview_urls": true
 }
