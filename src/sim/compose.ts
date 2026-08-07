@@ -46,6 +46,76 @@ export interface DataTables {
   levers: LeversTable;
 }
 
+/**
+ * Structure ids that have been renamed since a base could have been saved
+ * with them. `compose()` is right to throw on an id it doesn't know — that's
+ * a programmer error — but localStorage and share links are untrusted input
+ * that can outlive a data rebuild, and a base saved before the 2026-08-06
+ * structures rebuild will name ids that no longer exist.
+ *
+ * Only add an entry where the old id is unambiguously the same structure
+ * under a new slug. Anything else should be dropped by `sanitizeBase` with a
+ * notice rather than silently turned into a different building.
+ */
+const RENAMED_STRUCTURE_IDS: Record<string, string> = {
+  ore_mine_site: "ore_mining_site",
+};
+
+export interface SanitizeResult {
+  base: BaseConfig;
+  /** Human-readable notes about anything migrated or dropped. Empty when the
+   * input was already clean. Surfaced in the UI — a base quietly losing a
+   * station is worse than being told it did. */
+  notices: string[];
+}
+
+/**
+ * Reconciles a base loaded from untrusted storage against the current data
+ * tables, so a stale reference degrades into a warning instead of wedging
+ * the app. Without this, one unknown id makes `compose()` throw, every view
+ * renders empty, and the offending row can't even be removed from the editor
+ * because there's no structure definition to render a row from.
+ */
+export function sanitizeBase(config: BaseConfig, tables: DataTables): SanitizeResult {
+  const notices: string[] = [];
+  const knownStructures = new Set(tables.structures.structures.map((s) => s.id));
+  const knownPals = new Set(tables.pals.pals.map((p) => p.id));
+
+  const structures: StructurePlacement[] = [];
+  for (const placement of config.structures ?? []) {
+    const renamed = RENAMED_STRUCTURE_IDS[placement.structureId];
+    if (renamed && knownStructures.has(renamed)) {
+      notices.push(`Renamed structure "${placement.structureId}" to "${renamed}".`);
+      structures.push({ ...placement, structureId: renamed });
+      continue;
+    }
+    if (!knownStructures.has(placement.structureId)) {
+      notices.push(`Removed unknown structure "${placement.structureId}" from your base.`);
+      continue;
+    }
+    structures.push(placement);
+  }
+
+  const liveStationIds = new Set(structures.map((s) => s.id));
+  const roster: RosterMember[] = [];
+  for (const member of config.roster ?? []) {
+    if (!knownPals.has(member.speciesId)) {
+      notices.push(`Removed unknown Pal "${member.speciesId}" from your roster.`);
+      continue;
+    }
+    // A pin at a station that just went away is a dangling reference the sim
+    // silently ignores, leaving the Pal looking pinned in the UI forever.
+    if (member.fixedAssignment && !liveStationIds.has(member.fixedAssignment.stationInstanceId)) {
+      notices.push(`Unpinned ${member.speciesId} — the station it was fixed to is gone.`);
+      roster.push({ ...member, fixedAssignment: null });
+      continue;
+    }
+    roster.push(member);
+  }
+
+  return { base: { ...config, structures, roster }, notices };
+}
+
 export function compose(config: BaseConfig, tables: DataTables): BaseState {
   const palDefById = new Map(tables.pals.pals.map((p) => [p.id, p]));
   const structureDefById = new Map(tables.structures.structures.map((s) => [s.id, s]));
@@ -150,7 +220,12 @@ export function compose(config: BaseConfig, tables: DataTables): BaseState {
       name: isDuplicated ? `${def.name} #${ordinal}` : def.name,
       category: def.category,
       requiredJobs: researchJob ? [researchJob] : def.requiredJobs,
+      // A research lab is rewritten down to a single inherited job, so the
+      // mode is moot there; everywhere else "all" is the safe default and
+      // only the Synthesizer currently opts into "any".
+      jobRequirementMode: researchJob ? "all" : def.jobRequirementMode ?? "all",
       slots: def.slots,
+      minimumSuitability: def.minimumSuitability,
       tierMultiplier: def.tierMultiplier,
       workload: def.workload,
       researchJob,

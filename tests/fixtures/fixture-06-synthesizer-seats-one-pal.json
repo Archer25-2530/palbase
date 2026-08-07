@@ -1,0 +1,29 @@
+{
+  "id": "fixture-06-synthesizer-seats-one-pal",
+  "description": "Regression guard for the Ancient Material Synthesizer's Lumbering/Mining being either-or, not both. The station takes ONE Pal (its page states 'only one Pal can be assigned') who works it under Lumbering OR Mining. Aegidron is Mining 8 and Elphidran is Lumbering 3, so each is suited to exactly one of the two — under the correct 'any' reading only one of them gets the seat. If data/structures.json loses jobRequirementMode: \"any\", or the engine goes back to treating requiredJobs as a list of independently-staffed tasks, both Pals are seated, peakOccupancy becomes 2, and this fixture goes red. Note that throughputRatio and longestDarkRunSeconds cannot tell the two readings apart — each is measured against its own achievable bar — which is why peakOccupancy is the assertion that does the work here.",
+  "expectationSource": "priority-order",
+  "stub": false,
+  "base": {
+    "id": "fixture-06-synthesizer-seats-one-pal",
+    "name": "Synthesizer seats one Pal",
+    "roster": [
+      { "id": "aegidron-1", "speciesId": "Aegidron" },
+      { "id": "elphidran-1", "speciesId": "Elphidran" }
+    ],
+    "structures": [{ "id": "synth-1", "structureId": "ancient_material_synthesizer" }],
+    "worldSettings": { "globalEfficiency": 0.75 }
+  },
+  "durationSeconds": 600,
+  "observed": {
+    "stations": [
+      {
+        "stationInstanceId": "synth-1",
+        "throughputRatio": 1,
+        "throughputTolerance": 0.01,
+        "longestDarkRunSeconds": 0,
+        "darkRunToleranceSeconds": 10,
+        "peakOccupancy": 1
+      }
+    ]
+  }
+}

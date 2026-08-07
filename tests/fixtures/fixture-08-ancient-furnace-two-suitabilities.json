@@ -1,0 +1,29 @@
+{
+  "id": "fixture-08-ancient-furnace-two-suitabilities",
+  "description": "The Ancient Furnace is a genuine dual-requirement station: 'Materials are melted with fire, then quickly cooled and solidified using ice. It requires Pals with high-level Kindling and Cooling suitability' — Kindling >=6 for the fire seat, Cooling >=6 for the ice seat, one Pal each. This was missed entirely until the paldb.cc 'Required suitability' block was scraped; before that the table had it as Kindling-only with no floor, and an earlier session had concluded the build brief's SS4.6 was wrong about it when in fact SS4.6 was right. Jormuntide Ignis is Kindling 7 and nothing else; Frostallion is Cooling 7 and nothing else, so each has exactly one seat available and both are staffed. If Cooling is dropped from requiredJobs, or jobRequirementMode flips to \"any\", peakOccupancy falls to 1 and this goes red.",
+  "expectationSource": "priority-order",
+  "stub": false,
+  "base": {
+    "id": "fixture-08-ancient-furnace-two-suitabilities",
+    "name": "Ancient Furnace takes fire and ice",
+    "roster": [
+      { "id": "jormuntide-ignis-1", "speciesId": "Jormuntide_Ignis" },
+      { "id": "frostallion-1", "speciesId": "Frostallion" }
+    ],
+    "structures": [{ "id": "afurnace-1", "structureId": "ancient_furnace" }],
+    "worldSettings": { "globalEfficiency": 0.75 }
+  },
+  "durationSeconds": 600,
+  "observed": {
+    "stations": [
+      {
+        "stationInstanceId": "afurnace-1",
+        "throughputRatio": 1,
+        "throughputTolerance": 0.01,
+        "longestDarkRunSeconds": 0,
+        "darkRunToleranceSeconds": 10,
+        "peakOccupancy": 2
+      }
+    ]
+  }
+}

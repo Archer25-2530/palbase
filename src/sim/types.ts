@@ -105,10 +105,24 @@ export interface Structure {
   name: string;
   category: StructureCategory;
   techLevel?: number;
-  /** One entry normally; two for dual-requirement stations like the
-   * Ancient Furnace (Kindling + Cooling) or Ancient Workbench (Handiwork +
-   * Medicine) — each required job is assigned to independently (§4.6). */
+  /** The work suitabilities that can operate this station. How they combine
+   * is `jobRequirementMode` — a bare list is ambiguous and reading it as
+   * "all" for the Ancient Material Synthesizer was a shipped bug. */
   requiredJobs: Job[];
+  /** How multiple `requiredJobs` combine. Meaningless below two entries.
+   *
+   * "all" — every job is a separate task worked independently, each with its
+   * own pool of `slots`. Plantations are the real case: planting, watering
+   * and harvesting are three jobs done by up to three Pals at once, and the
+   * crop needs all three to happen.
+   *
+   * "any" — the jobs are *alternatives* for one shared pool of `slots`. The
+   * Ancient Material Synthesizer (TypeUIDisplay `Deforest_Mining`) is worked
+   * by a Lumbering Pal OR a Mining Pal, and staffing it with one does not
+   * leave a second seat open for the other.
+   *
+   * Defaults to "all", which is also what the single-job case degenerates to. */
+  jobRequirementMode?: "all" | "any";
   slots: number;
   /** Cooking/refining tier multiplier: 1 (T1), 1.5 (T2), 3 (T3), 4.5 (T4).
    * 1 for stations outside that shared curve (§4.6). */
@@ -120,8 +134,11 @@ export interface Structure {
    * is an assumption rather than extracted data. Surfaced in the UI so a
    * capacity claim can be told apart from a guess. */
   slotsSourced?: boolean;
-  /** Minimum suitability level a Pal needs before it can work here at all
-   * (e.g. the Ancient Power Generator needs Generating Electricity 6). */
+  /** Minimum suitability level a Pal needs before it can work here at all —
+   * the source page's "Required Level" against a work-suitability row. Every
+   * ordinary station publishes 1; the Ancient Power Generator publishes 6,
+   * and a Pal below the bar cannot be assigned by any means, including a
+   * fixed assignment. Enforced in the engine, not merely descriptive. */
   minimumSuitability?: Partial<Record<Job, number>>;
 }
 

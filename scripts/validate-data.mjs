@@ -68,6 +68,33 @@ for (const s of structures.structures) {
     warn(`Structure ${s.id} has ${s.requiredJobs.length} required jobs; no station in 1.0 is known to need more than 3`);
   }
   if (s.slots < 0) warn(`Structure ${s.id} has negative slots`);
+
+  // A bare list of two jobs is ambiguous, and guessing wrong is exactly how
+  // the Ancient Material Synthesizer shipped seating two Pals instead of one.
+  // Anything with a choice to make has to state which it is.
+  if (s.jobRequirementMode !== undefined && !["all", "any"].includes(s.jobRequirementMode)) {
+    warn(`Structure ${s.id} has invalid jobRequirementMode "${s.jobRequirementMode}" (expected "all" or "any")`);
+  }
+  if (s.requiredJobs.length > 1 && s.jobRequirementMode === undefined) {
+    warn(
+      `Structure ${s.id} lists ${s.requiredJobs.length} required jobs but declares no jobRequirementMode — state whether they are concurrent tasks ("all") or alternatives for one seat ("any")`,
+    );
+  }
+  if (s.requiredJobs.length <= 1 && s.jobRequirementMode !== undefined) {
+    warn(`Structure ${s.id} declares jobRequirementMode with ${s.requiredJobs.length} required job(s), where it has no meaning`);
+  }
+
+  // The engine gates assignment on these, so a floor naming a job the
+  // structure doesn't require is dead weight that reads as if it bites.
+  for (const [job, level] of Object.entries(s.minimumSuitability ?? {})) {
+    if (!JOBS.has(job)) warn(`Structure ${s.id} minimumSuitability references invalid job "${job}"`);
+    if (!s.requiredJobs.includes(job)) {
+      warn(`Structure ${s.id} sets a minimumSuitability for ${job}, which is not one of its requiredJobs — it would never be checked`);
+    }
+    if (!Number.isInteger(level) || level < 1 || level > 10) {
+      warn(`Structure ${s.id} has out-of-range minimumSuitability ${job}=${level}`);
+    }
+  }
 }
 
 // Every (category, job) pairing a structure declares must resolve to a real
@@ -76,13 +103,13 @@ for (const s of structures.structures) {
 // pre-2026-08-06 version of structures.json shipped wrong for weeks.
 const CONTEXT_MAP = {
   cooking: { Kindling: "cooking" },
-  refining: { Kindling: "refinement" },
+  refining: { Kindling: "refinement", Cooling: "refinement" },
   milling: { Watering: "refinement" },
-  handiwork: { Handiwork: "handiwork" },
+  handiwork: { Handiwork: "handiwork", MedicineProduction: "handiwork" },
   deforest_mining: { Lumbering: "lumberingSite", Mining: "miningSite" },
   mining: { Mining: "miningSite" },
   lumbering: { Lumbering: "lumberingSite" },
-  electricity: { GeneratingElectricity: "electricity" },
+  electricity: { GeneratingElectricity: "electricity", Watering: "electricity" },
   cooling: { Cooling: "cooling" },
   medicine: { MedicineProduction: "medicine" },
   farming: { Planting: "plantingFarm", Watering: "wateringFarm", Gathering: "harvestFarm" },

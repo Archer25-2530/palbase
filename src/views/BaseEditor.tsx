@@ -4,7 +4,7 @@ import { pals, palById, structures, structureById, templates } from "../data/tab
 import { Panel, Pill, Button, EmptyState } from "../components/Hud";
 import { DrawerLink } from "../components/Drawer";
 import type { DrawerId } from "../reference/labels";
-import { jobLabel } from "../reference/labels";
+import { jobLabel, requirementLabel } from "../reference/labels";
 import { JOBS, type Job } from "@sim/types";
 
 const inputClass =
@@ -338,7 +338,28 @@ export function BaseEditor({
           <div className="space-y-1.5">
             {store.base.structures.map((placement) => {
               const def = structureById.get(placement.structureId);
-              if (!def) return null;
+              // Render a row even when the id resolves to nothing, so an
+              // unknown structure can always be removed. Returning null here
+              // is what made a stale saved base unrecoverable: the sim threw
+              // on the id, every view went blank, and the one row that could
+              // have fixed it was invisible.
+              if (!def)
+                return (
+                  <div
+                    key={placement.id}
+                    className="flex flex-wrap items-center gap-2 rounded-sm border border-danger/50 bg-danger-bg/50 px-2.5 py-2"
+                  >
+                    <span className="text-[13.5px] text-danger">Unknown structure</span>
+                    <span className="font-mono text-[11px] text-ink-faint">
+                      {placement.structureId} &middot; not in this build&rsquo;s structure table
+                    </span>
+                    <span className="ml-auto">
+                      <Button tone="danger" onClick={() => store.removeStructure(placement.id)}>
+                        Remove
+                      </Button>
+                    </span>
+                  </div>
+                );
               return (
                 <div
                   key={placement.id}
@@ -346,7 +367,7 @@ export function BaseEditor({
                 >
                   <span className="text-[13.5px] text-ink">{def.name}</span>
                   <span className="font-mono text-[11px] text-ink-faint">
-                    {def.requiredJobs.map(jobLabel).join(" + ") || "no job"} &middot; {def.slots} slot
+                    {requirementLabel(def.requiredJobs, def.jobRequirementMode)} &middot; {def.slots} slot
                     {def.slots === 1 ? "" : "s"}
                     {def.tierMultiplier > 1 ? ` · ${def.tierMultiplier}× tier` : ""}
                   </span>

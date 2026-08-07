@@ -1,0 +1,731 @@
+{
+ "Campfire": {
+  "jobs": [
+   {
+    "job": "Kindling",
+    "requiredLevel": 1
+   }
+  ],
+  "requiredSuitability": [
+   {
+    "job": "Kindling",
+    "level": 1
+   }
+  ],
+  "prose": null,
+  "workerMax": 1,
+  "typeUI": "Cooking",
+  "speedRate": null,
+  "onlyOne": false,
+  "techLevel": 2
+ },
+ "Cooking Pot": {
+  "jobs": [
+   {
+    "job": "Kindling",
+    "requiredLevel": 1
+   }
+  ],
+  "requiredSuitability": [
+   {
+    "job": "Kindling",
+    "level": 1
+   }
+  ],
+  "prose": null,
+  "workerMax": null,
+  "typeUI": "Cooking",
+  "speedRate": 1.5,
+  "onlyOne": false,
+  "techLevel": 17
+ },
+ "Electric Kitchen": {
+  "jobs": [
+   {
+    "job": "Kindling",
+    "requiredLevel": 1
+   }
+  ],
+  "requiredSuitability": [
+   {
+    "job": "Kindling",
+    "level": 1
+   }
+  ],
+  "prose": null,
+  "workerMax": null,
+  "typeUI": "Cooking",
+  "speedRate": 3.0,
+  "onlyOne": false,
+  "techLevel": 41
+ },
+ "Large-Scale Stone Oven": {
+  "jobs": [
+   {
+    "job": "Kindling",
+    "requiredLevel": 1
+   }
+  ],
+  "requiredSuitability": [
+   {
+    "job": "Kindling",
+    "level": 1
+   }
+  ],
+  "prose": null,
+  "workerMax": null,
+  "typeUI": "Cooking",
+  "speedRate": 4.5,
+  "onlyOne": false,
+  "techLevel": 49
+ },
+ "Stone Pit": {
+  "jobs": [
+   {
+    "job": "Mining",
+    "requiredLevel": 1
+   }
+  ],
+  "requiredSuitability": [
+   {
+    "job": "Mining",
+    "level": 1
+   }
+  ],
+  "prose": null,
+  "workerMax": null,
+  "typeUI": "Deforest_Mining",
+  "speedRate": null,
+  "onlyOne": false,
+  "techLevel": 7
+ },
+ "Ore Mining Site": {
+  "jobs": [
+   {
+    "job": "Mining",
+    "requiredLevel": 1
+   }
+  ],
+  "requiredSuitability": [
+   {
+    "job": "Mining",
+    "level": 1
+   }
+  ],
+  "prose": null,
+  "workerMax": null,
+  "typeUI": "Deforest_Mining",
+  "speedRate": null,
+  "onlyOne": false,
+  "techLevel": 24
+ },
+ "Ore Mining Site II": {
+  "jobs": [
+   {
+    "job": "Mining",
+    "requiredLevel": 1
+   }
+  ],
+  "requiredSuitability": [
+   {
+    "job": "Mining",
+    "level": 1
+   }
+  ],
+  "prose": null,
+  "workerMax": null,
+  "typeUI": "Deforest_Mining",
+  "speedRate": null,
+  "onlyOne": false,
+  "techLevel": 39
+ },
+ "Logging Site": {
+  "jobs": [
+   {
+    "job": "Lumbering",
+    "requiredLevel": 1
+   }
+  ],
+  "requiredSuitability": [
+   {
+    "job": "Lumbering",
+    "level": 1
+   }
+  ],
+  "prose": null,
+  "workerMax": 3,
+  "typeUI": "Deforest_Mining",
+  "speedRate": null,
+  "onlyOne": false,
+  "techLevel": 7
+ },
+ "Primitive Furnace": {
+  "jobs": [
+   {
+    "job": "Kindling",
+    "requiredLevel": 1
+   }
+  ],
+  "requiredSuitability": [
+   {
+    "job": "Kindling",
+    "level": 1
+   }
+  ],
+  "prose": null,
+  "workerMax": null,
+  "typeUI": "Refine",
+  "speedRate": null,
+  "onlyOne": false,
+  "techLevel": 10
+ },
+ "Improved Furnace": {
+  "jobs": [
+   {
+    "job": "Kindling",
+    "requiredLevel": 1
+   }
+  ],
+  "requiredSuitability": [
+   {
+    "job": "Kindling",
+    "level": 1
+   }
+  ],
+  "prose": null,
+  "workerMax": null,
+  "typeUI": "Refine",
+  "speedRate": 1.5,
+  "onlyOne": false,
+  "techLevel": 34
+ },
+ "Electric Furnace": {
+  "jobs": [
+   {
+    "job": "Kindling",
+    "requiredLevel": 1
+   }
+  ],
+  "requiredSuitability": [
+   {
+    "job": "Kindling",
+    "level": 1
+   }
+  ],
+  "prose": null,
+  "workerMax": null,
+  "typeUI": "Refine",
+  "speedRate": 3.0,
+  "onlyOne": false,
+  "techLevel": 44
+ },
+ "Gigantic Furnace": {
+  "jobs": [
+   {
+    "job": "Kindling",
+    "requiredLevel": 1
+   }
+  ],
+  "requiredSuitability": [
+   {
+    "job": "Kindling",
+    "level": 1
+   }
+  ],
+  "prose": null,
+  "workerMax": null,
+  "typeUI": "Refine",
+  "speedRate": 4.5,
+  "onlyOne": false,
+  "techLevel": 58
+ },
+ "Ancient Furnace": {
+  "jobs": [],
+  "requiredSuitability": [
+   {
+    "job": "Kindling",
+    "level": 6
+   },
+   {
+    "job": "Cooling",
+    "level": 6
+   }
+  ],
+  "prose": "It requires Pals with high-level Kindling and Cooling suitability.",
+  "workerMax": null,
+  "typeUI": "Refine",
+  "speedRate": 11.0,
+  "onlyOne": false,
+  "techLevel": 66
+ },
+ "Mill": {
+  "jobs": [
+   {
+    "job": "Watering",
+    "requiredLevel": 1
+   }
+  ],
+  "requiredSuitability": [
+   {
+    "job": "Watering",
+    "level": 1
+   }
+  ],
+  "prose": null,
+  "workerMax": null,
+  "typeUI": "Milling_Crusher",
+  "speedRate": null,
+  "onlyOne": false,
+  "techLevel": 15
+ },
+ "Crusher": {
+  "jobs": [
+   {
+    "job": "Watering",
+    "requiredLevel": 1
+   }
+  ],
+  "requiredSuitability": [
+   {
+    "job": "Watering",
+    "level": 1
+   }
+  ],
+  "prose": null,
+  "workerMax": null,
+  "typeUI": "Milling_Crusher",
+  "speedRate": null,
+  "onlyOne": false,
+  "techLevel": 8
+ },
+ "Primitive Workbench": {
+  "jobs": [
+   {
+    "job": "Handiwork",
+    "requiredLevel": 1
+   }
+  ],
+  "requiredSuitability": [
+   {
+    "job": "Handiwork",
+    "level": 1
+   }
+  ],
+  "prose": null,
+  "workerMax": null,
+  "typeUI": "Product_Repair",
+  "speedRate": null,
+  "onlyOne": false,
+  "techLevel": 1
+ },
+ "Production Assembly Line": {
+  "jobs": [
+   {
+    "job": "Handiwork",
+    "requiredLevel": 1
+   }
+  ],
+  "requiredSuitability": [
+   {
+    "job": "Handiwork",
+    "level": 1
+   }
+  ],
+  "prose": "Requires Pals that can work with their hands.",
+  "workerMax": null,
+  "typeUI": "Product_Repair",
+  "speedRate": 2.0,
+  "onlyOne": false,
+  "techLevel": 29
+ },
+ "Production Assembly Line II": {
+  "jobs": [
+   {
+    "job": "Handiwork",
+    "requiredLevel": 1
+   }
+  ],
+  "requiredSuitability": [
+   {
+    "job": "Handiwork",
+    "level": 1
+   }
+  ],
+  "prose": "Requires Pals that can work with their hands.",
+  "workerMax": null,
+  "typeUI": "Product_Repair",
+  "speedRate": 4.0,
+  "onlyOne": false,
+  "techLevel": 42
+ },
+ "Ancient Material Synthesizer": {
+  "jobs": [],
+  "requiredSuitability": [],
+  "prose": null,
+  "workerMax": null,
+  "typeUI": "Deforest_Mining",
+  "speedRate": null,
+  "onlyOne": true,
+  "techLevel": 78
+ },
+ "Ancient Workbench": {
+  "jobs": [],
+  "requiredSuitability": [
+   {
+    "job": "Handiwork",
+    "level": 6
+   },
+   {
+    "job": "Medicine Production",
+    "level": 6
+   }
+  ],
+  "prose": null,
+  "workerMax": null,
+  "typeUI": "Product_Repair",
+  "speedRate": 8.0,
+  "onlyOne": false,
+  "techLevel": 67
+ },
+ "Power Generator": {
+  "jobs": [
+   {
+    "job": "Generating Electricity",
+    "requiredLevel": 1
+   }
+  ],
+  "requiredSuitability": [
+   {
+    "job": "Generating Electricity",
+    "level": 1
+   }
+  ],
+  "prose": null,
+  "workerMax": 1,
+  "typeUI": "Electricity",
+  "speedRate": null,
+  "onlyOne": false,
+  "techLevel": 26
+ },
+ "Large Power Generator": {
+  "jobs": [
+   {
+    "job": "Generating Electricity",
+    "requiredLevel": 1
+   }
+  ],
+  "requiredSuitability": [
+   {
+    "job": "Generating Electricity",
+    "level": 1
+   }
+  ],
+  "prose": null,
+  "workerMax": 2,
+  "typeUI": "Electricity",
+  "speedRate": null,
+  "onlyOne": false,
+  "techLevel": 50
+ },
+ "Ancient Power Generator": {
+  "jobs": [
+   {
+    "job": "Generating Electricity",
+    "requiredLevel": 6
+   }
+  ],
+  "requiredSuitability": [
+   {
+    "job": "Generating Electricity",
+    "level": 6
+   }
+  ],
+  "prose": "It requires Pals with high-level Generating Electricity and any level of Watering suitability.",
+  "workerMax": 2,
+  "typeUI": "Electricity",
+  "speedRate": null,
+  "onlyOne": false,
+  "techLevel": 75
+ },
+ "Cooler Box": {
+  "jobs": [
+   {
+    "job": "Cooling",
+    "requiredLevel": 1
+   }
+  ],
+  "requiredSuitability": [
+   {
+    "job": "Cooling",
+    "level": 1
+   }
+  ],
+  "prose": null,
+  "workerMax": 1,
+  "typeUI": "Chest",
+  "speedRate": null,
+  "onlyOne": false,
+  "techLevel": 13
+ },
+ "Refrigerator": {
+  "jobs": [
+   {
+    "job": "Cooling",
+    "requiredLevel": 1
+   }
+  ],
+  "requiredSuitability": [
+   {
+    "job": "Cooling",
+    "level": 1
+   }
+  ],
+  "prose": null,
+  "workerMax": 1,
+  "typeUI": "Chest",
+  "speedRate": null,
+  "onlyOne": false,
+  "techLevel": 38
+ },
+ "Medieval Medicine Workbench": {
+  "jobs": [
+   {
+    "job": "Medicine Production",
+    "requiredLevel": 1
+   }
+  ],
+  "requiredSuitability": [
+   {
+    "job": "Medicine Production",
+    "level": 1
+   }
+  ],
+  "prose": null,
+  "workerMax": null,
+  "typeUI": "Medicine",
+  "speedRate": null,
+  "onlyOne": false,
+  "techLevel": 12
+ },
+ "Electric Medicine Workbench": {
+  "jobs": [
+   {
+    "job": "Medicine Production",
+    "requiredLevel": 1
+   }
+  ],
+  "requiredSuitability": [
+   {
+    "job": "Medicine Production",
+    "level": 1
+   }
+  ],
+  "prose": null,
+  "workerMax": null,
+  "typeUI": "Medicine",
+  "speedRate": 2.0,
+  "onlyOne": false,
+  "techLevel": 43
+ },
+ "Berry Plantation": {
+  "jobs": [
+   {
+    "job": "Planting",
+    "workAmount": 45
+   },
+   {
+    "job": "Watering",
+    "workAmount": 45
+   },
+   {
+    "job": "Gathering",
+    "workAmount": 45
+   }
+  ],
+  "requiredSuitability": [],
+  "prose": null,
+  "workerMax": null,
+  "typeUI": "Farm",
+  "speedRate": null,
+  "onlyOne": false,
+  "techLevel": 5
+ },
+ "Wheat Plantation": {
+  "jobs": [
+   {
+    "job": "Planting",
+    "workAmount": 75
+   },
+   {
+    "job": "Watering",
+    "workAmount": 75
+   },
+   {
+    "job": "Gathering",
+    "workAmount": 75
+   }
+  ],
+  "requiredSuitability": [],
+  "prose": null,
+  "workerMax": null,
+  "typeUI": "Farm",
+  "speedRate": null,
+  "onlyOne": false,
+  "techLevel": 15
+ },
+ "Tomato Plantation": {
+  "jobs": [
+   {
+    "job": "Planting",
+    "workAmount": 110
+   },
+   {
+    "job": "Watering",
+    "workAmount": 110
+   },
+   {
+    "job": "Gathering",
+    "workAmount": 110
+   }
+  ],
+  "requiredSuitability": [],
+  "prose": null,
+  "workerMax": null,
+  "typeUI": "Farm",
+  "speedRate": null,
+  "onlyOne": false,
+  "techLevel": 21
+ },
+ "Lettuce Plantation": {
+  "jobs": [
+   {
+    "job": "Planting",
+    "workAmount": 150
+   },
+   {
+    "job": "Watering",
+    "workAmount": 150
+   },
+   {
+    "job": "Gathering",
+    "workAmount": 150
+   }
+  ],
+  "requiredSuitability": [],
+  "prose": null,
+  "workerMax": null,
+  "typeUI": "Farm",
+  "speedRate": null,
+  "onlyOne": false,
+  "techLevel": 25
+ },
+ "Potato Plantation": {
+  "jobs": [
+   {
+    "job": "Planting",
+    "workAmount": 170
+   },
+   {
+    "job": "Watering",
+    "workAmount": 170
+   },
+   {
+    "job": "Gathering",
+    "workAmount": 170
+   }
+  ],
+  "requiredSuitability": [],
+  "prose": null,
+  "workerMax": null,
+  "typeUI": "Farm",
+  "speedRate": null,
+  "onlyOne": false,
+  "techLevel": 29
+ },
+ "Carrot Plantation": {
+  "jobs": [
+   {
+    "job": "Planting",
+    "workAmount": 190
+   },
+   {
+    "job": "Watering",
+    "workAmount": 190
+   },
+   {
+    "job": "Gathering",
+    "workAmount": 190
+   }
+  ],
+  "requiredSuitability": [],
+  "prose": null,
+  "workerMax": null,
+  "typeUI": "Farm",
+  "speedRate": null,
+  "onlyOne": false,
+  "techLevel": 32
+ },
+ "Onion Plantation": {
+  "jobs": [
+   {
+    "job": "Planting",
+    "workAmount": 210
+   },
+   {
+    "job": "Watering",
+    "workAmount": 210
+   },
+   {
+    "job": "Gathering",
+    "workAmount": 210
+   }
+  ],
+  "requiredSuitability": [],
+  "prose": null,
+  "workerMax": null,
+  "typeUI": "Farm",
+  "speedRate": null,
+  "onlyOne": false,
+  "techLevel": 36
+ },
+ "Ranch": {
+  "jobs": [
+   {
+    "job": "Farming",
+    "requiredLevel": 1
+   }
+  ],
+  "requiredSuitability": [
+   {
+    "job": "Farming",
+    "level": 1
+   }
+  ],
+  "prose": null,
+  "workerMax": 4,
+  "typeUI": "PalTraining",
+  "speedRate": null,
+  "onlyOne": false,
+  "techLevel": 5
+ },
+ "Pal Labor Research Lab": {
+  "jobs": [],
+  "requiredSuitability": [],
+  "prose": null,
+  "workerMax": null,
+  "typeUI": "PalManagement",
+  "speedRate": null,
+  "onlyOne": false,
+  "techLevel": 19
+ },
+ "Monitoring Stand": {
+  "jobs": [],
+  "requiredSuitability": [],
+  "prose": null,
+  "workerMax": null,
+  "typeUI": "PalManagement",
+  "speedRate": null,
+  "onlyOne": false,
+  "techLevel": 7
+ }
+}

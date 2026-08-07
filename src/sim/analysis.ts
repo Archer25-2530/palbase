@@ -55,6 +55,10 @@ export interface HeatMapRow {
   stationInstanceId: string;
   name: string;
   requiredJobs: Job[];
+  /** Whether requiredJobs are concurrent tasks ("all") or alternatives for
+   * one seat ("any") — the heat map has to say which, since "Lumbering +
+   * Mining" and "Lumbering or Mining" are different stations. */
+  jobRequirementMode: "all" | "any";
   slots: number;
   throughputRatio: number;
   longestDarkRunSeconds: number;
@@ -152,6 +156,7 @@ export function analyze(
       stationInstanceId: station.instanceId,
       name: station.name,
       requiredJobs: station.requiredJobs,
+      jobRequirementMode: station.jobRequirementMode,
       slots: station.slots,
       throughputRatio: stationResult.throughputRatio,
       longestDarkRunSeconds: stationResult.longestDarkRunSeconds,
@@ -187,6 +192,12 @@ export function analyze(
   // ---- Job ledger --------------------------------------------------------
   const demandSlots = new Map<Job, number>();
   for (const station of base.stations) {
+    // An "any" station's single seat is counted under each alternative job,
+    // so its slot total slightly overstates the seats that exist. That's the
+    // deliberate trade: this number's real job is to decide "uncovered" and
+    // "starved", and a Synthesizer genuinely is somewhere a Lumbering Pal
+    // can go AND somewhere a Mining Pal can go. Deduping it would strand one
+    // of them as starved when it has real work available.
     for (const job of station.requiredJobs) {
       demandSlots.set(job, (demandSlots.get(job) ?? 0) + station.slots);
     }

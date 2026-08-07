@@ -2,7 +2,7 @@ import type { HeatMapRow } from "@sim/analysis";
 import { Panel, Pill, EmptyState } from "../components/Hud";
 import { DrawerLink } from "../components/Drawer";
 import type { DrawerId } from "../reference/labels";
-import { jobLabel } from "../reference/labels";
+import { requirementLabel } from "../reference/labels";
 
 const STATE_META = {
   "at-capacity": { label: "At capacity", tone: "ok" as const, color: "var(--color-ok)" },
@@ -83,7 +83,7 @@ export function HeatMap({
                   <p className="truncate text-[14px] font-semibold text-ink">{row.name}</p>
                   <p className="mt-0.5 flex flex-wrap items-center gap-1.5 font-mono text-[11px] text-ink-faint">
                     <span>
-                      {row.requiredJobs.map(jobLabel).join(" + ") || "no job"} &middot; {row.slots} slot
+                      {requirementLabel(row.requiredJobs, row.jobRequirementMode)} &middot; {row.slots} slot
                       {row.slots === 1 ? "" : "s"}
                     </span>
                   </p>

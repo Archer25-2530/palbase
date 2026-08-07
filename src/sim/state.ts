@@ -29,9 +29,15 @@ export interface StationInstance {
   structureId: string;
   name: string;
   category: StructureCategory;
-  /** One entry normally, two for dual-requirement stations (§4.6). */
+  /** Suitabilities that can operate this station; `jobRequirementMode` says
+   * whether they are concurrent tasks or alternatives. */
   requiredJobs: Job[];
+  /** "all" (default) — each job is its own task with its own `slots` pool.
+   * "any" — the jobs are alternatives sharing one `slots` pool. */
+  jobRequirementMode: "all" | "any";
   slots: number;
+  /** Hard suitability floor per job; a Pal below it can't work here at all. */
+  minimumSuitability?: Partial<Record<Job, number>>;
   tierMultiplier: number;
   /** Work-value units needed to complete one production cycle (§8.3). */
   workload: number;

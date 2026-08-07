@@ -26,6 +26,12 @@ interface ObservedStation {
   throughputTolerance: number;
   longestDarkRunSeconds: number;
   darkRunToleranceSeconds: number;
+  /** Optional, exact. How many Pals the station ever held at once. This is
+   * the only observation that distinguishes a station whose required jobs
+   * are alternatives for one seat from one whose jobs are concurrent tasks —
+   * both read ~1.0 throughput and zero dark time, because each is measured
+   * against its own achievable bar. */
+  peakOccupancy?: number;
 }
 
 interface Fixture {
@@ -80,6 +86,10 @@ describe.each(fixtureFiles)("fixture %s", (file) => {
           Math.abs(actual!.longestDarkRunSeconds - observed.longestDarkRunSeconds),
           `${observed.stationInstanceId} longestDarkRunSeconds ${actual!.longestDarkRunSeconds} vs observed ${observed.longestDarkRunSeconds}`,
         ).toBeLessThanOrEqual(observed.darkRunToleranceSeconds);
+        if (observed.peakOccupancy !== undefined) {
+          const peak = actual!.occupancy.reduce((max, i) => Math.max(max, i.occupantCount), 0);
+          expect(peak, `${observed.stationInstanceId} peakOccupancy`).toBe(observed.peakOccupancy);
+        }
       }
     },
   );

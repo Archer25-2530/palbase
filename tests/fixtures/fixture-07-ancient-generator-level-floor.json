@@ -1,0 +1,26 @@
+{
+  "id": "fixture-07-ancient-generator-level-floor",
+  "description": "Regression guard for the Ancient Power Generator's suitability floor. Its work-suitability row publishes Required Level 6, so a Pal below that cannot be assigned to it at all — this is the sense in which the Ancient stations are fussier than their lower-grade equivalents, and it was live in data/structures.json as minimumSuitability but enforced nowhere: compose() dropped the field and the engine never read it. Azurmane is Generating Electricity 5, one short, and is the only Pal here, so the generator must sit dark for the whole run. If the floor stops being enforced, or the minimumSuitability entry is dropped from structures.json, Azurmane staffs it and this fixture goes red. The contrast case is deliberate: swap in Dynamoff (Generating Electricity 6) and the same base runs at full throughput.",
+  "expectationSource": "priority-order",
+  "stub": false,
+  "base": {
+    "id": "fixture-07-ancient-generator-level-floor",
+    "name": "Ancient Power Generator level floor",
+    "roster": [{ "id": "azurmane-1", "speciesId": "Azurmane" }],
+    "structures": [{ "id": "agen-1", "structureId": "ancient_power_generator" }],
+    "worldSettings": { "globalEfficiency": 0.75 }
+  },
+  "durationSeconds": 600,
+  "observed": {
+    "stations": [
+      {
+        "stationInstanceId": "agen-1",
+        "throughputRatio": 0,
+        "throughputTolerance": 0.01,
+        "longestDarkRunSeconds": 600,
+        "darkRunToleranceSeconds": 10,
+        "peakOccupancy": 0
+      }
+    ]
+  }
+}

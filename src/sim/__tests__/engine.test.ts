@@ -104,6 +104,175 @@ describe("fixed assignment short-circuits priority (§4.4 priority 4)", () => {
   });
 });
 
+describe("jobRequirementMode: alternatives vs. concurrent tasks", () => {
+  // The Ancient Material Synthesizer's shape: two acceptable suitabilities,
+  // one seat. Two Pals, each suited to exactly one of them, so the "any" vs
+  // "all" reading is directly observable in how many of them get to work.
+  const SITE_ROWS: PriorityRow[] = [
+    ...PRIORITY_ROWS,
+    { priority: 15, label: "Lumbering (Site)", job: "Lumbering", context: "lumberingSite" },
+    { priority: 15, label: "Mining (Site)", job: "Mining", context: "miningSite" },
+  ];
+  const SITE_CURVES: WorkValueGroup[] = [
+    ...WORK_VALUE_GROUPS,
+    { id: "gathering-planting-watering-lumbering-mining", jobs: ["Lumbering", "Mining"], fit: { a: 0.9495246806086602, b: 3.7548875021634687 }, confidence: "good" },
+  ];
+  const crew: PalsTable = {
+    ...PALS,
+    pals: [
+      { id: "Lumberjack", paldexNumber: "1", name: "Lumberjack", suitability: { Lumbering: 8 }, ranchDrops: [], elements: ["Grass"] },
+      { id: "Digger", paldexNumber: "2", name: "Digger", suitability: { Mining: 8 }, ranchDrops: [], elements: ["Ground"] },
+    ],
+  };
+  const synthTable = (mode: "any" | "all"): StructuresTable => ({
+    ...STRUCTURES,
+    structures: [
+      {
+        id: "synth",
+        name: "Ancient Material Synthesizer",
+        category: "deforest_mining",
+        requiredJobs: ["Lumbering", "Mining"],
+        jobRequirementMode: mode,
+        slots: 1,
+        tierMultiplier: 1,
+        workload: 150,
+      },
+    ],
+  });
+  const base: BaseConfig = {
+    id: "b-synth",
+    name: "test base",
+    roster: [{ id: "lum-1", speciesId: "Lumberjack" }, { id: "dig-1", speciesId: "Digger" }],
+    structures: [{ id: "synth-1", structureId: "synth" }],
+  };
+  const runWith = (mode: "any" | "all") =>
+    simulate(compose(base, { pals: crew, structures: synthTable(mode), levers: LEVERS }), {
+      ...config,
+      priorityOrder: SITE_ROWS,
+      workValueCurves: SITE_CURVES,
+    });
+
+  const workedCount = (result: ReturnType<typeof simulate>) =>
+    result.pals.filter((p) => p.timeline.some((seg) => seg.stationInstanceId !== null)).length;
+
+  it("under \"any\", the two jobs are alternatives competing for ONE seat", () => {
+    const result = runWith("any");
+    expect(workedCount(result)).toBe(1);
+    // One seat means one occupant at every instant, never two.
+    const station = result.stations.find((s) => s.stationInstanceId === "synth-1")!;
+    expect(Math.max(...station.occupancy.map((i) => i.occupantCount))).toBe(1);
+  });
+
+  it("under \"all\", the same two jobs are concurrent tasks with a seat each", () => {
+    const result = runWith("all");
+    expect(workedCount(result)).toBe(2);
+    const station = result.stations.find((s) => s.stationInstanceId === "synth-1")!;
+    expect(Math.max(...station.occupancy.map((i) => i.occupantCount))).toBe(2);
+  });
+
+  it("does not let \"any\" double the achievable output by counting both jobs", () => {
+    // The regression this whole change exists to prevent: reading the list as
+    // "all" gave the station two independent workload queues, so a single
+    // seat's worth of Pals appeared to produce two seats' worth of work.
+    const any = runWith("any");
+    const all = runWith("all");
+    const ratioOf = (r: ReturnType<typeof simulate>) =>
+      r.stations.find((s) => s.stationInstanceId === "synth-1")!.throughputRatio;
+    // Both read as fully staffed against their own achievable bar...
+    expect(ratioOf(any)).toBeGreaterThan(0.99);
+    expect(ratioOf(all)).toBeGreaterThan(0.99);
+    // ...but "all" is doing twice the real work, which is the bug.
+    const workUnits = (r: ReturnType<typeof simulate>) =>
+      r.stations.find((s) => s.stationInstanceId === "synth-1")!.occupancy.reduce(
+        (sum, i) => sum + i.occupantCount * (i.endTime - i.startTime),
+        0,
+      );
+    expect(workUnits(all)).toBeCloseTo(workUnits(any) * 2, 0);
+  });
+});
+
+describe("minimumSuitability is a hard gate, not a label", () => {
+  // The Ancient Power Generator publishes Required Level 6 on its Generating
+  // Electricity row. Grizzbolt has 5 — one short.
+  const ancientGen: StructuresTable = {
+    ...STRUCTURES,
+    structures: [
+      ...STRUCTURES.structures,
+      {
+        id: "ancient_generator",
+        name: "Ancient Power Generator",
+        category: "electricity",
+        requiredJobs: ["GeneratingElectricity"],
+        slots: 2,
+        tierMultiplier: 1,
+        workload: 90,
+        minimumSuitability: { GeneratingElectricity: 6 },
+      },
+    ],
+  };
+  const localTables: DataTables = { pals: PALS, structures: ancientGen, levers: LEVERS };
+
+  it("refuses a Pal below the floor even when nothing else competes for it", () => {
+    const base: BaseConfig = {
+      id: "b-gen",
+      name: "test base",
+      roster: [{ id: "grizz-1", speciesId: "Grizzbolt" }],
+      structures: [{ id: "agen-1", structureId: "ancient_generator" }],
+    };
+    const result = simulate(compose(base, localTables), config);
+    const gen = result.stations.find((s) => s.stationInstanceId === "agen-1")!;
+    expect(gen.throughputRatio).toBe(0);
+    expect(gen.longestDarkRunSeconds).toBeCloseTo(600, 0);
+  });
+
+  it("is not bypassed by a fixed assignment", () => {
+    // A pin injects at priority 4 and short-circuits ranking, but the game
+    // refuses the placement outright — a pin must not out-rank a hard gate.
+    const base: BaseConfig = {
+      id: "b-gen-pin",
+      name: "test base",
+      roster: [
+        {
+          id: "grizz-1",
+          speciesId: "Grizzbolt",
+          fixedAssignment: { stationInstanceId: "agen-1", job: "GeneratingElectricity" },
+        },
+      ],
+      structures: [{ id: "agen-1", structureId: "ancient_generator" }],
+    };
+    const result = simulate(compose(base, localTables), config);
+    expect(result.stations.find((s) => s.stationInstanceId === "agen-1")!.throughputRatio).toBe(0);
+  });
+
+  it("admits Pals that clear the floor and passes over the one that doesn't", () => {
+    const mixed: PalsTable = {
+      ...PALS,
+      pals: [
+        ...PALS.pals,
+        { id: "Sparky", paldexNumber: "2", name: "Sparky", suitability: { GeneratingElectricity: 7 }, ranchDrops: [], elements: ["Electric"] },
+      ],
+    };
+    const base: BaseConfig = {
+      id: "b-gen-ok",
+      name: "test base",
+      roster: [
+        { id: "grizz-1", speciesId: "Grizzbolt" },
+        { id: "sparky-1", speciesId: "Sparky" },
+        { id: "sparky-2", speciesId: "Sparky" },
+      ],
+      structures: [{ id: "agen-1", structureId: "ancient_generator" }],
+    };
+    const result = simulate(compose(base, { ...localTables, pals: mixed }), config);
+    const gen = result.stations.find((s) => s.stationInstanceId === "agen-1")!;
+    // Both seats taken by the two eligible Pals; Grizzbolt is turned away
+    // rather than filling a seat and quietly under-producing in it.
+    expect(gen.throughputRatio).toBeGreaterThan(0.99);
+    expect(Math.max(...gen.occupancy.map((i) => i.occupantCount))).toBe(2);
+    const grizz = result.pals.find((p) => p.palInstanceId === "grizz-1")!;
+    expect(grizz.timeline.every((seg) => seg.stationInstanceId !== "agen-1")).toBe(true);
+  });
+});
+
 describe("cooling is dead last (§4.4 priority 19)", () => {
   it("never gets worked when any other suitable job is available", () => {
     const palsWithCooling: PalsTable = {

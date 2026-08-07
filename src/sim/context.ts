@@ -14,22 +14,52 @@ import type { Job, StructureCategory } from "./types";
  * refining at 8. The Ancient Material Synthesizer draws on Lumbering and
  * Mining, so it competes at 15 alongside logging and mining sites rather
  * than with the workbenches at 13.
+ *
+ * THE STATION-REQUEST RULE. Work a station asks for competes at THAT
+ * STATION'S row, whatever suitability happens to back it — a bench asking
+ * for Handiwork, a cooking pot asking for Kindling and an Ancient Furnace
+ * asking for Cooling are all the same kind of thing, a station work request,
+ * and they sit in the station's bucket. The rows named after a bare job
+ * (Cooling 19, Watering 12, Harvesting (World Spawn) 18) are for the AMBIENT
+ * version of that job — cooling a Cooler Box or a Refrigerator, watering
+ * loose crops — not for a station that happens to need the same stat. So a
+ * dual-requirement station's two seats compete at the SAME row as each
+ * other, and every row in this table maps its category's jobs to one
+ * context. A mapping that sends one of a station's jobs somewhere else is a
+ * bug: it was briefly true of the Ancient Furnace's Cooling seat, which
+ * modeled the station as unrunnable-in-practice by putting half of it at
+ * priority 19, dead last behind everything.
  */
 const CONTEXT_MAP: Partial<Record<StructureCategory, Partial<Record<Job, string>>>> = {
   // Kindling-suited, but cooking is its own row at priority 9.
   cooking: { Kindling: "cooking" },
-  // Kindling-suited; furnaces are Refinement at priority 8.
-  refining: { Kindling: "refinement" },
+  // Kindling-suited; furnaces are Refinement at priority 8. The Ancient
+  // Furnace's second seat is Cooling ("melted with fire, then quickly cooled
+  // and solidified using ice") and it competes at Refinement too, NOT at the
+  // generic Cooling row — see the station-request rule above. Owner-confirmed:
+  // the ice half of the furnace is a station work request exactly like the
+  // fire half, not the ambient cooling that a Cooler Box asks for.
+  refining: { Kindling: "refinement", Cooling: "refinement" },
   // Mill and Crusher are Watering-suited. The priority table has no row of
   // its own for milling, so they are modeled as Refinement (8) alongside
   // the furnaces. ASSUMPTION — see data/structures.json meta.notes.
   milling: { Watering: "refinement" },
-  handiwork: { Handiwork: "handiwork" },
+  // The Ancient Workbench's second seat is Medicine Production, competing at
+  // the bench's own Handiwork row (13) rather than the dedicated Medicine
+  // row (12). Consequence worth knowing: a Pal with Medicine Production will
+  // choose a Medicine Workbench over an Ancient Workbench, because 12 beats
+  // 13 — the Ancient bench is the lower-priority home for that suitability.
+  handiwork: { Handiwork: "handiwork", MedicineProduction: "handiwork" },
   // Requires Lumbering OR Mining, each competing at its Site row (15).
   deforest_mining: { Lumbering: "lumberingSite", Mining: "miningSite" },
   mining: { Mining: "miningSite" },
   lumbering: { Lumbering: "lumberingSite" },
-  electricity: { GeneratingElectricity: "electricity" },
+  // The Ancient Power Generator "is prone to overheating while in operation"
+  // and takes a second Pal with any level of Watering to keep it down. That
+  // seat competes at the generator's own Electricity row (6), not the generic
+  // Watering row (12) — a Pal cooling the generator is answering the
+  // station's request, the same as the Pal powering it.
+  electricity: { GeneratingElectricity: "electricity", Watering: "electricity" },
   cooling: { Cooling: "cooling" },
   medicine: { MedicineProduction: "medicine" },
   // Plantations need planting and watering to grow the crop (both 11) and

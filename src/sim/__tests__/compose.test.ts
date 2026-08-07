@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { compose, type BaseConfig, type DataTables } from "../compose";
+import { compose, sanitizeBase, type BaseConfig, type DataTables } from "../compose";
 import type { LeversTable, PalsTable, StructuresTable } from "../types";
 
 const meta = { buildString: "test", source: "test", retrieved: "2026-01-01", confidence: "good" } as const;
@@ -100,5 +100,79 @@ describe("aura derivation (§7)", () => {
     const solenne = state.pals[0];
     expect(solenne.permanentLevel.Handiwork).toBe(4);
     expect(solenne.effectiveLevel.Handiwork).toBe(4);
+  });
+});
+
+describe("sanitizeBase reconciles untrusted saved state (regression: ore_mine_site)", () => {
+  // Reported in the wild: "Unknown structure \"ore_mine_site\"". A base saved
+  // before the 2026-08-06 structures rebuild named ids that no longer exist.
+  // compose() threw on every render, every view went blank, and the editor
+  // skipped rendering the offending row, so it could not even be removed.
+  const realish: DataTables = {
+    pals: PALS,
+    structures: {
+      meta,
+      structures: [
+        { id: "ore_mining_site", name: "Ore Mining Site", category: "mining", requiredJobs: ["Mining"], slots: 2, tierMultiplier: 1, workload: 60 },
+      ],
+    },
+    levers: LEVERS,
+  };
+
+  it("migrates a renamed structure id instead of throwing", () => {
+    const stale: BaseConfig = {
+      id: "b", name: "stale",
+      roster: [],
+      structures: [{ id: "mine-1", structureId: "ore_mine_site" }],
+    };
+    expect(() => compose(stale, realish)).toThrow(/ore_mine_site/);
+
+    const { base, notices } = sanitizeBase(stale, realish);
+    expect(base.structures).toEqual([{ id: "mine-1", structureId: "ore_mining_site" }]);
+    expect(notices.join(" ")).toMatch(/Renamed structure "ore_mine_site"/);
+    // The whole point: the sanitized base composes.
+    expect(() => compose(base, realish)).not.toThrow();
+  });
+
+  it("drops a structure it cannot resolve, and says so", () => {
+    const { base, notices } = sanitizeBase(
+      { id: "b", name: "x", roster: [], structures: [{ id: "s-1", structureId: "farm_plot" }] },
+      realish,
+    );
+    expect(base.structures).toEqual([]);
+    expect(notices.join(" ")).toMatch(/Removed unknown structure "farm_plot"/);
+  });
+
+  it("drops an unknown Pal species rather than throwing on it", () => {
+    const { base, notices } = sanitizeBase(
+      { id: "b", name: "x", roster: [{ id: "p-1", speciesId: "NotAPal" }], structures: [] },
+      realish,
+    );
+    expect(base.roster).toEqual([]);
+    expect(notices.join(" ")).toMatch(/Removed unknown Pal "NotAPal"/);
+  });
+
+  it("unpins a Pal whose fixed station was dropped, so no dangling reference survives", () => {
+    const { base, notices } = sanitizeBase(
+      {
+        id: "b", name: "x",
+        roster: [{ id: "p-1", speciesId: "Solenne", fixedAssignment: { stationInstanceId: "gone-1", job: "Handiwork" } }],
+        structures: [{ id: "gone-1", structureId: "farm_plot" }],
+      },
+      realish,
+    );
+    expect(base.roster[0].fixedAssignment).toBeNull();
+    expect(notices.join(" ")).toMatch(/Unpinned Solenne/);
+  });
+
+  it("is a no-op on a clean base, producing no notices", () => {
+    const clean: BaseConfig = {
+      id: "b", name: "clean",
+      roster: [{ id: "p-1", speciesId: "Solenne" }],
+      structures: [{ id: "mine-1", structureId: "ore_mining_site" }],
+    };
+    const { base, notices } = sanitizeBase(clean, realish);
+    expect(notices).toEqual([]);
+    expect(base).toEqual(clean);
   });
 });

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type { BaseConfig, RosterMember, StructurePlacement } from "@sim/compose";
-import { compose } from "@sim/compose";
+import { compose, sanitizeBase } from "@sim/compose";
 import { simulate, type SimConfig } from "@sim/engine";
 import type { SimResult } from "@sim/result";
 import { DEFAULT_WORLD_SETTINGS, type Job } from "@sim/types";
@@ -84,29 +84,38 @@ export function shareUrlFor(base: BaseConfig): string {
   return url.toString();
 }
 
-function loadInitialBase(): BaseConfig {
+/** Everything here is untrusted input that can outlive a data rebuild, so it
+ * all goes through sanitizeBase before it reaches the sim. A base saved
+ * before the 2026-08-06 structures rebuild names ids that no longer exist,
+ * and one of them is enough to make compose() throw on every render. */
+function loadInitialBase(): { base: BaseConfig; notices: string[] } {
   const params = new URLSearchParams(window.location.search);
   const shared = params.get(SHARE_PARAM);
   if (shared) {
     const decoded = decodeBase(shared);
-    if (decoded) return decoded;
+    if (decoded) return sanitizeBase(decoded, tables);
   }
   const stored = window.localStorage.getItem(STORAGE_KEY);
   if (stored) {
     try {
-      return JSON.parse(stored) as BaseConfig;
+      return sanitizeBase(JSON.parse(stored) as BaseConfig, tables);
     } catch {
       // Corrupt localStorage shouldn't brick the app; fall through to a
       // starter template.
     }
   }
-  return baseFromTemplate("ore");
+  return { base: baseFromTemplate("ore"), notices: [] };
 }
 
 export interface BaseStore {
   base: BaseConfig;
   result: SimResult;
   simError: string | null;
+  /** What sanitizeBase had to migrate or drop when loading a saved or shared
+   * base. Shown once, then dismissable — a base silently losing a station is
+   * worse than being told it did. */
+  loadNotices: string[];
+  dismissLoadNotices: () => void;
   setBase: (updater: BaseConfig | ((prev: BaseConfig) => BaseConfig)) => void;
   addPal: (speciesId: string) => void;
   removePal: (instanceId: string) => void;
@@ -131,7 +140,9 @@ function nextInstanceId(prefix: string, existing: { id: string }[]): string {
 }
 
 export function useBaseStore(): BaseStore {
-  const [base, setBaseState] = useState<BaseConfig>(loadInitialBase);
+  const [loaded] = useState(loadInitialBase);
+  const [base, setBaseState] = useState<BaseConfig>(loaded.base);
+  const [loadNotices, setLoadNotices] = useState<string[]>(loaded.notices);
 
   useEffect(() => {
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(base));
@@ -273,10 +284,14 @@ export function useBaseStore(): BaseStore {
 
   const reset = useCallback(() => setBase(emptyBase()), [setBase]);
 
+  const dismissLoadNotices = useCallback(() => setLoadNotices([]), []);
+
   return {
     base,
     result,
     simError,
+    loadNotices,
+    dismissLoadNotices,
     setBase,
     addPal,
     removePal,

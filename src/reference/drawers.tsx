@@ -1,7 +1,7 @@
 import { JOBS, type Job } from "@sim/types";
 import { allTableMeta, levers, palById, priorityOrder, structures, workValueCurves } from "../data/tables";
 import { workValueForLevel } from "@sim/workValue";
-import { jobLabel, type DrawerId } from "./labels";
+import { jobLabel, requirementLabel, type DrawerId } from "./labels";
 
 const th = "border-b border-line px-2 py-1.5 text-left font-mono text-[11px] uppercase tracking-wide text-ink-faint";
 const td = "border-b border-line/50 px-2 py-1.5 align-top";
@@ -200,7 +200,19 @@ function StructuresDrawer() {
               <tr key={s.id}>
                 <td className={`${td} text-ink`}>{s.name}</td>
                 <td className={`${td} font-mono text-xs`}>
-                  {s.requiredJobs.length ? s.requiredJobs.map((j) => jobLabel(j)).join(" + ") : "—"}
+                  {s.requiredJobs.length
+                    ? requirementLabel(s.requiredJobs, s.jobRequirementMode)
+                    : "—"}
+                  {Object.entries(s.minimumSuitability ?? {}).map(([job, level]) => (
+                    <span
+                      key={job}
+                      className="text-gold"
+                      title={`A Pal below ${jobLabel(job as Job)} ${level} cannot be assigned here at all`}
+                    >
+                      {" "}
+                      &ge;{level}
+                    </span>
+                  ))}
                 </td>
                 <td className={`${td} font-mono`}>
                   {s.slots}

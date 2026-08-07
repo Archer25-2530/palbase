@@ -23,13 +23,25 @@ export interface SimConfig {
 
 const EPS = 1e-9;
 
-function slotKey(stationInstanceId: string, job: Job): string {
-  return `${stationInstanceId}::${job}`;
-}
-
-function splitSlotKey(key: string): { stationInstanceId: string; job: Job } {
-  const idx = key.lastIndexOf("::");
-  return { stationInstanceId: key.slice(0, idx), job: key.slice(idx + 2) as Job };
+/**
+ * One independently-staffed pool of seats at a station, with its own slot
+ * cap and its own workload queue.
+ *
+ * A station's `requiredJobs` does NOT map one-to-one onto these. Under
+ * `jobRequirementMode: "all"` each job is its own pool — a plantation runs
+ * planting, watering and harvesting as three concurrent tasks. Under "any"
+ * every job shares a single pool, because the jobs are alternatives: the
+ * Ancient Material Synthesizer seats one Pal who is doing *either* Lumbering
+ * *or* Mining, and filling that seat does not leave a second one open.
+ *
+ * Collapsing the two cases into "one key per required job" is what made the
+ * Synthesizer seat two Pals and produce double its real output.
+ */
+interface SlotGroup {
+  key: string;
+  stationInstanceId: string;
+  /** Suitabilities that can fill a seat here. One entry under "all". */
+  jobs: Job[];
 }
 
 interface Candidate {
@@ -61,11 +73,10 @@ export function simulate(base: BaseState, config: SimConfig): SimResult {
   const stationOf = new Map(base.stations.map((s) => [s.instanceId, s]));
   const palOf = new Map(base.pals.map((p) => [p.instanceId, p]));
 
-  // Build one slot key per (station, requiredJob) pair. Dual-requirement
-  // stations (§4.6) get two independently-tracked slot keys sharing the
-  // same station instance and per-job slot cap, since the game assigns
-  // each MultiWorkType requirement independently rather than merging them.
-  const keys: string[] = [];
+  // Build the slot groups (see SlotGroup): one per required job under "all",
+  // a single shared one under "any".
+  const groups: SlotGroup[] = [];
+  const groupsByStation = new Map<string, SlotGroup[]>();
   for (const station of base.stations) {
     for (const job of station.requiredJobs) {
       if (job === "Transporting") {
@@ -73,19 +84,51 @@ export function simulate(base: BaseState, config: SimConfig): SimResult {
           `Station ${station.instanceId} requires Transporting, which the v1 engine does not model (§4.7 bypass) — no structure in data/structures.json currently does this; remove the requirement or extend the engine before adding one that does.`,
         );
       }
-      keys.push(slotKey(station.instanceId, job));
     }
+    const stationGroups: SlotGroup[] =
+      station.jobRequirementMode === "any" && station.requiredJobs.length > 0
+        ? [
+            {
+              key: `${station.instanceId}::${station.requiredJobs.join("|")}`,
+              stationInstanceId: station.instanceId,
+              jobs: [...station.requiredJobs],
+            },
+          ]
+        : station.requiredJobs.map((job) => ({
+            key: `${station.instanceId}::${job}`,
+            stationInstanceId: station.instanceId,
+            jobs: [job],
+          }));
+    groupsByStation.set(station.instanceId, stationGroups);
+    groups.push(...stationGroups);
   }
+
+  const keys = groups.map((g) => g.key);
+  const groupOf = new Map(groups.map((g) => [g.key, g]));
 
   const slotsCap = new Map<string, number>();
   const remaining = new Map<string, number>();
-  const occupants = new Map<string, Set<string>>();
-  for (const key of keys) {
-    const { stationInstanceId } = splitSlotKey(key);
-    const station = stationOf.get(stationInstanceId)!;
-    slotsCap.set(key, station.slots);
-    remaining.set(key, station.workload);
-    occupants.set(key, new Set());
+  /** slotKey -> (palInstanceId -> the job that Pal is doing in that seat).
+   * The job has to be carried per-occupant rather than read off the key,
+   * because under "any" two occupants of one pool can be doing different
+   * jobs at different work rates. */
+  const occupants = new Map<string, Map<string, Job>>();
+  for (const group of groups) {
+    const station = stationOf.get(group.stationInstanceId)!;
+    slotsCap.set(group.key, station.slots);
+    remaining.set(group.key, station.workload);
+    occupants.set(group.key, new Map());
+  }
+
+  /** A station may publish a hard suitability floor (the Ancient Power
+   * Generator needs Generating Electricity 6). Below it a Pal cannot be
+   * assigned at all — not by the priority order, and not by a fixed
+   * assignment either, since the game refuses the placement outright.
+   * Checked against effective level, so a base-wide aura counts toward it. */
+  function meetsMinimum(pal: PalInstance, job: Job, station: StationInstance): boolean {
+    const min = station.minimumSuitability?.[job];
+    if (min === undefined) return true;
+    return (pal.effectiveLevel[job] ?? 0) >= min;
   }
 
   function palWorkRate(pal: PalInstance, job: Job, station: StationInstance): number {
@@ -110,15 +153,25 @@ export function simulate(base: BaseState, config: SimConfig): SimResult {
   function candidatesFor(pal: PalInstance): Candidate[] {
     const out: Candidate[] = [];
     for (const station of base.stations) {
-      for (const job of station.requiredJobs) {
-        const key = slotKey(station.instanceId, job);
-        if (occupants.get(key)!.size >= slotsCap.get(key)!) continue;
-        const level = pal.effectiveLevel[job] ?? 0;
-        if (level <= 0) continue;
-        if (pal.permissions?.[job] === false) continue;
-        const context = resolveContext(station, job);
-        if (!context) continue;
-        out.push({ key, stationInstanceId: station.instanceId, job, priority: priorityFor(context) });
+      for (const group of groupsByStation.get(station.instanceId) ?? []) {
+        if (occupants.get(group.key)!.size >= slotsCap.get(group.key)!) continue;
+        // Under "any" the same seat is reachable by more than one job, at
+        // potentially different priorities; each is offered separately and
+        // the ranking below picks the one that actually wins.
+        for (const job of group.jobs) {
+          const level = pal.effectiveLevel[job] ?? 0;
+          if (level <= 0) continue;
+          if (pal.permissions?.[job] === false) continue;
+          if (!meetsMinimum(pal, job, station)) continue;
+          const context = resolveContext(station, job);
+          if (!context) continue;
+          out.push({
+            key: group.key,
+            stationInstanceId: station.instanceId,
+            job,
+            priority: priorityFor(context),
+          });
+        }
       }
     }
     return out;
@@ -127,10 +180,20 @@ export function simulate(base: BaseState, config: SimConfig): SimResult {
   function bestCandidate(pal: PalInstance): Candidate | null {
     if (pal.fixedAssignment) {
       const { stationInstanceId, job } = pal.fixedAssignment;
-      const key = slotKey(stationInstanceId, job);
-      if (!occupants.has(key)) return null;
-      if (occupants.get(key)!.size >= slotsCap.get(key)!) return null;
-      return { key, stationInstanceId, job, priority: 4 };
+      const station = stationOf.get(stationInstanceId);
+      if (!station) return null;
+      const group = (groupsByStation.get(stationInstanceId) ?? []).find((g) =>
+        g.jobs.includes(job),
+      );
+      if (!group) return null;
+      if (occupants.get(group.key)!.size >= slotsCap.get(group.key)!) return null;
+      // A pin injects at priority 4 and short-circuits the ranking, but it
+      // cannot conjure capability: a Pal with no suitability, a revoked
+      // permission, or a level under the station's floor still can't work.
+      if ((pal.effectiveLevel[job] ?? 0) <= 0) return null;
+      if (pal.permissions?.[job] === false) return null;
+      if (!meetsMinimum(pal, job, station)) return null;
+      return { key: group.key, stationInstanceId, job, priority: 4 };
     }
     const candidates = candidatesFor(pal);
     if (candidates.length === 0) return null;
@@ -158,14 +221,17 @@ export function simulate(base: BaseState, config: SimConfig): SimResult {
     const nextAssignment = new Map<string, Candidate | null>();
     for (const pal of sortedPals) {
       const choice = bestCandidate(pal);
-      if (choice) occupants.get(choice.key)!.add(pal.instanceId);
+      if (choice) occupants.get(choice.key)!.set(pal.instanceId, choice.job);
       nextAssignment.set(pal.instanceId, choice);
     }
 
     for (const pal of base.pals) {
       const prev = currentAssignment.get(pal.instanceId) ?? null;
       const next = nextAssignment.get(pal.instanceId) ?? null;
-      if (prev?.key === next?.key) continue;
+      // Job as well as key: under "any" a Pal can stay in the same seat but
+      // switch which suitability it's working under, and the timeline has to
+      // show that rather than silently keeping the stale job.
+      if (prev?.key === next?.key && prev?.job === next?.job) continue;
 
       const segments = palSegments.get(pal.instanceId)!;
       const last = segments[segments.length - 1];
@@ -204,25 +270,45 @@ export function simulate(base: BaseState, config: SimConfig): SimResult {
     for (const [id, v] of nextAssignment) currentAssignment.set(id, v);
   }
 
+  // The achievable bar is what the best-suited eligible Pal in the roster
+  // could do at full slot capacity. Two things matter here: under "any" the
+  // bar is the best across the alternatives, not the sum of them; and a Pal
+  // under the station's suitability floor can't set a bar it isn't allowed
+  // to reach, or every Ancient Power Generator would read below 100%.
   const achievableRatePerSlot = new Map<string, number>();
-  for (const key of keys) {
-    const { stationInstanceId, job } = splitSlotKey(key);
-    const station = stationOf.get(stationInstanceId)!;
-    let bestLevel = 0;
-    for (const pal of base.pals) bestLevel = Math.max(bestLevel, pal.effectiveLevel[job] ?? 0);
-    const rate = bestLevel > 0 ? getWorkRate(job, bestLevel, config.workValueCurves) * station.tierMultiplier * config.globalEfficiency : 0;
-    achievableRatePerSlot.set(key, rate * station.slots);
+  for (const group of groups) {
+    const station = stationOf.get(group.stationInstanceId)!;
+    let best = 0;
+    for (const job of group.jobs) {
+      for (const pal of base.pals) {
+        const level = pal.effectiveLevel[job] ?? 0;
+        if (level <= 0) continue;
+        if (!meetsMinimum(pal, job, station)) continue;
+        best = Math.max(best, getWorkRate(job, level, config.workValueCurves));
+      }
+    }
+    const rate = best * station.tierMultiplier * config.globalEfficiency;
+    achievableRatePerSlot.set(group.key, rate * station.slots);
   }
   const realizedWork = new Map<string, number>(keys.map((k) => [k, 0]));
   const achievableWork = new Map<string, number>(keys.map((k) => [k, 0]));
 
+  /** Total work rate a slot group is currently producing, summed over its
+   * occupants at whatever job each of them is actually doing. */
+  function groupRate(group: SlotGroup): number {
+    const station = stationOf.get(group.stationInstanceId)!;
+    let rate = 0;
+    for (const [palId, job] of occupants.get(group.key)!) {
+      rate += palWorkRate(palOf.get(palId)!, job, station);
+    }
+    return rate;
+  }
+
   function advanceAllBy(from: number, dt: number): void {
-    for (const key of keys) {
+    for (const group of groups) {
+      const key = group.key;
       const occ = occupants.get(key)!;
-      const { stationInstanceId, job } = splitSlotKey(key);
-      const station = stationOf.get(stationInstanceId)!;
-      let rate = 0;
-      for (const palId of occ) rate += palWorkRate(palOf.get(palId)!, job, station);
+      const rate = groupRate(group);
 
       realizedWork.set(key, realizedWork.get(key)! + rate * dt);
       achievableWork.set(key, achievableWork.get(key)! + achievableRatePerSlot.get(key)! * dt);
@@ -246,21 +332,17 @@ export function simulate(base: BaseState, config: SimConfig): SimResult {
   while (clock < duration - EPS) {
     let nextTime = Infinity;
     const triggerKeys = new Set<string>();
-    for (const key of keys) {
-      const occ = occupants.get(key)!;
-      if (occ.size === 0) continue;
-      const { stationInstanceId, job } = splitSlotKey(key);
-      const station = stationOf.get(stationInstanceId)!;
-      let rate = 0;
-      for (const palId of occ) rate += palWorkRate(palOf.get(palId)!, job, station);
+    for (const group of groups) {
+      if (occupants.get(group.key)!.size === 0) continue;
+      const rate = groupRate(group);
       if (rate <= 0) continue;
-      const t = clock + remaining.get(key)! / rate;
+      const t = clock + remaining.get(group.key)! / rate;
       if (t < nextTime - EPS) {
         nextTime = t;
         triggerKeys.clear();
-        triggerKeys.add(key);
+        triggerKeys.add(group.key);
       } else if (Math.abs(t - nextTime) <= EPS) {
-        triggerKeys.add(key);
+        triggerKeys.add(group.key);
       }
     }
 
@@ -274,8 +356,8 @@ export function simulate(base: BaseState, config: SimConfig): SimResult {
     advanceAllBy(clock, dt);
     clock = nextTime;
     for (const key of triggerKeys) {
-      const { stationInstanceId } = splitSlotKey(key);
-      remaining.set(key, stationOf.get(stationInstanceId)!.workload);
+      const group = groupOf.get(key)!;
+      remaining.set(key, stationOf.get(group.stationInstanceId)!.workload);
     }
     runAssignmentPass(clock, triggerKeys);
   }
@@ -290,25 +372,22 @@ export function simulate(base: BaseState, config: SimConfig): SimResult {
     if (last) last.endTime = duration;
   }
   for (const edge of contentionEdges) {
-    const key = keys.find((k) => splitSlotKey(k).stationInstanceId === edge.fromStationInstanceId);
     // Find when fromStation next had any occupant after atTime, across all
-    // of its slot keys (it may have more than one under dual-requirement).
+    // of its slot groups (a plantation has three).
     let restaffedAt = duration;
-    for (const k of keys) {
-      if (splitSlotKey(k).stationInstanceId !== edge.fromStationInstanceId) continue;
-      for (const seg of slotSegments.get(k)!) {
+    for (const group of groupsByStation.get(edge.fromStationInstanceId) ?? []) {
+      for (const seg of slotSegments.get(group.key)!) {
         if (seg.startTime >= edge.atTime - EPS && seg.occupantCount > 0) {
           restaffedAt = Math.min(restaffedAt, seg.startTime);
         }
       }
     }
-    void key;
     edge.secondsLost = Math.max(0, restaffedAt - edge.atTime);
   }
 
   // Aggregate slot keys up into per-station results.
   const stationResults: StationResult[] = base.stations.map((station) => {
-    const stationKeys = station.requiredJobs.map((job) => slotKey(station.instanceId, job));
+    const stationKeys = (groupsByStation.get(station.instanceId) ?? []).map((g) => g.key);
     const merged = mergeIntervalSum(stationKeys.map((k) => slotSegments.get(k)!));
     const totalRealized = stationKeys.reduce((sum, k) => sum + realizedWork.get(k)!, 0);
     const totalAchievable = stationKeys.reduce((sum, k) => sum + achievableWork.get(k)!, 0);
@@ -341,8 +420,8 @@ export function simulate(base: BaseState, config: SimConfig): SimResult {
 }
 
 /** Sums occupant counts across multiple interval lists covering the same
- * [0, duration] window (used to merge a dual-requirement station's
- * independently-tracked slot keys into one occupancy timeline). */
+ * [0, duration] window (used to merge a station's separately-tracked slot
+ * groups — a plantation's three — into one occupancy timeline). */
 function mergeIntervalSum(lists: OccupancyInterval[][]): OccupancyInterval[] {
   if (lists.length === 1) return lists[0];
   const breakpoints = new Set<number>();

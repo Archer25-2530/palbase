@@ -125,10 +125,31 @@ export default function App() {
             ))}
           </nav>
 
+          {store.loadNotices.length > 0 ? (
+            <div className="mb-3 rounded-sm border border-warn/50 bg-warn-bg/50 p-4">
+              <p className="font-mono text-[12px] text-warn">
+                Your saved base was updated for this build
+              </p>
+              <ul className="mt-1.5 list-disc space-y-0.5 pl-5 text-[13px] text-ink-dim">
+                {store.loadNotices.map((notice, i) => (
+                  <li key={i}>{notice}</li>
+                ))}
+              </ul>
+              <p className="mt-2">
+                <Button onClick={store.dismissLoadNotices}>Dismiss</Button>
+              </p>
+            </div>
+          ) : null}
+
           {store.simError ? (
             <div className="rounded-sm border border-danger/50 bg-danger-bg/50 p-4">
               <p className="font-mono text-[12px] text-danger">Simulation failed</p>
               <p className="mt-1.5 text-[13px] text-ink-dim">{store.simError}</p>
+              <p className="mt-2 text-[13px] text-ink-dim">
+                This usually means the base references something this build doesn&rsquo;t have. The
+                Base tab lists every structure, including unknown ones, so you can remove the
+                offender without losing the rest.
+              </p>
             </div>
           ) : !analysis ? (
             <div className="rounded-sm border border-line2 bg-bg2 p-4 text-[13px] text-ink-dim">

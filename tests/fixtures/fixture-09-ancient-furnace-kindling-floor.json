@@ -1,0 +1,29 @@
+{
+  "id": "fixture-09-ancient-furnace-kindling-floor",
+  "description": "Guards the Ancient Furnace's Kindling >=6 floor specifically, using the one Pal in the game that sits on the wrong side of it. Whalaska Ignis is the ONLY Pal of 298 with both Kindling and Cooling — at Kindling 5 / Cooling 6, exactly one level under the fire seat's floor. Frostallion (Cooling 7, no other suitability) is assigned first and takes the ice seat; Whalaska Ignis is then barred from the fire seat by the floor and has nowhere to go, so peakOccupancy is 1. Drop the Kindling floor and Whalaska Ignis takes the fire seat instead, making it 2. That is the only assertion here that moves, which is the point — throughput and dark time cannot see this. Note the outcome does NOT depend on how the engine breaks ties between the two seats: both compete at Refinement (8) under the station-request rule, but Frostallion sorts first by instance id and only ever qualifies for the ice seat, so the ordering is forced either way.",
+  "expectationSource": "priority-order",
+  "stub": false,
+  "base": {
+    "id": "fixture-09-ancient-furnace-kindling-floor",
+    "name": "Ancient Furnace Kindling floor",
+    "roster": [
+      { "id": "frostallion-1", "speciesId": "Frostallion" },
+      { "id": "whalaska-ignis-1", "speciesId": "Whalaska_Ignis" }
+    ],
+    "structures": [{ "id": "afurnace-1", "structureId": "ancient_furnace" }],
+    "worldSettings": { "globalEfficiency": 0.75 }
+  },
+  "durationSeconds": 600,
+  "observed": {
+    "stations": [
+      {
+        "stationInstanceId": "afurnace-1",
+        "throughputRatio": 1,
+        "throughputTolerance": 0.01,
+        "longestDarkRunSeconds": 0,
+        "darkRunToleranceSeconds": 10,
+        "peakOccupancy": 1
+      }
+    ]
+  }
+}

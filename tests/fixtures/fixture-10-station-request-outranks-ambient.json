@@ -1,0 +1,37 @@
+{
+  "id": "fixture-10-station-request-outranks-ambient",
+  "description": "Guards the station-request rule in src/sim/context.ts: work a station asks for competes at THAT STATION'S priority row, whatever suitability backs it. The bare-job rows (Cooling 19, Watering 12) are for the ambient version of the job — cooling a Cooler Box or a Refrigerator — not for a station that happens to need the same stat. Frostallion is Cooling 7 and nothing else, and can reach both structures here. The Ancient Furnace's ice seat is a station request and competes at Refinement (8); the Cooler Box is ambient cooling at 19. So Frostallion goes to the furnace and the box sits dark all run. If the furnace's Cooling seat is ever remapped to the generic cooling context, both stations tie at 19 and the instance-id tiebreak sends Frostallion to box-1 instead (it sorts before furnace-1), flipping both stations and turning this red. That mapping was briefly live and modeled the Ancient Furnace as unrunnable in practice, with half of it stuck behind every other job in the game.",
+  "expectationSource": "priority-order",
+  "stub": false,
+  "base": {
+    "id": "fixture-10-station-request-outranks-ambient",
+    "name": "Station request outranks ambient cooling",
+    "roster": [{ "id": "frostallion-1", "speciesId": "Frostallion" }],
+    "structures": [
+      { "id": "box-1", "structureId": "cooler_box" },
+      { "id": "furnace-1", "structureId": "ancient_furnace" }
+    ],
+    "worldSettings": { "globalEfficiency": 0.75 }
+  },
+  "durationSeconds": 600,
+  "observed": {
+    "stations": [
+      {
+        "stationInstanceId": "furnace-1",
+        "throughputRatio": 1,
+        "throughputTolerance": 0.01,
+        "longestDarkRunSeconds": 0,
+        "darkRunToleranceSeconds": 10,
+        "peakOccupancy": 1
+      },
+      {
+        "stationInstanceId": "box-1",
+        "throughputRatio": 0,
+        "throughputTolerance": 0.01,
+        "longestDarkRunSeconds": 600,
+        "darkRunToleranceSeconds": 10,
+        "peakOccupancy": 0
+      }
+    ]
+  }
+}

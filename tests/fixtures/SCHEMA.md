@@ -41,7 +41,14 @@ check (§11), so don't treat these as optional.
         "throughputRatio": 0.0,
         "throughputTolerance": 0.1,
         "longestDarkRunSeconds": 0,
-        "darkRunToleranceSeconds": 30
+        "darkRunToleranceSeconds": 30,
+        // Optional and exact (no tolerance). The most Pals the station ever
+        // held at once. Assert this when what you're pinning down is how many
+        // seats a station really has — throughput and dark time can't see it,
+        // because each is measured against the station's own achievable bar,
+        // so a station wrongly modeled with twice its real capacity still
+        // reads 100% and never goes dark.
+        "peakOccupancy": 1
       }
     ]
   }
