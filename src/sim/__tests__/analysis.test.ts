@@ -132,6 +132,29 @@ describe("analysis over the real data tables", () => {
     if (auraFix) expect(auraFix.title).not.toMatch(/_/);
   });
 
+  it("never proposes a pin the engine would refuse on a level floor", () => {
+    // Foxparks has Kindling 1; the Ancient Furnace demands Kindling 6 and
+    // Cooling 6. Suggesting a pin here is worse than silence: it applies
+    // cleanly, changes nothing, and buries the real diagnosis.
+    const analysis = run({
+      id: "t",
+      name: "t",
+      roster: [
+        { id: "p1", speciesId: "Foxparks" },
+        { id: "p2", speciesId: "Foxparks_Cryst" },
+      ],
+      structures: [{ id: "af-1", structureId: "ancient_furnace" }],
+    });
+    for (const fix of analysis.fixes) {
+      expect(fix.apply?.type === "fixed-assignment" && fix.apply.stationInstanceId === "af-1").toBe(
+        false,
+      );
+    }
+    expect(analysis.fixes.some((f) => f.kind === "roster-gap" && /Kindling 6/.test(f.title))).toBe(
+      true,
+    );
+  });
+
   it("produces occupancy bands normalized to [0,1], never raw seconds", () => {
     const analysis = run({
       id: "t",

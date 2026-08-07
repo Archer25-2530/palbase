@@ -1,6 +1,7 @@
 import {
   DEFAULT_WORLD_SETTINGS,
   INVESTMENT_CEILING,
+  JOBS,
   type Job,
   type LeversTable,
   type PalsTable,
@@ -81,19 +82,33 @@ export function sanitizeBase(config: BaseConfig, tables: DataTables): SanitizeRe
   const knownStructures = new Set(tables.structures.structures.map((s) => s.id));
   const knownPals = new Set(tables.pals.pals.map((p) => p.id));
 
+  // A research lab inherits its research subject's suitability, and the value
+  // arrives from storage rather than from anything the editor can produce.
+  // An unknown job leaves the lab permanently unstaffable, and Transporting
+  // makes the engine throw outright (§4.7 bypass) — both taking the whole app
+  // down with them rather than one station. Fall back to the documented
+  // default instead.
+  const usableResearchJob = (job: Job | undefined): job is Job =>
+    job !== undefined && JOBS.includes(job) && job !== "Transporting";
+
   const structures: StructurePlacement[] = [];
   for (const placement of config.structures ?? []) {
     const renamed = RENAMED_STRUCTURE_IDS[placement.structureId];
+    const target = renamed && knownStructures.has(renamed) ? renamed : placement.structureId;
     if (renamed && knownStructures.has(renamed)) {
       notices.push(`Renamed structure "${placement.structureId}" to "${renamed}".`);
-      structures.push({ ...placement, structureId: renamed });
-      continue;
-    }
-    if (!knownStructures.has(placement.structureId)) {
+    } else if (!knownStructures.has(placement.structureId)) {
       notices.push(`Removed unknown structure "${placement.structureId}" from your base.`);
       continue;
     }
-    structures.push(placement);
+    let clean: StructurePlacement = { ...placement, structureId: target };
+    if (clean.researchJob !== undefined && !usableResearchJob(clean.researchJob)) {
+      notices.push(
+        `Reset the research subject on "${clean.id}" to Handiwork — "${clean.researchJob}" is not a job the sim can staff.`,
+      );
+      clean = { ...clean, researchJob: undefined };
+    }
+    structures.push(clean);
   }
 
   const liveStationIds = new Set(structures.map((s) => s.id));

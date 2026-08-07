@@ -1,8 +1,8 @@
-import type { BaseState } from "./state";
+import type { BaseState, PalInstance, StationInstance } from "./state";
 import type { SimResult } from "./result";
-import type { Job, LeversTable, StructureCategory } from "./types";
+import type { Job, LeversTable } from "./types";
 import { JOBS } from "./types";
-import { contextForJob } from "./context";
+import { contextForJob, defaultCategoryForJob } from "./context";
 
 /**
  * Everything the five views render is derived here, from exactly one
@@ -113,6 +113,16 @@ export interface Analysis {
 
 const SECONDS_TO_RATIO = (seconds: number, duration: number) =>
   duration > 0 ? seconds / duration : 0;
+
+/** Mirrors the engine's hard gate: a station may publish a suitability floor
+ * and a Pal below it cannot work there by any route. Anything that proposes
+ * an assignment has to apply the same test the engine will, or it proposes
+ * placements the engine silently drops. */
+function meetsStationMinimum(pal: PalInstance, job: Job, station: StationInstance): boolean {
+  const min = station.minimumSuitability?.[job];
+  if (min === undefined) return true;
+  return (pal.effectiveLevel[job] ?? 0) >= min;
+}
 
 export function analyze(
   base: BaseState,
@@ -343,15 +353,42 @@ export function analyze(
 
     // Who could work this station but is currently doing something else?
     for (const job of station.requiredJobs) {
-      const rescuers = base.pals
-        .filter((pal) => (pal.effectiveLevel[job] ?? 0) > 0)
+      const suited = base.pals.filter((pal) => (pal.effectiveLevel[job] ?? 0) > 0);
+      const rescuers = suited
+        .filter((pal) => meetsStationMinimum(pal, job, station))
         .filter((pal) => pal.permissions?.[job] !== false)
         .filter((pal) => !pal.fixedAssignment)
         .filter((pal) => dominantJob.get(pal.instanceId) !== job)
         .sort((a, b) => (b.effectiveLevel[job] ?? 0) - (a.effectiveLevel[job] ?? 0));
 
       const best = rescuers[0];
-      if (!best) continue;
+      if (!best) {
+        // A station with a level floor and nobody who clears it looks exactly
+        // like a staffing problem and is not one. Suggesting a pin here was
+        // worse than saying nothing: the engine refuses the placement, so the
+        // queue's top recommendation applied cleanly and changed nothing,
+        // while the real diagnosis — the roster can't reach the floor — never
+        // surfaced, because the job ledger sees a suited Pal and calls the
+        // job covered.
+        const floor = station.minimumSuitability?.[job];
+        if (floor !== undefined && suited.length > 0) {
+          const bestLevel = Math.max(...suited.map((p) => p.effectiveLevel[job] ?? 0));
+          if (bestLevel < floor) {
+            fixes.push({
+              id: `fix-floor-${row.stationInstanceId}-${job}`,
+              kind: "roster-gap",
+              severity: 120,
+              title: `Nobody clears ${row.name}'s ${job} ${floor} requirement`,
+              detail:
+                `${row.name} refuses any Pal below ${job} ${floor}. The best in this roster is ${bestLevel}, ` +
+                `so the station cannot be staffed at all — not by reassignment, and not by a fixed assignment ` +
+                `either, which the game rejects outright. Condensing, a handbook or an aura carrier that ` +
+                `raises ${job} is the only route.`,
+            });
+          }
+        }
+        continue;
+      }
 
       const headroom = 1 - row.throughputRatio;
       fixes.push({
@@ -445,38 +482,4 @@ export function analyze(
   });
 
   return { heatMap, matrix, ledger, contention, fixes: finalFixes };
-}
-
-/** The station category a job is most typically performed at, used only to
- * pick a representative priority number for the job ledger. Jobs that occupy
- * several priority rows depending on context are shown at their most common
- * one; the priority drawer has the full picture (§4.4). */
-function defaultCategoryForJob(job: Job): StructureCategory {
-  switch (job) {
-    // Kindling backs both cooking (9) and refining (8); refining is the
-    // tighter constraint and the more common base use, so it's shown.
-    case "Kindling":
-      return "refining" as const;
-    case "Watering":
-    case "Planting":
-      return "farming" as const;
-    case "Farming":
-      return "ranch" as const;
-    case "GeneratingElectricity":
-      return "electricity" as const;
-    case "Handiwork":
-      return "handiwork" as const;
-    case "Gathering":
-      return "gathering" as const;
-    case "Lumbering":
-      return "lumbering" as const;
-    case "Mining":
-      return "mining" as const;
-    case "MedicineProduction":
-      return "medicine" as const;
-    case "Cooling":
-      return "cooling" as const;
-    case "Transporting":
-      return "transporting" as const;
-  }
 }

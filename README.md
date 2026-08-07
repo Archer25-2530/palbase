@@ -93,7 +93,11 @@ own numbers, so two screens can't quietly disagree.
 1. **Station heat map** (home) — which stations are at capacity, partial,
    staffed by the wrong Pal, or flat abandoned. The cell metric is realized
    ÷ achievable throughput, so a bench staffed 100% of the time by a weak
-   crafter reads as "wrong Pal", not green.
+   crafter reads as "wrong Pal", not green. Achievable is the best *eligible*
+   Pal in the roster at full slot capacity, measured with the same buffs the
+   realized work gets — a base-wide debuff or pair combo applies to the ideal
+   staffing too, so it cancels and the ratio stays a statement about staffing
+   rather than about the roster's mood.
 2. **Contention graph** — directed station→station poaching, split by cause:
    `poached` (priority order sent the worker elsewhere), `shared-pool` (same
    job, not enough bodies), `abandoned-mid-run`.

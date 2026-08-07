@@ -104,6 +104,112 @@ describe("fixed assignment short-circuits priority (§4.4 priority 4)", () => {
   });
 });
 
+describe("a pin cannot be outbid for its seat", () => {
+  // Seats are filled greedily in instanceId order, so the pinned Pal has to
+  // be seated before the ordering can hand its seat to someone else. Here
+  // "a-grizz" sorts first and would take the only workbench seat, leaving
+  // the Pal actually pinned to it with nothing.
+  it("seats the pinned Pal even when an unpinned one sorts ahead of it", () => {
+    const base: BaseConfig = {
+      id: "b-pin-race",
+      name: "test base",
+      roster: [
+        { id: "a-grizz", speciesId: "Grizzbolt" },
+        {
+          id: "z-grizz",
+          speciesId: "Grizzbolt",
+          fixedAssignment: { stationInstanceId: "wb-1", job: "Handiwork" },
+        },
+      ],
+      structures: [{ id: "wb-1", structureId: "workbench" }],
+    };
+    const result = simulate(compose(base, tables), config);
+    const pinned = result.pals.find((p) => p.palInstanceId === "z-grizz")!;
+    expect(pinned.timeline.some((seg) => seg.stationInstanceId === "wb-1")).toBe(true);
+    const unpinned = result.pals.find((p) => p.palInstanceId === "a-grizz")!;
+    expect(unpinned.timeline.every((seg) => seg.stationInstanceId !== "wb-1")).toBe(true);
+  });
+});
+
+describe("the achievable bar carries the same buffs as the realized work", () => {
+  // A base-wide multiplier applies to the actual staffing and to the ideal
+  // staffing alike, so it has to appear on both sides of the ratio and
+  // cancel. Left in the numerator only, a debuff made a perfectly staffed
+  // station read as badly staffed and a pair combo could hide a badly
+  // staffed one at 100%.
+  const debuffed: LeversTable = {
+    ...LEVERS,
+    debuffs: [
+      { id: "hunger", palId: "Grizzbolt", description: "test debuff", workSpeedMultiplier: -0.5 },
+    ],
+  };
+  it("reads 1.0 for a fully staffed station despite an active debuff", () => {
+    const base: BaseConfig = {
+      id: "b-debuff",
+      name: "test base",
+      roster: [{ id: "grizz-1", speciesId: "Grizzbolt" }],
+      structures: [{ id: "gen-1", structureId: "generator" }],
+    };
+    const state = compose(base, { ...tables, levers: debuffed });
+    expect(state.debuffMultiplier).toBeCloseTo(0.5, 6);
+    const gen = simulate(state, config).stations.find((s) => s.stationInstanceId === "gen-1")!;
+    expect(gen.throughputRatio).toBeGreaterThan(0.99);
+  });
+});
+
+describe("the research lab inherits its subject's priority row (§4.4)", () => {
+  // The lab has no row of its own. Its research subject decides which row it
+  // competes at, and that has to work for every job — not just the Handiwork
+  // case the brief spells out.
+  const withLab: StructuresTable = {
+    ...STRUCTURES,
+    structures: [
+      ...STRUCTURES.structures,
+      { id: "lab", name: "Pal Labor Research Lab", category: "research", requiredJobs: [], slots: 1, tierMultiplier: 1, workload: 200 },
+    ],
+  };
+  const smith: PalsTable = {
+    ...PALS,
+    pals: [{ id: "Smith", paldexNumber: "3", name: "Smith", suitability: { Kindling: 6 }, ranchDrops: [], elements: ["Fire"] }],
+  };
+  const rows: PriorityRow[] = [
+    ...PRIORITY_ROWS,
+    { priority: 8, label: "Refinement", job: null, context: "refinement" },
+  ];
+
+  it("staffs a lab researching Kindling, which resolves at Refinement", () => {
+    const base: BaseConfig = {
+      id: "b-lab",
+      name: "test base",
+      roster: [{ id: "smith-1", speciesId: "Smith" }],
+      structures: [{ id: "lab-1", structureId: "lab", researchJob: "Kindling" }],
+    };
+    const result = simulate(
+      compose(base, { pals: smith, structures: withLab, levers: LEVERS }),
+      { ...config, priorityOrder: rows },
+    );
+    expect(result.stations[0].throughputRatio).toBeGreaterThan(0.99);
+  });
+});
+
+describe("data shapes that would hang the event loop", () => {
+  it("throws on a workable station whose cycle costs no work", () => {
+    const zeroWork: StructuresTable = {
+      ...STRUCTURES,
+      structures: [{ ...STRUCTURES.structures[0], workload: 0 }],
+    };
+    const base: BaseConfig = {
+      id: "b-zero",
+      name: "test base",
+      roster: [{ id: "grizz-1", speciesId: "Grizzbolt" }],
+      structures: [{ id: "wb-1", structureId: "workbench" }],
+    };
+    expect(() =>
+      simulate(compose(base, { ...tables, structures: zeroWork }), config),
+    ).toThrow(/workload/);
+  });
+});
+
 describe("jobRequirementMode: alternatives vs. concurrent tasks", () => {
   // The Ancient Material Synthesizer's shape: two acceptable suitabilities,
   // one seat. Two Pals, each suited to exactly one of them, so the "any" vs

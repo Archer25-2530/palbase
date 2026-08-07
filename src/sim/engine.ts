@@ -8,7 +8,7 @@ import type {
   SimResult,
   StationResult,
 } from "./result";
-import { contextForJob } from "./context";
+import { contextForJob, defaultCategoryForJob } from "./context";
 import { getWorkRate, type WorkValueGroup } from "./workValue";
 
 export interface SimConfig {
@@ -53,11 +53,16 @@ interface Candidate {
 
 /** Resolves the context a job competes under at a given station, handling
  * the Pal Labor Research Lab's dynamic inheritance (§4.4): researchers
- * compete under whatever suitability the research subject uses, defaulting
- * to Handiwork since that's the case the brief documents explicitly. */
+ * compete under whatever suitability the research subject uses. The lab has
+ * no priority row of its own, so the job is resolved at the category it is
+ * natively performed at — Kindling research competes at Refinement, Mining
+ * research at the Mining Site row, and so on. Reading the lab at a fixed
+ * "handiwork" category instead resolved only Handiwork and Medicine
+ * Production, and left a lab set to any other job unstaffable by the
+ * priority order while a pin could still fill it. */
 function resolveContext(station: StationInstance, job: Job): string | undefined {
   if (station.category === "research") {
-    return contextForJob("handiwork", job);
+    return contextForJob(defaultCategoryForJob(job), job);
   }
   return contextForJob(station.category, job);
 }
@@ -82,6 +87,23 @@ export function simulate(base: BaseState, config: SimConfig): SimResult {
       if (job === "Transporting") {
         throw new Error(
           `Station ${station.instanceId} requires Transporting, which the v1 engine does not model (§4.7 bypass) — no structure in data/structures.json currently does this; remove the requirement or extend the engine before adding one that does.`,
+        );
+      }
+    }
+    // A workable station with a zero-or-negative workload completes its cycle
+    // in no time at all, which makes the event loop schedule an event at the
+    // current instant forever and hangs the tab. Fail loudly on the data
+    // defect instead — data/structures.json is validated for this too, but
+    // the engine also runs against bases from storage and share links.
+    if (station.requiredJobs.length > 0) {
+      if (!(station.workload > 0)) {
+        throw new Error(
+          `Station ${station.instanceId} (${station.structureId}) requires work but has workload ${station.workload}; a cycle that completes instantly cannot be simulated.`,
+        );
+      }
+      if (!(station.slots >= 1)) {
+        throw new Error(
+          `Station ${station.instanceId} (${station.structureId}) requires work but has ${station.slots} slots, so no Pal could ever be assigned to it.`,
         );
       }
     }
@@ -213,13 +235,37 @@ export function simulate(base: BaseState, config: SimConfig): SimResult {
   for (const key of keys) slotSegments.set(key, []);
 
   const contentionEdges: ContentionEdge[] = [];
-  const openVacancy = new Map<string, number>(); // slotKey -> time it went to 0 occupants
+
+  /** True when no slot group anywhere at this station currently holds a Pal.
+   * A contention edge is measured over the whole station (`secondsLost` is
+   * "seconds fromStation sat vacant"), so it has to be RAISED on the whole
+   * station going dark too. Raising it when a single slot group emptied
+   * meant that on a multi-seat station — a plantation, an Ancient Furnace —
+   * an edge was recorded whose loss was then measured against a station that
+   * had never actually stopped, and always came back as zero seconds. */
+  function stationIsEmpty(stationInstanceId: string): boolean {
+    for (const group of groupsByStation.get(stationInstanceId) ?? []) {
+      if (occupants.get(group.key)!.size > 0) return false;
+    }
+    return true;
+  }
 
   function runAssignmentPass(now: number, triggerKeys: Set<string>): void {
     for (const occ of occupants.values()) occ.clear();
     const sortedPals = [...base.pals].sort((a, b) => a.instanceId.localeCompare(b.instanceId));
+    // Seats are filled greedily in instanceId order, so ORDER DECIDES who
+    // gets a contested seat — and a pin has to be seated before anyone can
+    // take its seat away. Without this split, an unpinned Pal earlier in the
+    // id order occupied the station the pinned Pal was fixed to and the pin
+    // silently evaluated to "unassigned": the priority-4 short-circuit lost
+    // to an alphabetical accident. That is the one remediation the fix queue
+    // recommends most, so it has to be the thing that cannot be outbid.
+    const pinnedFirst = [
+      ...sortedPals.filter((p) => p.fixedAssignment),
+      ...sortedPals.filter((p) => !p.fixedAssignment),
+    ];
     const nextAssignment = new Map<string, Candidate | null>();
-    for (const pal of sortedPals) {
+    for (const pal of pinnedFirst) {
       const choice = bestCandidate(pal);
       if (choice) occupants.get(choice.key)!.set(pal.instanceId, choice.job);
       nextAssignment.set(pal.instanceId, choice);
@@ -246,24 +292,21 @@ export function simulate(base: BaseState, config: SimConfig): SimResult {
       // A contention edge is a departure caused by SOMETHING ELSE completing
       // (a slot the pal wasn't even working just refilled and out-prioritized
       // their current task), not the pal simply finishing its own cycle.
-      if (prev && next && prev.key !== next.key && !triggerKeys.has(prev.key)) {
-        if (occupants.get(prev.key)!.size === 0) {
-          openVacancy.set(prev.key, now);
-          contentionEdges.push({
-            fromStationInstanceId: prev.stationInstanceId,
-            toStationInstanceId: next.stationInstanceId,
-            palInstanceId: pal.instanceId,
-            atTime: now,
-            secondsLost: -1, // resolved in the post-pass below
-          });
-        }
+      if (
+        prev &&
+        next &&
+        prev.stationInstanceId !== next.stationInstanceId &&
+        !triggerKeys.has(prev.key) &&
+        stationIsEmpty(prev.stationInstanceId)
+      ) {
+        contentionEdges.push({
+          fromStationInstanceId: prev.stationInstanceId,
+          toStationInstanceId: next.stationInstanceId,
+          palInstanceId: pal.instanceId,
+          atTime: now,
+          secondsLost: -1, // resolved in the post-pass below
+        });
       }
-    }
-
-    for (const key of keys) {
-      const isEmpty = occupants.get(key)!.size === 0;
-      if (isEmpty && !openVacancy.has(key)) openVacancy.set(key, now);
-      if (!isEmpty) openVacancy.delete(key);
     }
 
     currentAssignment.clear();
@@ -271,24 +314,33 @@ export function simulate(base: BaseState, config: SimConfig): SimResult {
   }
 
   // The achievable bar is what the best-suited eligible Pal in the roster
-  // could do at full slot capacity. Two things matter here: under "any" the
-  // bar is the best across the alternatives, not the sum of them; and a Pal
-  // under the station's suitability floor can't set a bar it isn't allowed
-  // to reach, or every Ancient Power Generator would read below 100%.
+  // could do at full slot capacity. Three things matter here: under "any" the
+  // bar is the best across the alternatives, not the sum of them; a Pal under
+  // the station's suitability floor can't set a bar it isn't allowed to
+  // reach, or every Ancient Power Generator would read below 100%; and the
+  // bar is measured with `palWorkRate`, the same function the realized work
+  // uses.
+  //
+  // That last point is what the ratio means. Computing the bar from the raw
+  // curve instead left the base-wide multipliers — the debuff term and the
+  // pair-combo buffs — in the numerator only, so a Woolipop's hunger aura
+  // dragged every station's ratio down as if each were badly staffed, and a
+  // pair combo pushed realized work ABOVE achievable, where the clamp below
+  // quietly hid it and a station worked by the wrong Pal could read 100%.
+  // The ratio's job is to isolate staffing quality; anything that applies
+  // equally to the actual and the ideal staffing has to appear on both sides
+  // and cancel.
   const achievableRatePerSlot = new Map<string, number>();
   for (const group of groups) {
     const station = stationOf.get(group.stationInstanceId)!;
     let best = 0;
     for (const job of group.jobs) {
       for (const pal of base.pals) {
-        const level = pal.effectiveLevel[job] ?? 0;
-        if (level <= 0) continue;
         if (!meetsMinimum(pal, job, station)) continue;
-        best = Math.max(best, getWorkRate(job, level, config.workValueCurves));
+        best = Math.max(best, palWorkRate(pal, job, station));
       }
     }
-    const rate = best * station.tierMultiplier * config.globalEfficiency;
-    achievableRatePerSlot.set(group.key, rate * station.slots);
+    achievableRatePerSlot.set(group.key, best * station.slots);
   }
   const realizedWork = new Map<string, number>(keys.map((k) => [k, 0]));
   const achievableWork = new Map<string, number>(keys.map((k) => [k, 0]));

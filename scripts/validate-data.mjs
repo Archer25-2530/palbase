@@ -69,6 +69,19 @@ for (const s of structures.structures) {
   }
   if (s.slots < 0) warn(`Structure ${s.id} has negative slots`);
 
+  // These two only bite a structure that is actually worked, which is why
+  // the Monitoring Stand (no required jobs, no workload, no slots) is fine.
+  // A workable station with no workload completes its cycle in zero time and
+  // makes the engine's event loop schedule an event at the current instant
+  // forever — a hung tab, not a wrong number. One with no slots is merely
+  // dead, but dead silently.
+  if (s.requiredJobs.length > 0 && !(s.workload > 0)) {
+    warn(`Structure ${s.id} requires work but has workload ${s.workload}; a cycle that completes instantly hangs the sim`);
+  }
+  if (s.requiredJobs.length > 0 && !(s.slots >= 1)) {
+    warn(`Structure ${s.id} requires work but has ${s.slots} slots, so no Pal could ever work it`);
+  }
+
   // A bare list of two jobs is ambiguous, and guessing wrong is exactly how
   // the Ancient Material Synthesizer shipped seating two Pals instead of one.
   // Anything with a choice to make has to state which it is.

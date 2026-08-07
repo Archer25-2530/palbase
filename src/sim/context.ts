@@ -87,3 +87,47 @@ export function contextForJob(
 ): string | undefined {
   return CONTEXT_MAP[category]?.[job];
 }
+
+/**
+ * The station category a job is most typically performed at. Two callers
+ * need it and they need the same answer: the job ledger, to pick one
+ * representative priority number for a job that occupies several rows
+ * depending on context, and the research lab, which has no row of its own
+ * and inherits whichever suitability the research subject uses (§4.4).
+ *
+ * Every job maps to a category that maps it back, so `contextForJob` on
+ * this category always resolves — which is the property the research lab
+ * depends on. Resolving the lab through a hard-coded "handiwork" category
+ * instead left a lab researching anything but Handiwork or Medicine
+ * Production with no context at all, and therefore unstaffable by the
+ * priority order while still staffable by a pin.
+ */
+export function defaultCategoryForJob(job: Job): StructureCategory {
+  switch (job) {
+    // Kindling backs both cooking (9) and refining (8); refining is the
+    // tighter constraint and the more common base use, so it's shown.
+    case "Kindling":
+      return "refining";
+    case "Watering":
+    case "Planting":
+      return "farming";
+    case "Farming":
+      return "ranch";
+    case "GeneratingElectricity":
+      return "electricity";
+    case "Handiwork":
+      return "handiwork";
+    case "Gathering":
+      return "gathering";
+    case "Lumbering":
+      return "lumbering";
+    case "Mining":
+      return "mining";
+    case "MedicineProduction":
+      return "medicine";
+    case "Cooling":
+      return "cooling";
+    case "Transporting":
+      return "transporting";
+  }
+}
