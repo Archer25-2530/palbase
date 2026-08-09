@@ -123,8 +123,13 @@ export function defaultCategoryForJob(job: Job): StructureCategory {
       return "lumbering";
     case "Mining":
       return "mining";
+    // The Ancient Workbench's Medicine Production seat competes at the
+    // bench's own Handiwork row (13), not the dedicated Medicine row (12) —
+    // see CONTEXT_MAP's handiwork entry. A lab researching Medicine
+    // Production has to inherit that same row, or it silently competes one
+    // priority tier tighter than the ordinary bench does.
     case "MedicineProduction":
-      return "medicine";
+      return "handiwork";
     case "Cooling":
       return "cooling";
     case "Transporting":

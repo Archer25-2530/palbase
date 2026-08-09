@@ -1,8 +1,9 @@
-import type { BaseState, PalInstance, StationInstance } from "./state";
+import type { BaseState } from "./state";
 import type { SimResult } from "./result";
 import type { Job, LeversTable } from "./types";
 import { JOBS } from "./types";
 import { contextForJob, defaultCategoryForJob } from "./context";
+import { meetsMinimum } from "./engine";
 
 /**
  * Everything the five views render is derived here, from exactly one
@@ -113,16 +114,6 @@ export interface Analysis {
 
 const SECONDS_TO_RATIO = (seconds: number, duration: number) =>
   duration > 0 ? seconds / duration : 0;
-
-/** Mirrors the engine's hard gate: a station may publish a suitability floor
- * and a Pal below it cannot work there by any route. Anything that proposes
- * an assignment has to apply the same test the engine will, or it proposes
- * placements the engine silently drops. */
-function meetsStationMinimum(pal: PalInstance, job: Job, station: StationInstance): boolean {
-  const min = station.minimumSuitability?.[job];
-  if (min === undefined) return true;
-  return (pal.effectiveLevel[job] ?? 0) >= min;
-}
 
 export function analyze(
   base: BaseState,
@@ -355,7 +346,7 @@ export function analyze(
     for (const job of station.requiredJobs) {
       const suited = base.pals.filter((pal) => (pal.effectiveLevel[job] ?? 0) > 0);
       const rescuers = suited
-        .filter((pal) => meetsStationMinimum(pal, job, station))
+        .filter((pal) => meetsMinimum(pal, job, station))
         .filter((pal) => pal.permissions?.[job] !== false)
         .filter((pal) => !pal.fixedAssignment)
         .filter((pal) => dominantJob.get(pal.instanceId) !== job)

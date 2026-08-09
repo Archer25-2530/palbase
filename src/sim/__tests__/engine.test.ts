@@ -155,6 +155,35 @@ describe("the achievable bar carries the same buffs as the realized work", () =>
     const gen = simulate(state, config).stations.find((s) => s.stationInstanceId === "gen-1")!;
     expect(gen.throughputRatio).toBeGreaterThan(0.99);
   });
+
+  // Same property, the other buff term: a pair combo boosts realized work,
+  // and if it didn't boost the achievable bar too, a badly-staffed station
+  // could read as 100% instead of a well-staffed one correctly reading 100%.
+  const paired: LeversTable = {
+    ...LEVERS,
+    pairCombos: [
+      {
+        id: "combo",
+        pals: ["Grizzbolt"],
+        description: "test combo",
+        workSpeedMultiplier: 0.75,
+        jobFilter: ["GeneratingElectricity"],
+        stationCategoryFilter: ["electricity"],
+      },
+    ],
+  };
+  it("reads 1.0 for a fully staffed station despite an active pair combo", () => {
+    const base: BaseConfig = {
+      id: "b-combo",
+      name: "test base",
+      roster: [{ id: "grizz-1", speciesId: "Grizzbolt" }],
+      structures: [{ id: "gen-1", structureId: "generator" }],
+    };
+    const state = compose(base, { ...tables, levers: paired });
+    expect(state.activePairCombos).toHaveLength(1);
+    const gen = simulate(state, config).stations.find((s) => s.stationInstanceId === "gen-1")!;
+    expect(gen.throughputRatio).toBeGreaterThan(0.99);
+  });
 });
 
 describe("the research lab inherits its subject's priority row (§4.4)", () => {
@@ -190,13 +219,48 @@ describe("the research lab inherits its subject's priority row (§4.4)", () => {
     );
     expect(result.stations[0].throughputRatio).toBeGreaterThan(0.99);
   });
+
+  // MedicineProduction is the one job whose native row (CONTEXT_MAP's
+  // handiwork entry) isn't the row named after it — the bench's Medicine
+  // Production seat competes at Handiwork (13), not the dedicated Medicine
+  // row. `rows` here has no "medicine" context at all, so a lab that
+  // resolved this job there would throw "No priority row for context" —
+  // this test fails loudly instead of silently drifting to the wrong tier.
+  it("staffs a lab researching Medicine Production, which resolves at Handiwork", () => {
+    const doctor: PalsTable = {
+      ...PALS,
+      pals: [
+        {
+          id: "Doc",
+          paldexNumber: "4",
+          name: "Doc",
+          suitability: { MedicineProduction: 6 },
+          ranchDrops: [],
+          elements: ["Neutral"],
+        },
+      ],
+    };
+    const base: BaseConfig = {
+      id: "b-lab-medicine",
+      name: "test base",
+      roster: [{ id: "doc-1", speciesId: "Doc" }],
+      structures: [{ id: "lab-1", structureId: "lab", researchJob: "MedicineProduction" }],
+    };
+    const result = simulate(
+      compose(base, { pals: doctor, structures: withLab, levers: LEVERS }),
+      { ...config, priorityOrder: rows },
+    );
+    expect(result.stations[0].throughputRatio).toBeGreaterThan(0.99);
+  });
 });
 
 describe("data shapes that would hang the event loop", () => {
   it("throws on a workable station whose cycle costs no work", () => {
     const zeroWork: StructuresTable = {
       ...STRUCTURES,
-      structures: [{ ...STRUCTURES.structures[0], workload: 0 }],
+      structures: [
+        { ...STRUCTURES.structures.find((s) => s.id === "workbench")!, workload: 0 },
+      ],
     };
     const base: BaseConfig = {
       id: "b-zero",

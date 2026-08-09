@@ -23,6 +23,19 @@ export interface SimConfig {
 
 const EPS = 1e-9;
 
+/** A station may publish a hard suitability floor (the Ancient Power
+ * Generator needs Generating Electricity 6). Below it a Pal cannot be
+ * assigned at all — not by the priority order, and not by a fixed
+ * assignment either, since the game refuses the placement outright.
+ * Checked against effective level, so a base-wide aura counts toward it.
+ * Shared with analysis.ts, which has to apply the same gate when proposing
+ * fixes or it recommends placements the engine silently drops. */
+export function meetsMinimum(pal: PalInstance, job: Job, station: StationInstance): boolean {
+  const min = station.minimumSuitability?.[job];
+  if (min === undefined) return true;
+  return (pal.effectiveLevel[job] ?? 0) >= min;
+}
+
 /**
  * One independently-staffed pool of seats at a station, with its own slot
  * cap and its own workload queue.
@@ -140,17 +153,6 @@ export function simulate(base: BaseState, config: SimConfig): SimResult {
     slotsCap.set(group.key, station.slots);
     remaining.set(group.key, station.workload);
     occupants.set(group.key, new Map());
-  }
-
-  /** A station may publish a hard suitability floor (the Ancient Power
-   * Generator needs Generating Electricity 6). Below it a Pal cannot be
-   * assigned at all — not by the priority order, and not by a fixed
-   * assignment either, since the game refuses the placement outright.
-   * Checked against effective level, so a base-wide aura counts toward it. */
-  function meetsMinimum(pal: PalInstance, job: Job, station: StationInstance): boolean {
-    const min = station.minimumSuitability?.[job];
-    if (min === undefined) return true;
-    return (pal.effectiveLevel[job] ?? 0) >= min;
   }
 
   function palWorkRate(pal: PalInstance, job: Job, station: StationInstance): number {
@@ -336,6 +338,7 @@ export function simulate(base: BaseState, config: SimConfig): SimResult {
     let best = 0;
     for (const job of group.jobs) {
       for (const pal of base.pals) {
+        if (pal.permissions?.[job] === false) continue;
         if (!meetsMinimum(pal, job, station)) continue;
         best = Math.max(best, palWorkRate(pal, job, station));
       }
